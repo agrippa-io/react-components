@@ -133,6 +133,13 @@ chart dependency). They take the shapes `node-service-usage` returns (decimal
 strings, `series[]`, `quotas[]`). See
 [`src/components/molecules/Usage/README.md`](./src/components/molecules/Usage/README.md).
 
+### Chat
+
+`molecules/Chat` holds the chat UI kit (chat-1). `ConversationList` shows the
+viewer's conversations with unread and mention badges, the last message and
+presence. It is exported from the package. See
+[`src/components/molecules/Chat/README.md`](./src/components/molecules/Chat/README.md).
+
 ### Email templates (MJML)
 
 Email templates under `src/components/templates/email/**` are authored as
