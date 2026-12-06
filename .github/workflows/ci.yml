@@ -6,6 +6,9 @@ on:
       - develop
       - 'release/**'
       - main
+  # Merges run CI too, so the cost-inventory job below runs after ci-ok.
+  push:
+    branches: [develop, main]
 
 concurrency:
   group: ci-${{ github.workflow }}-${{ github.ref }}
@@ -124,6 +127,8 @@ jobs:
   # merges publish from release.yml. Runs after the ci-ok gate; not part of it.
   publish-docs:
     needs: ci-ok
+    # Pull requests only: CI now also runs on merges (for cost-inventory), and merges publish elsewhere.
+    if: github.event_name == 'pull_request'
     uses: agrippa-io/github-actions/.github/workflows/publish-docs.yml@v1.13.0
     with:
       kind: application
@@ -137,3 +142,15 @@ jobs:
     secrets:
       npm-token: ${{ secrets.NPM_TOKEN }}
       docs-client-secret: ${{ secrets.DOCS_PUBLISH_CLIENT_SECRET }}
+
+  # Tell the Cost Planner to sync its inventory after a push passes CI
+  # (followups-3 cost-planner-0-29, cost-planner-0 2.4 D2), so a changed
+  # deploy.yaml reaches the architecture model within one sync. Opt-in: until
+  # vars.COST_PLANNER_URL and secrets.COST_PLANNER_TRIGGER_TOKEN exist
+  # (cost-planner-0-28) it prints a notice and succeeds. Not part of ci-ok.
+  cost-inventory:
+    needs: ci-ok
+    if: github.event_name == 'push'
+    uses: agrippa-io/github-actions/.github/workflows/cost-inventory.yml@v1.26.0
+    secrets:
+      cost-planner-token: ${{ secrets.COST_PLANNER_TRIGGER_TOKEN }}
