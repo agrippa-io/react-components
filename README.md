@@ -125,6 +125,14 @@ primitives. Useful references:
 Storybook serves as both the component playground and the visual diff surface
 for theming changes.
 
+### Usage metering
+
+`molecules/Usage` holds `UsageTile` (a value against its limit), `QuotaBar` (a
+quota as a bar) and `UsageChart` (a stacked time series in plain SVG, with no
+chart dependency). They take the shapes `node-service-usage` returns (decimal
+strings, `series[]`, `quotas[]`). See
+[`src/components/molecules/Usage/README.md`](./src/components/molecules/Usage/README.md).
+
 ### Email templates (MJML)
 
 Email templates under `src/components/templates/email/**` are authored as
