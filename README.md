@@ -99,6 +99,7 @@ All implementation lives under `src/`:
 - `index.ts` — package entry point (the `main` export).
 - `assets/` — JavaScript-importable assets (`.svg`, `.json`).
 - `components/` — React components, organized by Atomic Design.
+- `hooks/` — headless React hooks (no DOM), shared with React Native (`useChat`).
 - `services/` — non-component logic (form helpers, Google Maps service, etc.).
 - `features/` — feature-scoped composition.
 
@@ -139,6 +140,15 @@ strings, `series[]`, `quotas[]`). See
 viewer's conversations with unread and mention badges, the last message and
 presence. It is exported from the package. See
 [`src/components/molecules/Chat/README.md`](./src/components/molecules/Chat/README.md).
+
+### Chat hook
+
+`hooks/chat` holds `useChat`, a headless hook for one conversation: ordering by
+`seq`, dedupe by client message ID, optimistic sends with retry, and gap fill
+from history after a reconnect or a truncated resume. It imports React only and
+is also published as the `@agrippa-io/react-components/chat` subpath, so React
+Native apps use it without the web components. See
+[`src/hooks/chat/README.md`](./src/hooks/chat/README.md).
 
 ### Email templates (MJML)
 

@@ -10,8 +10,21 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.es.js",
       "require": "./dist/index.cjs.js"
+    },
+    "./chat": {
+      "types": "./dist/hooks/chat/index.d.ts",
+      "import": "./dist/chat.es.js",
+      "require": "./dist/chat.cjs.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "chat": [
+        "dist/hooks/chat/index.d.ts"
+      ]
     }
   },
   "peerDependencies": {
