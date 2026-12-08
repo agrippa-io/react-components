@@ -8,6 +8,8 @@ import {
   splitMentions,
   type ChatDateOptions,
 } from '../chat.utils'
+import { MessageActionsMenu, type MessageActionKind } from './MessageActions'
+import { hasAnyAction, type MessageActionSet } from './messageActions.utils'
 
 export interface MessageItemProps extends ChatDateOptions {
   message: ChatMessageView
@@ -19,6 +21,14 @@ export interface MessageItemProps extends ChatDateOptions {
   readBy: string[]
   onRetry?: (message: ChatMessageView) => void
   onDiscard?: (message: ChatMessageView) => void
+  /** The per-message actions the viewer gets (Edit, Delete, Report); none shows no menu. */
+  actions?: MessageActionSet
+  /** An action was chosen from the message's menu. */
+  onAction?: (kind: MessageActionKind, message: ChatMessageView) => void
+  /** Shown in place of the body while the message is being edited. */
+  editor?: React.ReactNode
+  /** The viewer reported this message. */
+  reported?: boolean
 }
 
 const AVATAR = 32
@@ -30,7 +40,10 @@ export const formatReaders = (names: string[]): string => {
   return `${names.slice(0, 2).join(', ')} and ${names.length - 2} others`
 }
 
-/** One message: its header, body, edited/deleted marks, send state and read markers. */
+/**
+ * One message: its header, body, edited/deleted marks, send state, read markers
+ * and its actions menu (Edit, Delete, Report; followups-3 chat-1-38).
+ */
 export const MessageItem = ({
   message,
   author,
@@ -40,6 +53,10 @@ export const MessageItem = ({
   readBy,
   onRetry,
   onDiscard,
+  actions,
+  onAction,
+  editor,
+  reported = false,
   timeZone,
   locale,
 }: MessageItemProps) => {
@@ -48,11 +65,13 @@ export const MessageItem = ({
   const name = own ? 'You' : (author?.name ?? 'Unknown member')
   const time = formatMessageTime(message.createdAt, { timeZone, locale })
   const deleted = Boolean(message.deletedAt)
+  const label = `${name} at ${time}`
+  const showMenu = Boolean(actions && onAction && hasAnyAction(actions)) && !editor
 
   return (
     <Box
       component="article"
-      aria-label={`${name} at ${time}`}
+      aria-label={label}
       data-status={status}
       data-own={own || undefined}
       data-deleted={deleted || undefined}
@@ -65,6 +84,9 @@ export const MessageItem = ({
         pb: 0.25,
         opacity: status === 'pending' ? 0.6 : 1,
         '&:hover': { bgcolor: 'action.hover' },
+        '& .chat-message-actions': { opacity: 0 },
+        '&:hover .chat-message-actions, &:focus-within .chat-message-actions': { opacity: 1 },
+        '@media (hover: none)': { '& .chat-message-actions': { opacity: 1 } },
       }}
     >
       <Box sx={{ width: AVATAR, flexShrink: 0 }}>
@@ -101,7 +123,9 @@ export const MessageItem = ({
             </Typography>
           </Box>
         )}
-        {deleted ? (
+        {editor ? (
+          editor
+        ) : deleted ? (
           <Typography variant="body2" color="text.secondary" sx={{ fontStyle: 'italic' }}>
             This message was deleted
           </Typography>
@@ -172,6 +196,11 @@ export const MessageItem = ({
             )}
           </Box>
         )}
+        {reported && (
+          <Typography variant="caption" color="text.secondary" component="p" role="status">
+            Reported. Your organization’s admins will review it.
+          </Typography>
+        )}
         {readBy.length > 0 && (
           <Typography
             variant="caption"
@@ -183,6 +212,13 @@ export const MessageItem = ({
           </Typography>
         )}
       </Box>
+      {showMenu && (
+        <MessageActionsMenu
+          actions={actions as MessageActionSet}
+          label={label}
+          onSelect={(kind) => onAction?.(kind, message)}
+        />
+      )}
     </Box>
   )
 }
