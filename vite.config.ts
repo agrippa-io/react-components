@@ -10,7 +10,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 export default defineConfig({
   build: {
     lib: {
-      // Three entry points: the whole library; `chat`, the headless chat hook
+      // Four entry points: the whole library; `chat`, the headless chat hook
       // (`@agrippa-io/react-components/chat`), which imports React and nothing
       // else so a React Native app can use it without the web components; and
       // `chat-testing` (`@agrippa-io/react-components/chat/testing`), the fake
@@ -19,6 +19,7 @@ export default defineConfig({
         index: './src/index.ts',
         chat: './src/hooks/chat/index.ts',
         'chat-testing': './src/hooks/chat/testing/index.ts',
+        theme: './src/theme/index.ts',
       },
       name: '@agrippa-io/react-components', // Sets the name of the generated library.
       fileName: (format, entryName) => `${entryName}.${format}.js`, // index.es.js, chat.cjs.js, ...

@@ -158,6 +158,14 @@ is also published as the `@agrippa-io/react-components/chat` subpath, so React
 Native apps use it without the web components. See
 [`src/hooks/chat/README.md`](./src/hooks/chat/README.md).
 
+### Theme
+
+`theme` holds the shared light and dark MUI themes (`lightTheme`,
+`darkTheme`, `getTheme(mode)` with `'system'` following the OS), AA-checked in
+both modes. They are exported from the package and from the
+`@agrippa-io/react-components/theme` subpath, which imports MUI only. See
+[`src/theme/README.md`](./src/theme/README.md).
+
 ### Email templates (MJML)
 
 Email templates under `src/components/templates/email/**` are authored as
