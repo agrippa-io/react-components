@@ -24,6 +24,11 @@
       "import": "./dist/chat-testing.es.js",
       "require": "./dist/chat-testing.cjs.js"
     },
+    "./chat/ui": {
+      "types": "./dist/components/molecules/Chat/index.d.ts",
+      "import": "./dist/chat-ui.es.js",
+      "require": "./dist/chat-ui.cjs.js"
+    },
     "./theme": {
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme.es.js",
@@ -42,6 +47,9 @@
       ],
       "chat/testing": [
         "dist/hooks/chat/testing/index.d.ts"
+      ],
+      "chat/ui": [
+        "dist/components/molecules/Chat/index.d.ts"
       ],
       "theme": [
         "dist/theme/index.d.ts"

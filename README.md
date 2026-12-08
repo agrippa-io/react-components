@@ -149,7 +149,10 @@ viewer's conversations with unread and mention badges, the last message and
 presence. `MessageList` shows a conversation with virtual scrolling, older
 pages on scroll, day separators, edited and deleted messages, read markers and
 pending and failed sends. `Composer` is the input, with `@` mentions, Enter to
-send and an optimistic send with retry. They are exported from the package. See
+send and an optimistic send with retry. They are exported from the package root
+and from the `@agrippa-io/react-components/chat/ui` subpath, which needs only
+React and MUI: a browser app imports the subpath so it doesn't bundle the root's
+email renderer (mjml is Node-only). See
 [`src/components/molecules/Chat/README.md`](./src/components/molecules/Chat/README.md).
 
 ### Chat hook
