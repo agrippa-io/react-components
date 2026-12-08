@@ -3,7 +3,14 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { expect, userEvent, within } from 'storybook/test'
 
 import { useChat } from '../useChat'
-import { CONVERSATION, FakeChatServer, FakeRealtime, ME, message, range } from '../testing/fakes'
+import {
+  CONVERSATION,
+  FakeChatServer,
+  FakeChatRealtime,
+  ME,
+  message,
+  range,
+} from '../testing/fakes'
 
 /**
  * `useChat` is headless: this harness renders its `items` as a plain list and
@@ -13,7 +20,7 @@ import { CONVERSATION, FakeChatServer, FakeRealtime, ME, message, range } from '
  */
 const UseChatHarness = ({ initial = 25 }: { initial?: number }) => {
   const server = useMemo(() => new FakeChatServer(range(1, initial)), [initial])
-  const realtime = useMemo(() => new FakeRealtime(), [])
+  const realtime = useMemo(() => new FakeChatRealtime(), [])
   const chat = useChat({
     conversationId: CONVERSATION,
     userId: ME,

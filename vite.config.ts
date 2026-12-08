@@ -10,10 +10,16 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 export default defineConfig({
   build: {
     lib: {
-      // Two entry points: the whole library, and `chat`, the headless chat hook
+      // Three entry points: the whole library; `chat`, the headless chat hook
       // (`@agrippa-io/react-components/chat`), which imports React and nothing
-      // else so a React Native app can use it without the web components.
-      entry: { index: './src/index.ts', chat: './src/hooks/chat/index.ts' },
+      // else so a React Native app can use it without the web components; and
+      // `chat-testing` (`@agrippa-io/react-components/chat/testing`), the fake
+      // history server and realtime source for apps' own stories and tests.
+      entry: {
+        index: './src/index.ts',
+        chat: './src/hooks/chat/index.ts',
+        'chat-testing': './src/hooks/chat/testing/index.ts',
+      },
       name: '@agrippa-io/react-components', // Sets the name of the generated library.
       fileName: (format, entryName) => `${entryName}.${format}.js`, // index.es.js, chat.cjs.js, ...
       formats: ['cjs', 'es'], // Specifies the output formats (CommonJS and ES modules).
@@ -75,7 +81,6 @@ export default defineConfig({
         '**/storybook/**',
         '**/*.test.ts',
         '**/*.test.tsx',
-        '**/testing/**',
       ],
     }),
   ], // Uses the 'vite-plugin-dts' plugin for generating TypeScript declaration files (d.ts).

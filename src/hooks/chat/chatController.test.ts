@@ -8,7 +8,7 @@ import {
   ALICE,
   CONVERSATION,
   FakeChatServer,
-  FakeRealtime,
+  FakeChatRealtime,
   ME,
   OTHER_CONVERSATION,
   flush,
@@ -20,7 +20,7 @@ const TOPIC = chatConversationTopic(CONVERSATION)
 
 const setup = (initial = range(1, 5), over: Partial<ChatControllerOptions> = {}) => {
   const server = new FakeChatServer(initial)
-  const realtime = new FakeRealtime()
+  const realtime = new FakeChatRealtime()
   let id = 0
   const controller = createChatController({
     conversationId: CONVERSATION,
@@ -426,7 +426,7 @@ describe('createChatController', () => {
   })
 
   it('works with a realtime source that has no truncation or state hooks', async () => {
-    const realtime = new FakeRealtime()
+    const realtime = new FakeChatRealtime()
     const bare = {
       on: realtime.on.bind(realtime),
       subscribe: realtime.subscribe.bind(realtime),

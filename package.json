@@ -18,12 +18,20 @@
       "types": "./dist/hooks/chat/index.d.ts",
       "import": "./dist/chat.es.js",
       "require": "./dist/chat.cjs.js"
+    },
+    "./chat/testing": {
+      "types": "./dist/hooks/chat/testing/index.d.ts",
+      "import": "./dist/chat-testing.es.js",
+      "require": "./dist/chat-testing.cjs.js"
     }
   },
   "typesVersions": {
     "*": {
       "chat": [
         "dist/hooks/chat/index.d.ts"
+      ],
+      "chat/testing": [
+        "dist/hooks/chat/testing/index.d.ts"
       ]
     }
   },

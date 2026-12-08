@@ -1,6 +1,8 @@
 // Test doubles for the chat hook: a history server with the service's paging
-// rules, and a realtime source a test drives by hand. Not exported from the
-// library.
+// rules, and a realtime source a test drives by hand. Published as
+// `@agrippa-io/react-components/chat/testing` so apps (the portal, React
+// Native) can drive `useChat` in their own stories and tests without copying
+// them.
 
 import type {
   ChatApi,
@@ -74,8 +76,12 @@ export class FakeChatServer implements ChatApi {
   holdLists = false
   private held: Array<() => void> = []
 
-  constructor(messages: ChatApiMessage[] = []) {
+  /** The signed-in user: sends are stored as theirs. */
+  readonly userId: string
+
+  constructor(messages: ChatApiMessage[] = [], { userId = ME }: { userId?: string } = {}) {
     this.messages = [...messages]
+    this.userId = userId
   }
 
   get lastSeq(): number {
@@ -122,13 +128,13 @@ export class FakeChatServer implements ChatApi {
     return Promise.resolve().then(() => {
       if (this.sendFailures.length) throw this.sendFailures.shift()
       const existing = this.messages.find(
-        (m) => m.clientMessageId === body.clientMessageId && m.authorId === ME,
+        (m) => m.clientMessageId === body.clientMessageId && m.authorId === this.userId,
       )
       if (existing) return existing
       const stored = message(this.lastSeq + 1, {
         conversationId,
         clientMessageId: body.clientMessageId,
-        authorId: ME,
+        authorId: this.userId,
         body: body.body,
         mentions: body.mentions,
       })
@@ -146,7 +152,7 @@ export class FakeChatServer implements ChatApi {
 }
 
 /** A realtime source the test drives: `emit`, `truncate`, `setState`. */
-export class FakeRealtime implements ChatRealtimeSource {
+export class FakeChatRealtime implements ChatRealtimeSource {
   handlers = new Set<(message: ChatRealtimeMessage) => void>()
   truncatedHandlers = new Set<(info: { topic: string | null }) => void>()
   stateHandlers = new Set<(state: string) => void>()
