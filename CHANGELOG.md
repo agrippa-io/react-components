@@ -15,6 +15,13 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+### Added
+
+- **Shared theme** (`src/theme`): the light and dark sky MUI themes that
+  react-dev-portal and react-docs each kept a copy of, with `getTheme(mode)`
+  and `resolveThemeMode`. Exported from the root and from the new
+  `@agrippa-io/react-components/theme` subpath (MUI-only bundle).
+
 ### Tooling
 
 - **Storybook 7.6.6 → 9.1.x**. Migrated through SB 8 as an intermediate stop

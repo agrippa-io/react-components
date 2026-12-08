@@ -23,6 +23,11 @@
       "types": "./dist/hooks/chat/testing/index.d.ts",
       "import": "./dist/chat-testing.es.js",
       "require": "./dist/chat-testing.cjs.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme.es.js",
+      "require": "./dist/theme.cjs.js"
     }
   },
   "typesVersions": {
@@ -32,6 +37,9 @@
       ],
       "chat/testing": [
         "dist/hooks/chat/testing/index.d.ts"
+      ],
+      "theme": [
+        "dist/theme/index.d.ts"
       ]
     }
   },
