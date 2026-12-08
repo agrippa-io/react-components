@@ -24,6 +24,7 @@ describe('molecule exports', () => {
     'UsageTile',
     // Chat
     'MessageList',
+    'MessageEditor',
     'Composer',
     // Notifications
     'NotificationBell',
