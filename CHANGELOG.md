@@ -22,6 +22,17 @@ benefit from a hand-written narrative.
   and `resolveThemeMode`. Exported from the root and from the new
   `@agrippa-io/react-components/theme` subpath (MUI-only bundle).
 
+### Changed
+
+- **`useChat` types from the shared packages** (`/chat`): `ChatApiMessage` is
+  the contract's `ChatMessage` (`@agrippa-io/platform-contracts/chat`),
+  `ChatApiMessageDeleted` its `ChatMessageDeleted` fields, and the realtime
+  shapes (`ChatRealtimeMessage`, the new `ChatRealtimeState`,
+  `ChatRealtimeSource` callbacks) come from `@agrippa-io/realtime-client`.
+  Type-only imports: both are optional peer dependencies for the types, and
+  nothing new is bundled. `onStateChange` handlers now take the client's
+  `ConnectionState` rather than `string`.
+
 ### Tooling
 
 - **Storybook 7.6.6 → 9.1.x**. Migrated through SB 8 as an intermediate stop
