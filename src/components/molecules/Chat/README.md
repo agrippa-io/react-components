@@ -78,6 +78,18 @@ optional (a pending send has neither), plus `status` (`sent` by default,
 `clientMessageId`, so a pending message keeps its row, height and position
 when the service confirms it.
 
+## Importing
+
+```ts
+import { Composer, ConversationList, MessageList } from '@agrippa-io/react-components/chat/ui'
+import { useChat } from '@agrippa-io/react-components/chat'
+```
+
+The kit is exported from the package root too, but a browser app should use the
+`/chat/ui` subpath: it is a separate build entry on React and MUI alone, while
+the root also carries the email renderer (mjml, which is Node-only).
+`index.test.ts` checks that both export the same components and helpers.
+
 ## Read markers
 
 The `New messages` line goes above the first message after `lastReadSeq` that
