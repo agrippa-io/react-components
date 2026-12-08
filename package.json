@@ -1,6 +1,6 @@
 {
   "name": "@agrippa-io/react-components",
-  "version": "0.0.11",
+  "version": "0.1.0",
   "type": "module",
   "files": [
     "/dist"
@@ -10,8 +10,21 @@
   "types": "dist/index.d.ts",
   "exports": {
     ".": {
+      "types": "./dist/index.d.ts",
       "import": "./dist/index.es.js",
       "require": "./dist/index.cjs.js"
+    },
+    "./chat": {
+      "types": "./dist/hooks/chat/index.d.ts",
+      "import": "./dist/chat.es.js",
+      "require": "./dist/chat.cjs.js"
+    }
+  },
+  "typesVersions": {
+    "*": {
+      "chat": [
+        "dist/hooks/chat/index.d.ts"
+      ]
     }
   },
   "peerDependencies": {
@@ -63,7 +76,7 @@
     "lint": "./node_modules/.bin/eslint . --ext .ts,.tsx --fix",
     "prepare": "./node_modules/.bin/husky install",
     "start": "yarn start:storybook",
-    "start:storybook": "./node_modules/.bin/storybook dev -p 6006",
+    "start:storybook": "./node_modules/.bin/storybook dev -p 4503",
     "test": "./node_modules/.bin/vitest run --coverage",
     "test:watch": "./node_modules/.bin/vitest",
     "test:storybook": "./node_modules/.bin/vitest run --project storybook",
@@ -76,9 +89,6 @@
     "@types/react-dom": "^18.3.0"
   },
   "devDependencies": {
-    "@storybook/addon-links": "^10.3.6",
-    "@storybook/addon-mcp": "^0.6.0",
-    "@storybook/addon-vitest": "^10.3.6",
     "@storybook/addon-links": "^10.3.6",
     "@storybook/addon-mcp": "^0.6.0",
     "@storybook/addon-vitest": "^10.3.6",
@@ -111,7 +121,7 @@
     "husky": "^8.0.3",
     "jsdom": "^26.0.0",
     "lint-staged": "^15.2.0",
-    "playwright": "^1.50.0",
+    "playwright": "^1.65.1",
     "prettier": "^3.1.1",
     "storybook": "^10.3.6",
     "ts-node": "^10.9.2",

@@ -10,9 +10,12 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 export default defineConfig({
   build: {
     lib: {
-      entry: './src/index.ts', // Specifies the entry point for building the library.
+      // Two entry points: the whole library, and `chat`, the headless chat hook
+      // (`@agrippa-io/react-components/chat`), which imports React and nothing
+      // else so a React Native app can use it without the web components.
+      entry: { index: './src/index.ts', chat: './src/hooks/chat/index.ts' },
       name: '@agrippa-io/react-components', // Sets the name of the generated library.
-      fileName: (format) => `index.${format}.js`, // Generates the output file name based on the format.
+      fileName: (format, entryName) => `${entryName}.${format}.js`, // index.es.js, chat.cjs.js, ...
       formats: ['cjs', 'es'], // Specifies the output formats (CommonJS and ES modules).
     },
     rollupOptions: {
@@ -72,6 +75,7 @@ export default defineConfig({
         '**/storybook/**',
         '**/*.test.ts',
         '**/*.test.tsx',
+        '**/testing/**',
       ],
     }),
   ], // Uses the 'vite-plugin-dts' plugin for generating TypeScript declaration files (d.ts).
