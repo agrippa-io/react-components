@@ -1,22 +1,15 @@
-// The shapes `useChat` reads and writes. The `ChatApi*` types mirror the chat
-// service's HTTP contract (`node-service-chat`, `/chat/v1`), so an app passes
-// its generated client's answers straight through. Nothing here imports the
-// DOM, MUI or a transport: web and React Native share it.
+// The shapes `useChat` reads and writes. A stored message and a delete are
+// the shared contract's types (`@agrippa-io/platform-contracts/chat`), and the
+// realtime shapes come from `@agrippa-io/realtime-client`, so an app passes
+// its clients' answers straight through. Both are type-only imports: nothing
+// from either package is bundled, and neither is needed at runtime (they are
+// optional peers, for the types). Nothing here imports the DOM, MUI or a
+// transport: web and React Native share it.
+import type { ChatMessage, ChatMessageDeleted } from '@agrippa-io/platform-contracts/chat'
+import type { ConnectionState, RealtimeMessage, TruncatedInfo } from '@agrippa-io/realtime-client'
 
-/** A stored message (`Message`): the service assigns `messageId` and the per-conversation `seq`. */
-export interface ChatApiMessage {
-  messageId: string
-  conversationId: string
-  organizationId: string
-  seq: number
-  clientMessageId: string
-  authorId: string
-  body: string
-  mentions: string[]
-  createdAt: string
-  editedAt: string | null
-  deletedAt: string | null
-}
+/** A stored message (`Message`, the contract's `ChatMessage`): the service assigns `messageId` and the per-conversation `seq`. */
+export type ChatApiMessage = ChatMessage
 
 /** `MessagePage`: messages by `seq`, oldest first, and whether more exist in the direction read. */
 export interface ChatApiMessagePage {
@@ -49,20 +42,21 @@ export interface ChatApi {
   sendMessage(conversationId: string, message: ChatApiSendMessage): Promise<ChatApiMessage>
 }
 
-/** `chat.message.deleted`: no body travels. */
-export interface ChatApiMessageDeleted {
-  messageId: string
-  conversationId: string
-  seq: number
-  deletedAt: string
-}
+/**
+ * `chat.message.deleted` (the contract's `ChatMessageDeleted`): no body
+ * travels. The hook reads these fields only, so a payload without
+ * `organizationId` or `deletedBy` still applies.
+ */
+export type ChatApiMessageDeleted = Pick<
+  ChatMessageDeleted,
+  'messageId' | 'conversationId' | 'seq' | 'deletedAt'
+>
 
-/** One realtime message as the hook reads it (the realtime client's `RealtimeMessage` fits). */
-export interface ChatRealtimeMessage {
-  type: string
-  payload: unknown
-  topic?: string
-}
+/** One realtime message as the hook reads it: the realtime client's `RealtimeMessage`, without the envelope and cursor it does not use. */
+export type ChatRealtimeMessage = Pick<RealtimeMessage, 'type' | 'payload' | 'topic'>
+
+/** The realtime connection state (`open`, `reconnecting`, ...). */
+export type ChatRealtimeState = ConnectionState
 
 /**
  * The part of `@agrippa-io/realtime-client` the hook uses. A `RealtimeClient`
@@ -73,8 +67,8 @@ export interface ChatRealtimeMessage {
 export interface ChatRealtimeSource {
   on(type: 'chat.*', handler: (message: ChatRealtimeMessage) => void): () => void
   subscribe(topic: string): Promise<{ unsubscribe(): void }>
-  onTruncated?(handler: (info: { topic: string | null }) => void): () => void
-  onStateChange?(handler: (state: string) => void): () => void
+  onTruncated?(handler: (info: Pick<TruncatedInfo, 'topic'>) => void): () => void
+  onStateChange?(handler: (state: ChatRealtimeState) => void): () => void
 }
 
 /** `sent` once the service has it (it has a `seq`); `pending` while in flight; `failed` until retried or discarded. */

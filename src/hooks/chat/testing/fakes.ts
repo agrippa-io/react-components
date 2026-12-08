@@ -12,6 +12,7 @@ import type {
   ChatApiSendMessage,
   ChatRealtimeMessage,
   ChatRealtimeSource,
+  ChatRealtimeState,
 } from '../chat.types'
 
 export const CONVERSATION = 'c0000000-0000-4000-8000-000000000001'
@@ -155,7 +156,7 @@ export class FakeChatServer implements ChatApi {
 export class FakeChatRealtime implements ChatRealtimeSource {
   handlers = new Set<(message: ChatRealtimeMessage) => void>()
   truncatedHandlers = new Set<(info: { topic: string | null }) => void>()
-  stateHandlers = new Set<(state: string) => void>()
+  stateHandlers = new Set<(state: ChatRealtimeState) => void>()
   subscribed: string[] = []
   unsubscribed: string[] = []
   refuse: unknown = null
@@ -176,7 +177,7 @@ export class FakeChatRealtime implements ChatRealtimeSource {
     return () => this.truncatedHandlers.delete(handler)
   }
 
-  onStateChange(handler: (state: string) => void): () => void {
+  onStateChange(handler: (state: ChatRealtimeState) => void): () => void {
     this.stateHandlers.add(handler)
     return () => this.stateHandlers.delete(handler)
   }
@@ -198,7 +199,7 @@ export class FakeChatRealtime implements ChatRealtimeSource {
     for (const handler of [...this.truncatedHandlers]) handler({ topic })
   }
 
-  setState(state: string): void {
+  setState(state: ChatRealtimeState): void {
     for (const handler of [...this.stateHandlers]) handler(state)
   }
 }

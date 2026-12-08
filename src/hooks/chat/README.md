@@ -88,6 +88,27 @@ starts a fresh timeline and lets go of the old topic.
 - **Deletes before creates.** A `chat.message.deleted` for a message not yet
   held is kept and applied when the message comes.
 
+## Types
+
+The message shapes are the shared contract's, and the realtime shapes the
+realtime client's, imported as types only:
+
+| Type | Is |
+|---|---|
+| `ChatApiMessage` | `ChatMessage` from `@agrippa-io/platform-contracts/chat` |
+| `ChatApiMessageDeleted` | the fields of the contract's `ChatMessageDeleted` the hook reads (`messageId`, `conversationId`, `seq`, `deletedAt`) |
+| `ChatRealtimeMessage` | `type`, `payload` and `topic` of `RealtimeMessage` from `@agrippa-io/realtime-client` |
+| `ChatRealtimeState` | the realtime client's `ConnectionState` |
+| `ChatRealtimeSource` | the part of `RealtimeClient` the hook calls; a `RealtimeClient` fits as it is |
+| `ChatApiMessagePage`, `ChatApiMessageQuery`, `ChatApiSendMessage` | the chat service's HTTP shapes (`/chat/v1`), which the contract does not carry |
+
+Nothing from either package is bundled, so neither is needed at runtime. They
+are optional peer dependencies: install `@agrippa-io/platform-contracts`
+(`^1.5.0`, with its `zod` peer) and `@agrippa-io/realtime-client` (`^1.0.0`)
+to get these types in full. `chat.types.test.ts` checks the hook against both:
+the contract's schemas accept its messages, a `RealtimeClient` is a
+`ChatRealtimeSource`, and the topic and message type names are the contract's.
+
 ## Without React
 
 `createChatController(options)` is the same engine with `getSnapshot()`,
@@ -139,7 +160,8 @@ that take a client; these fakes sit one level lower, at the `useChat` seams.
 
 | File | |
 |---|---|
-| `chat.types.ts` | the service shapes (`ChatApi*`), `ChatApi`, `ChatRealtimeSource`, `ChatTimelineItem` |
+| `chat.types.ts` | the service shapes (`ChatApi*`, from the contract), `ChatApi`, `ChatRealtimeSource` (from the realtime client), `ChatTimelineItem` |
+| `chat.types.test.ts` | the types against the published contract and realtime client |
 | `chatTimeline.ts` | the pure timeline steps |
 | `chatController.ts` | the engine: subscribe, load, catch up, send |
 | `useChat.ts` | the hook (`useSyncExternalStore` over the controller) |
