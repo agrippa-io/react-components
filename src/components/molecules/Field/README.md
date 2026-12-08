@@ -1,0 +1,22 @@
+# Field components
+
+Form fields bound to `react-hook-form` through `Controller`. Render them inside
+a `FormProvider` (or pass `control`) and give each a `name`.
+
+| Component | What it is |
+|---|---|
+| `FieldText` | MUI `TextField` with string, number, integer, float, IPv4 and IPv6 validation |
+| `FieldAutocomplete` | MUI `Autocomplete` as a form field |
+| `FieldCreditCardNumber` | Card number with a mask and the card brand's logo (`credit-card-type`) |
+| `FieldCreditCardExpiration` | `MM/YY` expiry with a mask, checked against the current month |
+
+## Importing
+
+From the package root:
+
+```tsx
+import { FieldText, FieldCreditCardNumber } from '@agrippa-io/react-components'
+```
+
+`credit-card-type` and `react-input-mask` are runtime dependencies the package
+installs; the library build leaves them out of the bundle.
