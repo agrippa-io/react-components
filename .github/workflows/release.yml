@@ -69,7 +69,6 @@ jobs:
       npm-scope: '@agrippa-io'
       dist-tag: dev
       version-suffix: ${{ needs.compute-dev-suffix.outputs.suffix }}
-      mode: stage
     secrets:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
@@ -81,7 +80,6 @@ jobs:
       npm-scope: '@agrippa-io'
       dist-tag: staging
       version-suffix: rc.${{ github.run_number }}
-      mode: stage
     secrets:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
@@ -91,9 +89,6 @@ jobs:
     uses: agrippa-io/github-actions/.github/workflows/npm-publish-latest.yml@v1
     with:
       npm-scope: '@agrippa-io'
-      # npm requires 2FA to publish: stage it, and a maintainer approves it
-      # with 2FA (as platform-contracts and realtime-client do).
-      mode: stage
     secrets:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
