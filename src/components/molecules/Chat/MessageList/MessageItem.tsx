@@ -72,7 +72,14 @@ export const MessageItem = ({
           <Avatar
             src={author?.avatarUrl}
             alt=""
-            sx={{ width: AVATAR, height: AVATAR, fontSize: 14 }}
+            sx={{
+              width: AVATAR,
+              height: AVATAR,
+              fontSize: 14,
+              // MUI's default greys fail WCAG AA contrast for the initials in both modes.
+              bgcolor: 'primary.main',
+              color: 'primary.contrastText',
+            }}
           >
             {personInitials(author?.name ?? '?')}
           </Avatar>
