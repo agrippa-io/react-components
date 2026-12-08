@@ -49,6 +49,10 @@ export default defineConfig({
         'mjml',
         'mjml-browser',
         'react-input-mask',
+        // Field and MapGoogle (followups-3 chat-1-33): runtime dependencies the
+        // consumer installs with the package, so the bundle does not inline them.
+        'google-map-react',
+        'credit-card-type',
         /^@emotion\//,
         /^@mui\//,
         /^@reduxjs\//,

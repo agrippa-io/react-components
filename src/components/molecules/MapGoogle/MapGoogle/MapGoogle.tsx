@@ -24,7 +24,6 @@ const defaultProps = {
 }
 
 export function MapGoogle({ config, debug = false }: IMapGoogleProps) {
-  console.log('CONFIG', config)
   return (
     <>
       <Box height={600} width="100%">
