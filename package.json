@@ -28,6 +28,11 @@
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme.es.js",
       "require": "./dist/theme.cjs.js"
+    },
+    "./usage": {
+      "types": "./dist/components/molecules/Usage/index.d.ts",
+      "import": "./dist/usage.es.js",
+      "require": "./dist/usage.cjs.js"
     }
   },
   "typesVersions": {
@@ -40,6 +45,9 @@
       ],
       "theme": [
         "dist/theme/index.d.ts"
+      ],
+      "usage": [
+        "dist/components/molecules/Usage/index.d.ts"
       ]
     }
   },

@@ -136,7 +136,10 @@ for theming changes.
 `molecules/Usage` holds `UsageTile` (a value against its limit), `QuotaBar` (a
 quota as a bar) and `UsageChart` (a stacked time series in plain SVG, with no
 chart dependency). They take the shapes `node-service-usage` returns (decimal
-strings, `series[]`, `quotas[]`). See
+strings, `series[]`, `quotas[]`). They are exported from the package root and
+from the `@agrippa-io/react-components/usage` subpath, which needs only React
+and MUI: a browser app imports the subpath so it doesn't bundle the root's email
+renderer (mjml is Node-only). See
 [`src/components/molecules/Usage/README.md`](./src/components/molecules/Usage/README.md).
 
 ### Chat
