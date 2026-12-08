@@ -65,6 +65,11 @@ plus the deployed Storybook origin.
 
 ### Rotation checklist
 
+> **Operator walkthrough:** the step-by-step rotation of both leaked keys (exact
+> console paths, commands that never print the key, checks) is the internal
+> recipe [`operator-rotate-leaked-maps-and-grafana-keys`](https://github.com/agrippa-io/node-service-docs/blob/develop/docs/recipes/operator-rotate-leaked-maps-and-grafana-keys.md)
+> (`operator-actions-0` 3.10). Change it along with this section.
+
 Two keys were committed earlier and **stay readable in git history and in
 published npm versions** (`dist/` bundles from 2023–2024 and every version
 that exported `MapGoogleConfig`). History is not rewritten, so **rotating is
