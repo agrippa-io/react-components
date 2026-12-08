@@ -90,6 +90,10 @@ The kit is exported from the package root too, but a browser app should use the
 the root also carries the email renderer (mjml, which is Node-only).
 `index.test.ts` checks that both export the same components and helpers.
 
+## Avatars
+
+`MessageList` and `ConversationList` draw initials-only avatars on `primary.main` with `primary.contrastText`, not MUI's default greys, which fail WCAG AA contrast (4.5:1) for the initials in both light and dark mode. Pick a theme whose primary pair passes; the tests check the default theme in both modes. To change the colours, target `.MuiAvatar-root` from the component's `sx`.
+
 ## Read markers
 
 The `New messages` line goes above the first message after `lastReadSeq` that
