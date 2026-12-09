@@ -12,7 +12,9 @@ rows and the count, and the components show what they are given.
 | `NotificationList` | One row per notification: an unread dot and tint, the title (bold while unread), the body (two lines, one when `dense`), how long ago (`Just now`, `5m`, `3h`, `Yesterday`, `Wed`, `Nov 20`), and a mark-read button on unread rows. With `onOpen` a row is a button; without it, a row with a link is a plain link (an external one opens in a new tab) and a row without one is not clickable. Has loading, failed (with retry), empty and `Load more` states. | `GET …/notifications?limit=&offset=&unread=` → `items[]` |
 
 ```tsx
-import { NotificationBell, NotificationList } from '@agrippa-io/react-components'
+// In a browser app, import the subpath: it needs only React and MUI, while the
+// package root also carries the email renderer (mjml, which is Node-only).
+import { NotificationBell, NotificationList } from '@agrippa-io/react-components/notifications'
 
 <NotificationBell
   count={unread.count}
