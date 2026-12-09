@@ -55,6 +55,29 @@ export interface ChatControllerOptions {
 
 export type ChatLoadStatus = 'loading' | 'ready' | 'error'
 
+/**
+ * The realtime connection's state as the source last reported it: the
+ * realtime client's `ConnectionState` (`idle`, `connecting`, `open`,
+ * `reconnecting`, `paused`, `closed`). Any other string a source reports
+ * passes through as it is.
+ */
+export type ChatConnectionState =
+  | 'idle'
+  | 'connecting'
+  | 'open'
+  | 'reconnecting'
+  | 'paused'
+  | 'closed'
+  | (string & NonNullable<unknown>)
+
+/** Whether `live` can be true in this connection state: open, or not reported at all. */
+const connectionOpen = (connection: ChatConnectionState | null): boolean =>
+  connection === null || connection === 'open'
+
+/** The connection dropped and the client is bringing it back (`reconnecting`, or `connecting` after a drop). */
+const isReconnecting = (connection: ChatConnectionState | null, dropped: boolean): boolean =>
+  connection === 'reconnecting' || (connection === 'connecting' && dropped)
+
 /** What the hook returns, minus the actions. */
 export interface ChatSnapshot {
   conversationId: string
@@ -72,8 +95,20 @@ export interface ChatSnapshot {
   syncing: boolean
   /** Why the last catch-up failed. The next trigger, or `resync()`, tries again. */
   syncError: Error | null
-  /** The topic subscription is held. */
+  /**
+   * New messages arrive now: the topic subscription is held and the
+   * connection is open (or the source does not report its state). False
+   * during a drop, even though the subscription is still held and resumes.
+   */
   live: boolean
+  /**
+   * The realtime connection's state as last reported (`open`, `reconnecting`,
+   * `paused`, `closed`, …): the source's `state` at start, then each
+   * `onStateChange`. `null` without a realtime source, or when it reports none.
+   */
+  connection: ChatConnectionState | null
+  /** The connection dropped and is coming back: say "Reconnecting…" rather than "Live". */
+  reconnecting: boolean
   /** Why the topic subscription was refused. */
   liveError: Error | null
   /** The newest stored `seq` held: what to mark read. */
@@ -147,8 +182,11 @@ export const createChatController = (options: ChatControllerOptions): ChatContro
   let olderError: Error | null = null
   let syncing = false
   let syncError: Error | null = null
-  let live = false
+  let subscribed = false
   let liveError: Error | null = null
+  let connection: ChatConnectionState | null = null
+  /** The connection was open and went away; cleared when it is open again. */
+  let dropped = false
 
   /** Bumped by start/stop: an answer from an older generation is ignored. */
   let generation = 0
@@ -168,8 +206,10 @@ export const createChatController = (options: ChatControllerOptions): ChatContro
     olderError,
     syncing,
     syncError,
-    live,
+    live: subscribed && connectionOpen(connection),
     liveError,
+    connection,
+    reconnecting: isReconnecting(connection, dropped),
     lastSeq: newestSeq(timeline),
   })
   let snapshot = build()
@@ -270,11 +310,17 @@ export const createChatController = (options: ChatControllerOptions): ChatContro
         }),
       )
     }
+    connection = realtime.state ?? null
     if (realtime.onStateChange) {
       let wasOpen = true
       cleanups.push(
         realtime.onStateChange((state) => {
           const open = state === 'open'
+          if (connection === 'open' && !open) dropped = true
+          if (open) dropped = false
+          const changed = state !== connection
+          connection = state
+          if (changed) emit()
           if (open && !wasOpen && catchUpOnReconnect) void catchUp(true)
           wasOpen = open
         }),
@@ -287,13 +333,13 @@ export const createChatController = (options: ChatControllerOptions): ChatContro
           return
         }
         cleanups.push(() => subscription.unsubscribe())
-        live = true
+        subscribed = true
         liveError = null
         emit()
       },
       (err) => {
         if (!current(gen)) return
-        live = false
+        subscribed = false
         liveError = asError(err)
         emit()
       },
@@ -321,7 +367,9 @@ export const createChatController = (options: ChatControllerOptions): ChatContro
     running = false
     generation += 1
     for (const cleanup of cleanups.splice(0)) cleanup()
-    live = false
+    subscribed = false
+    connection = null
+    dropped = false
   }
 
   return {

@@ -76,8 +76,8 @@ const UseChatHarness = ({ initial = 25 }: { initial?: number }) => {
         <button onClick={edit}>Edit newest</button>
       </div>
       <p data-testid="state">
-        {chat.status} · {chat.live ? 'live' : 'not live'} · {chat.syncing ? 'syncing' : 'in sync'} ·
-        last seq {chat.lastSeq ?? '–'}
+        {chat.status} · {chat.live ? 'live' : chat.reconnecting ? 'reconnecting' : 'not live'} ·{' '}
+        {chat.syncing ? 'syncing' : 'in sync'} · last seq {chat.lastSeq ?? '–'}
       </p>
       <ol aria-label="Messages" style={{ paddingLeft: 0, listStyle: 'none' }}>
         {chat.items.map((item) => (
