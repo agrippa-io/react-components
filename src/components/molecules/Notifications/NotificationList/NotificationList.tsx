@@ -47,6 +47,8 @@ export interface NotificationListProps<T extends NotificationItem = Notification
   onLoadMore?: () => void
   /** Tighter rows with the body on one line (the bell's popover). */
   dense?: boolean
+  /** An extra line under a row's body (an inbox: the type, the organization). */
+  meta?: (notification: T) => React.ReactNode
   /** Time formatting: pass `now` (and `timeZone`) for stable stories and tests. */
   timeOptions?: NotificationTimeOptions
   /** The list's accessible name. */
@@ -76,10 +78,12 @@ const RowContent = ({
   notification,
   time,
   dense,
+  meta,
 }: {
   notification: NotificationItem
   time: string
   dense: boolean
+  meta?: React.ReactNode
 }) => {
   const unread = isUnread(notification)
   return (
@@ -121,6 +125,17 @@ const RowContent = ({
             {notification.body}
           </Typography>
         )}
+        {meta ? (
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            component="div"
+            data-testid="notification-meta"
+            sx={{ mt: 0.25 }}
+          >
+            {meta}
+          </Typography>
+        ) : null}
       </Box>
     </Box>
   )
@@ -131,12 +146,14 @@ const NotificationRow = <T extends NotificationItem>({
   onOpen,
   onMarkRead,
   dense,
+  meta,
   timeOptions,
 }: {
   notification: T
   onOpen?: NotificationListProps<T>['onOpen']
   onMarkRead?: NotificationListProps<T>['onMarkRead']
   dense: boolean
+  meta?: NotificationListProps<T>['meta']
   timeOptions?: NotificationTimeOptions
 }) => {
   const n = notification
@@ -144,7 +161,7 @@ const NotificationRow = <T extends NotificationItem>({
   const time = formatNotificationTime(n.createdAt, timeOptions)
   const href = notificationLink(n)
   const label = notificationLabel(n, time)
-  const content = <RowContent notification={n} time={time} dense={dense} />
+  const content = <RowContent notification={n} time={time} dense={dense} meta={meta?.(n)} />
   const py = dense ? 1 : 1.5
   // Leave room for the mark-read button so the time is not under it.
   const pr = onMarkRead && unread ? 7 : 2
@@ -223,6 +240,7 @@ export const NotificationList = <T extends NotificationItem>({
   loadingMore = false,
   onLoadMore,
   dense = false,
+  meta,
   timeOptions,
   'aria-label': ariaLabel = 'Notifications',
   sx,
@@ -283,6 +301,7 @@ export const NotificationList = <T extends NotificationItem>({
             onOpen={onOpen}
             onMarkRead={onMarkRead}
             dense={dense}
+            meta={meta}
             timeOptions={timeOptions}
           />
         ))}
