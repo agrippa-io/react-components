@@ -57,6 +57,21 @@ describe('useChat', () => {
     expect(realtime.handlers.size).toBe(1)
   })
 
+  it('reports the connection, and is not live during a drop', async () => {
+    const { result, realtime } = setup()
+    await settle()
+    expect(result.current).toMatchObject({ live: true, reconnecting: false })
+    act(() => realtime.setState('reconnecting'))
+    expect(result.current).toMatchObject({
+      live: false,
+      reconnecting: true,
+      connection: 'reconnecting',
+    })
+    act(() => realtime.setState('open'))
+    await settle()
+    expect(result.current).toMatchObject({ live: true, reconnecting: false, connection: 'open' })
+  })
+
   it('sends optimistically through the returned actions', async () => {
     const { result, server } = setup()
     await settle()

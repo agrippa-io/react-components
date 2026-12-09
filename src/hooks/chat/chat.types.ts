@@ -65,6 +65,8 @@ export type ChatRealtimeState = ConnectionState
  * resume could not replay.
  */
 export interface ChatRealtimeSource {
+  /** The connection's state now (the client's `state`). Read once at start; `onStateChange` keeps it current. */
+  readonly state?: ChatRealtimeState
   on(type: 'chat.*', handler: (message: ChatRealtimeMessage) => void): () => void
   subscribe(topic: string): Promise<{ unsubscribe(): void }>
   onTruncated?(handler: (info: Pick<TruncatedInfo, 'topic'>) => void): () => void

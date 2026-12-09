@@ -59,7 +59,9 @@ starts a fresh timeline and lets go of the old topic.
 | `status`, `error` | `loading` → `ready`, or `error` when the newest page failed |
 | `hasOlder`, `loadingOlder`, `olderError` | paging older |
 | `syncing`, `syncError` | a catch-up from history in flight, or why it failed |
-| `live`, `liveError` | the topic subscription is held, or why it was refused |
+| `live`, `liveError` | new messages arrive now: the topic subscription is held **and** the connection is open (or the source reports no state); or why the subscription was refused. `live` goes false during a drop, though the subscription is kept and resumes. |
+| `connection` | the realtime connection's state as last reported (`idle`, `connecting`, `open`, `reconnecting`, `paused`, `closed`): the source's `state` at start, then each `onStateChange`. `null` without a source, or when it reports none. |
+| `reconnecting` | the connection dropped and is coming back (`reconnecting`, or `connecting` after a drop). A first connect is not a reconnect. |
 | `lastSeq` | the newest stored `seq` |
 
 ## How it stays correct

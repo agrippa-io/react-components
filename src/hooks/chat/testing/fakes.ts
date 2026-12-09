@@ -160,6 +160,7 @@ export class FakeChatRealtime implements ChatRealtimeSource {
   subscribed: string[] = []
   unsubscribed: string[] = []
   refuse: unknown = null
+  state: ChatRealtimeState | undefined = undefined
 
   on(_type: 'chat.*', handler: (message: ChatRealtimeMessage) => void): () => void {
     this.handlers.add(handler)
@@ -200,6 +201,7 @@ export class FakeChatRealtime implements ChatRealtimeSource {
   }
 
   setState(state: ChatRealtimeState): void {
+    this.state = state
     for (const handler of [...this.stateHandlers]) handler(state)
   }
 }
