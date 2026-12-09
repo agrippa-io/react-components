@@ -29,6 +29,11 @@
       "import": "./dist/chat-ui.es.js",
       "require": "./dist/chat-ui.cjs.js"
     },
+    "./notifications": {
+      "types": "./dist/components/molecules/Notifications/index.d.ts",
+      "import": "./dist/notifications.es.js",
+      "require": "./dist/notifications.cjs.js"
+    },
     "./theme": {
       "types": "./dist/theme/index.d.ts",
       "import": "./dist/theme.es.js",
@@ -50,6 +55,9 @@
       ],
       "chat/ui": [
         "dist/components/molecules/Chat/index.d.ts"
+      ],
+      "notifications": [
+        "dist/components/molecules/Notifications/index.d.ts"
       ],
       "theme": [
         "dist/theme/index.d.ts"

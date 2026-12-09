@@ -121,4 +121,20 @@ describe('NotificationList', () => {
     rerender(<NotificationList notifications={NOTIFICATIONS} hasMore />)
     expect(screen.queryByRole('button', { name: 'Load more' })).not.toBeInTheDocument()
   })
+
+  it('shows a meta line under the body for the rows that have one', () => {
+    const [first, second] = NOTIFICATIONS
+    render(
+      <NotificationList
+        notifications={[first, second]}
+        timeOptions={STORY_TIME}
+        meta={(n) => (n.id === first.id ? `Invoice paid · This organization` : null)}
+      />,
+    )
+    const metas = screen.getAllByTestId('notification-meta')
+    expect(metas).toHaveLength(1)
+    expect(metas[0]).toHaveTextContent('Invoice paid · This organization')
+    const row = document.querySelector(`[data-notification-id="${first.id}"]`) as HTMLElement
+    expect(within(row).getByTestId('notification-meta')).toBe(metas[0])
+  })
 })

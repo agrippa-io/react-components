@@ -142,6 +142,18 @@ and MUI: a browser app imports the subpath so it doesn't bundle the root's email
 renderer (mjml is Node-only). See
 [`src/components/molecules/Usage/README.md`](./src/components/molecules/Usage/README.md).
 
+### Notifications
+
+`molecules/Notifications` holds `NotificationBell` (the header bell with the
+unread count and a popover of the newest rows) and `NotificationList` (the
+inbox rows, with loading, failed, empty and `Load more` states), plus helpers
+that apply the live `notify.*` events to the rows an app holds. They take
+`node-service-notifications`' inbox rows as they are. They are exported from
+the package root and from the `@agrippa-io/react-components/notifications`
+subpath, which needs only React and MUI: a browser app imports the subpath so
+it doesn't bundle the root's email renderer (mjml is Node-only). See
+[`src/components/molecules/Notifications/README.md`](./src/components/molecules/Notifications/README.md).
+
 ### Chat
 
 `molecules/Chat` holds the chat UI kit (chat-1). `ConversationList` shows the

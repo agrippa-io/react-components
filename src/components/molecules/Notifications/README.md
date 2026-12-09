@@ -6,13 +6,15 @@ the portal's header and `/inbox` route pass the API data, and the live
 `notify.*` events, straight in. They hold no data themselves: the app owns the
 rows and the count, and the components show what they are given.
 
-| Component | Shows | Fed from |
-|---|---|---|
+| Component          | Shows                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        | Fed from                                                                                                                                                                                                                                        |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `NotificationBell` | A bell with the unread count on a badge (`99+` above 99; hidden at 0) and in its accessible name (`Notifications, 3 unread`), announced politely as it changes. Clicking it opens a popover with the newest `maxItems` (5) rows, `Mark all as read` (disabled when nothing is unread) and `View all`. Opening a row calls `onOpen` with its link, marks it read (`markReadOnOpen`, on by default) and closes the popover. Open state is its own, or controlled with `open` / `onOpenChange`. | `count`: `GET /notifications/v1/users/{userId}/notifications/unread-count` → `count`, then the `count` of each `notify.created` / `notify.read` / `notify.read_all`. `notifications`: `GET …/notifications?limit=5`, plus `notify.created` rows |
-| `NotificationList` | One row per notification: an unread dot and tint, the title (bold while unread), the body (two lines, one when `dense`), how long ago (`Just now`, `5m`, `3h`, `Yesterday`, `Wed`, `Nov 20`), and a mark-read button on unread rows. With `onOpen` a row is a button; without it, a row with a link is a plain link (an external one opens in a new tab) and a row without one is not clickable. Has loading, failed (with retry), empty and `Load more` states. | `GET …/notifications?limit=&offset=&unread=` → `items[]` |
+| `NotificationList` | One row per notification: an unread dot and tint, the title (bold while unread), the body (two lines, one when `dense`), how long ago (`Just now`, `5m`, `3h`, `Yesterday`, `Wed`, `Nov 20`), and a mark-read button on unread rows. With `onOpen` a row is a button; without it, a row with a link is a plain link (an external one opens in a new tab) and a row without one is not clickable. Has loading, failed (with retry), empty and `Load more` states. `meta(n)` adds a caption line under a row's body (the inbox's type and organization).                             | `GET …/notifications?limit=&offset=&unread=` → `items[]`                                                                                                                                                                                        |
 
 ```tsx
-import { NotificationBell, NotificationList } from '@agrippa-io/react-components'
+// In a browser app, import the subpath: it needs only React and MUI, while the
+// package root also carries the email renderer (mjml, which is Node-only).
+import { NotificationBell, NotificationList } from '@agrippa-io/react-components/notifications'
 
 <NotificationBell
   count={unread.count}
@@ -51,10 +53,10 @@ the service's `InboxNotification` fits as it is:
 The helpers apply the `notify.*` events to the rows the app holds, so the
 bell and the list update without a refetch:
 
-| Event | Helper |
-|---|---|
-| `notify.created` | `upsertNotification(rows, row)`: newest first, one row per id (delivery is at least once) |
-| `notify.read` | `markNotificationRead(rows, id, readAt)` |
+| Event             | Helper                                                                                                                                               |
+| ----------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `notify.created`  | `upsertNotification(rows, row)`: newest first, one row per id (delivery is at least once)                                                            |
+| `notify.read`     | `markNotificationRead(rows, id, readAt)`                                                                                                             |
 | `notify.read_all` | `markAllNotificationsRead(rows, readAt, organizationId)`: only that scope, as the service's read-all is; leave `organizationId` out to mark them all |
 
 Take the badge's count from each event's `count`. On a reconnect, refetch the
