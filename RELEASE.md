@@ -24,6 +24,17 @@ yarn add @agrippa-io/react-components@dev        # dev prerelease
 yarn add @agrippa-io/react-components@canary     # PR canary
 ```
 
+## Every publish needs a 2FA approval
+
+npm requires 2FA to publish this package, so CI runs `npm stage publish`: the
+version waits on npm, and is not installable until a maintainer approves it
+(`npm stage list @agrippa-io/react-components`, then
+`npm stage approve <stage-id>`, or npmjs.com → Staged Packages; needs npm
+11.15.0 or later). `latest` and `staging` are staged on every push to `main`
+and `release/*`. `dev` and `canary` are staged only when the repository variable
+`STAGE_DEV_BUILDS` is `'true'`; it is unset, so their jobs are skipped. Where
+this document says those versions are "published", read "staged".
+
 ## Workflows
 
 ### `ci.yml` — pull request validation + canary publish

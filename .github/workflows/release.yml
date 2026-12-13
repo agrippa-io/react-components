@@ -45,11 +45,17 @@ jobs:
     secrets:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
+  # npm requires 2FA to publish, so CI only STAGES versions: a maintainer
+  # approves each one with 2FA (`npm stage approve <id>` or npmjs.com → Staged
+  # Packages), and the job summary prints the commands. Every develop merge
+  # would need an approval, so dev versions are staged only when the repository
+  # variable STAGE_DEV_BUILDS is 'true' (as in node-devkit).
+  #
   # dev publishes need the PR number + merge SHA in the suffix.
   # compute-dev-suffix does the PR lookup once and exposes the composed
   # suffix to publish-dev below.
   compute-dev-suffix:
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/develop' && vars.STAGE_DEV_BUILDS == 'true'
     needs: build
     runs-on: ubuntu-latest
     permissions:
@@ -62,13 +68,14 @@ jobs:
         uses: agrippa-io/github-actions/npm/actions/compute-dev-suffix@v1
 
   publish-dev:
-    if: github.ref == 'refs/heads/develop'
+    if: github.ref == 'refs/heads/develop' && vars.STAGE_DEV_BUILDS == 'true'
     needs: [build, compute-dev-suffix]
     uses: agrippa-io/github-actions/.github/workflows/npm-publish-prerelease.yml@v1
     with:
       npm-scope: '@agrippa-io'
       dist-tag: dev
       version-suffix: ${{ needs.compute-dev-suffix.outputs.suffix }}
+      mode: stage
     secrets:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
@@ -80,6 +87,7 @@ jobs:
       npm-scope: '@agrippa-io'
       dist-tag: staging
       version-suffix: rc.${{ github.run_number }}
+      mode: stage
     secrets:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
@@ -89,6 +97,9 @@ jobs:
     uses: agrippa-io/github-actions/.github/workflows/npm-publish-latest.yml@v1
     with:
       npm-scope: '@agrippa-io'
+      # npm requires 2FA to publish: stage it, and a maintainer approves it
+      # with 2FA (as platform-contracts and realtime-client do).
+      mode: stage
     secrets:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
