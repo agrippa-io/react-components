@@ -10,7 +10,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 export default defineConfig({
   build: {
     lib: {
-      // Six entry points: the whole library; `chat`, the headless chat hook
+      // Seven entry points: the whole library; `chat`, the headless chat hook
       // (`@agrippa-io/react-components/chat`), which imports React and nothing
       // else so a React Native app can use it without the web components;
       // `chat-ui` (`@agrippa-io/react-components/chat/ui`), the chat UI kit
@@ -21,7 +21,10 @@ export default defineConfig({
       // `theme` (`@agrippa-io/react-components/theme`), the shared MUI themes;
       // and `usage` (`@agrippa-io/react-components/usage`), the usage tiles,
       // quota bar and chart on React and MUI alone, so a browser app gets them
-      // without the root's email renderer (mjml, which is Node-only).
+      // without the root's email renderer (mjml, which is Node-only);
+      // and `notifications` (`@agrippa-io/react-components/notifications`), the
+      // NotificationBell and NotificationList on React and MUI alone, likewise
+      // free of mjml.
       entry: {
         index: './src/index.ts',
         chat: './src/hooks/chat/index.ts',
@@ -29,6 +32,7 @@ export default defineConfig({
         'chat-testing': './src/hooks/chat/testing/index.ts',
         theme: './src/theme/index.ts',
         usage: './src/components/molecules/Usage/index.ts',
+        notifications: './src/components/molecules/Notifications/index.ts',
       },
       name: '@agrippa-io/react-components', // Sets the name of the generated library.
       fileName: (format, entryName) => `${entryName}.${format}.js`, // index.es.js, chat.cjs.js, ...
