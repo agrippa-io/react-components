@@ -83,3 +83,11 @@ mirror the portal's notification mocks (react-dev-portal
 - **NotificationList:** default, dense, interactive mark read (with a `play`
   test), as links, all read, more pages, loading more, loading, failed and
   empty.
+
+## Subpath entry
+
+`NotificationBell`, `NotificationList` and the helpers are also published from
+`@agrippa-io/react-components/notifications`, a separate build entry on React and
+MUI alone. A browser app imports it instead of the package root, whose email
+renderer pulls `mjml` into the bundle. The package declares `sideEffects: false`
+so unused exports tree-shake away.
