@@ -38,6 +38,11 @@
       "types": "./dist/components/molecules/Usage/index.d.ts",
       "import": "./dist/usage.es.js",
       "require": "./dist/usage.cjs.js"
+    },
+    "./notifications": {
+      "types": "./dist/components/molecules/Notifications/index.d.ts",
+      "import": "./dist/notifications.es.js",
+      "require": "./dist/notifications.cjs.js"
     }
   },
   "typesVersions": {
@@ -56,6 +61,9 @@
       ],
       "usage": [
         "dist/components/molecules/Usage/index.d.ts"
+      ],
+      "notifications": [
+        "dist/components/molecules/Notifications/index.d.ts"
       ]
     }
   },
@@ -173,5 +181,6 @@
     "vite-plugin-dts": "^3.6.4",
     "vitest": "^3.0.0",
     "zod": "^3.23.8"
-  }
+  },
+  "sideEffects": false
 }
