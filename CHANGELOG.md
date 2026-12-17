@@ -15,6 +15,24 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-17
+
+### Added
+
+- **`/notifications` subpath**: `NotificationBell` and `NotificationList` from
+  `@agrippa-io/react-components/notifications`, without the rest of the root
+  bundle.
+
+### Changed
+
+- The optional peer `@agrippa-io/realtime-client` accepts `^2.0.0` as well as
+  `^1.0.0` (types only).
+- `"sideEffects": false`, so bundlers can drop unused components.
+
+## [0.2.0] - 2026-12-16
+
+Includes what shipped in 0.1.0, which had no section of its own.
+
 ### Added
 
 - **Shared theme** (`src/theme`): the light and dark sky MUI themes that
