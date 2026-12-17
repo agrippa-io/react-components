@@ -5,6 +5,20 @@ import type { SxProps, Theme } from '@mui/material'
 import type { ChatMessageView, ChatPerson, ChatReadPositionView } from '../chat.types'
 import { buildMessageRows, formatDayLabel, type ChatRow } from '../chat.utils'
 import { MessageItem } from './MessageItem'
+import {
+  DeleteMessageDialog,
+  MessageEditor,
+  ReportMessageDialog,
+  type MessageActionKind,
+} from './MessageActions'
+import {
+  EDIT_BODY_MAX,
+  actionErrorMessage,
+  buildEdit,
+  checkReason,
+  messageActions,
+  type MessageEdit,
+} from './messageActions.utils'
 import { computeVirtualRange } from './virtual'
 
 export interface MessageListProps {
@@ -28,6 +42,28 @@ export interface MessageListProps {
   onRetry?: (message: ChatMessageView) => void
   /** Drop a failed message. */
   onDiscard?: (message: ChatMessageView) => void
+  /**
+   * Save an edit of the viewer's own message: `PATCH …/messages/:seq` with
+   * `{ body, mentions }`. Offers Edit on their stored messages; a rejection
+   * keeps the editor open with the error's message.
+   */
+  onEdit?: (message: ChatMessageView, edit: MessageEdit) => void | Promise<unknown>
+  /**
+   * Delete a message: `DELETE …/messages/:seq`. Offers Delete (after a
+   * confirmation) on the viewer's stored messages, and on everyone's with
+   * `canModerate`.
+   */
+  onDelete?: (message: ChatMessageView) => void | Promise<unknown>
+  /**
+   * Report another member's message with a reason:
+   * `POST …/messages/:seq/reports` with `{ reason }`. Offers Report on others'
+   * stored messages, once per message.
+   */
+  onReport?: (message: ChatMessageView, reason: string) => void | Promise<unknown>
+  /** The viewer is a conversation admin (`can_moderate`): Delete on every message. */
+  canModerate?: boolean
+  /** Longest edited body. Default 4000, the service's limit. */
+  maxLength?: number
   /** The first page is loading. */
   loading?: boolean
   /** Shown when there are no messages. */
@@ -54,11 +90,27 @@ const DEFAULT_HEIGHT = 480
 type TopRow = { kind: 'top'; key: string; state: 'loading' | 'start' }
 type Row = ChatRow | TopRow
 
+type EditState = {
+  key: string
+  message: ChatMessageView
+  draft: string
+  saving: boolean
+  error?: string
+}
+type DialogState = {
+  kind: 'delete' | 'report'
+  message: ChatMessageView
+  reason: string
+  busy: boolean
+  error?: string
+}
+
 /**
  * A conversation's messages (chat-1 6.3): virtual scrolling over measured rows,
  * older pages on scroll up with the viewport held in place, day separators, the
- * unread line, edited and deleted marks, read markers, and pending and failed
- * sends with retry. It follows new messages while the viewer is at the bottom.
+ * unread line, edited and deleted marks, read markers, pending and failed
+ * sends with retry, and per-message Edit, Delete and Report (followups-3
+ * chat-1-38). It follows new messages while the viewer is at the bottom.
  */
 export const MessageList = ({
   messages,
@@ -71,6 +123,11 @@ export const MessageList = ({
   onLoadOlder,
   onRetry,
   onDiscard,
+  onEdit,
+  onDelete,
+  onReport,
+  canModerate = false,
+  maxLength = EDIT_BODY_MAX,
   loading = false,
   emptyState = 'No messages yet. Say hello.',
   height = DEFAULT_HEIGHT,
@@ -94,6 +151,91 @@ export const MessageList = ({
   const anchorRef = useRef<{ key: string; delta: number } | null>(null)
   const loadRequestedRef = useRef(false)
   const lastKeyRef = useRef<string | undefined>(undefined)
+
+  // Per-message actions (followups-3 chat-1-38). Kept here, not in the rows, so
+  // a draft or an open dialog survives its row scrolling out of the window.
+  const [editing, setEditing] = useState<EditState | null>(null)
+  const [dialog, setDialog] = useState<DialogState | null>(null)
+  const [reported, setReported] = useState<ReadonlySet<string>>(() => new Set())
+
+  const onAction = (kind: MessageActionKind, message: ChatMessageView) => {
+    if (kind === 'edit') {
+      setEditing({ key: message.clientMessageId, message, draft: message.body, saving: false })
+    } else {
+      setDialog({ kind, message, reason: '', busy: false })
+    }
+  }
+
+  const saveEdit = async () => {
+    if (!editing || editing.saving || !onEdit) return
+    if (editing.draft === editing.message.body) {
+      setEditing(null)
+      return
+    }
+    const built = buildEdit(editing.draft, people, maxLength)
+    if ('error' in built) {
+      setEditing({ ...editing, error: built.error })
+      return
+    }
+    setEditing({ ...editing, saving: true, error: undefined })
+    try {
+      await onEdit(editing.message, built.edit)
+      setEditing((current) => (current?.key === editing.key ? null : current))
+    } catch (error) {
+      setEditing((current) =>
+        current?.key === editing.key
+          ? {
+              ...current,
+              saving: false,
+              error: actionErrorMessage(error, 'The edit was not saved. Try again.'),
+            }
+          : current,
+      )
+    }
+  }
+
+  const confirmDialog = async () => {
+    if (!dialog || dialog.busy) return
+    const { kind, message } = dialog
+    let reason = ''
+    if (kind === 'report') {
+      const checked = checkReason(dialog.reason)
+      if ('error' in checked) {
+        setDialog({ ...dialog, error: checked.error })
+        return
+      }
+      reason = checked.reason
+    }
+    setDialog({ ...dialog, busy: true, error: undefined })
+    try {
+      if (kind === 'delete') await onDelete?.(message)
+      else await onReport?.(message, reason)
+      if (kind === 'report') setReported((keys) => new Set(keys).add(message.clientMessageId))
+      setDialog(null)
+    } catch (error) {
+      setDialog((current) =>
+        current
+          ? {
+              ...current,
+              busy: false,
+              error: actionErrorMessage(
+                error,
+                kind === 'delete'
+                  ? 'The message was not deleted. Try again.'
+                  : 'The report was not sent. Try again.',
+              ),
+            }
+          : current,
+      )
+    }
+  }
+
+  // An edit ends when its message is deleted underneath it (by another device or an admin).
+  useEffect(() => {
+    if (!editing) return
+    const current = messages.find((m) => m.clientMessageId === editing.key)
+    if (!current || current.deletedAt) setEditing(null)
+  }, [messages, editing])
 
   const peopleById = useMemo(() => new Map(people.map((p) => [p.id, p])), [people])
 
@@ -261,7 +403,9 @@ export const MessageList = ({
             </Typography>
           </Divider>
         )
-      case 'message':
+      case 'message': {
+        const key = row.message.clientMessageId
+        const isEditing = editing?.key === key
         return (
           <MessageItem
             message={row.message}
@@ -272,10 +416,34 @@ export const MessageList = ({
             readBy={row.readBy.map((id) => peopleById.get(id)?.name ?? 'Unknown member')}
             onRetry={onRetry}
             onDiscard={onDiscard}
+            actions={messageActions(row.message, {
+              currentUserId,
+              canModerate,
+              reported: reported.has(key),
+              canEdit: Boolean(onEdit),
+              canDelete: Boolean(onDelete),
+              canReport: Boolean(onReport),
+            })}
+            onAction={onAction}
+            reported={reported.has(key)}
+            editor={
+              isEditing && editing ? (
+                <MessageEditor
+                  value={editing.draft}
+                  onChange={(draft) => setEditing({ ...editing, draft, error: undefined })}
+                  onSave={() => void saveEdit()}
+                  onCancel={() => setEditing(null)}
+                  saving={editing.saving}
+                  error={editing.error}
+                  maxLength={maxLength}
+                />
+              ) : undefined
+            }
             timeZone={timeZone}
             locale={locale}
           />
         )
+      }
     }
   }
 
@@ -327,6 +495,23 @@ export const MessageList = ({
           Jump to latest
         </Button>
       )}
+      <DeleteMessageDialog
+        open={dialog?.kind === 'delete'}
+        busy={dialog?.busy}
+        error={dialog?.kind === 'delete' ? dialog.error : undefined}
+        asModerator={dialog?.kind === 'delete' && dialog.message.authorId !== currentUserId}
+        onConfirm={() => void confirmDialog()}
+        onClose={() => setDialog(null)}
+      />
+      <ReportMessageDialog
+        open={dialog?.kind === 'report'}
+        reason={dialog?.kind === 'report' ? dialog.reason : ''}
+        onReasonChange={(reason) => dialog && setDialog({ ...dialog, reason, error: undefined })}
+        busy={dialog?.busy}
+        error={dialog?.kind === 'report' ? dialog.error : undefined}
+        onConfirm={() => void confirmDialog()}
+        onClose={() => setDialog(null)}
+      />
     </Box>
   )
 }

@@ -7,6 +7,18 @@
   resolved "https://registry.yarnpkg.com/@adobe/css-tools/-/css-tools-4.4.4.tgz#2856c55443d3d461693f32d2b96fb6ea92e1ffa9"
   integrity sha512-Elp+iwUx5rN5+Y8xLt5/GRoG20WGoDCQ/1Fb+1LiGtvwbDavuSk0jhD/eZdckHAuzcDzccnkv+rEjyWfRx18gg==
 
+"@agrippa-io/platform-contracts@^1.5.0":
+  version "1.5.0"
+  resolved "https://registry.yarnpkg.com/@agrippa-io/platform-contracts/-/platform-contracts-1.5.0.tgz#b19df322d911f67d63899a489a989842285e26fc"
+  integrity sha512-vDObPJgH4xSM4zjyW8cn36WnmbUbDRK9oZjHQ4y1Gpp2oEbbZxYY6UyAxd9oDgLZDfsrd8WNwbZi84RnaPx1Vg==
+  dependencies:
+    zod-to-json-schema "^3.25.2"
+
+"@agrippa-io/realtime-client@^1.0.0":
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/@agrippa-io/realtime-client/-/realtime-client-1.0.0.tgz#8c47366d101a66b315bcac15bb07f68fbcdfccd8"
+  integrity sha512-a7tmDUyy8Hv152uhVQon1ano7ZAyWvMFC8usXX/QpdViquVIa63a9vQw2R+VNXYDcQR67g61Zm2dMdGAiww0Gg==
+
 "@ampproject/remapping@^2.3.0":
   version "2.3.0"
   resolved "https://registry.yarnpkg.com/@ampproject/remapping/-/remapping-2.3.0.tgz#ed441b6fa600072520ce18b43d2c8cc8caecc7f4"
@@ -7039,3 +7051,13 @@ z-schema@~5.0.2:
     validator "^13.7.0"
   optionalDependencies:
     commander "^10.0.0"
+
+zod-to-json-schema@^3.25.2:
+  version "3.25.2"
+  resolved "https://registry.yarnpkg.com/zod-to-json-schema/-/zod-to-json-schema-3.25.2.tgz#3fa799a7badd554541472fb65843fdc460b2e5aa"
+  integrity sha512-O/PgfnpT1xKSDeQYSCfRI5Gy3hPf91mKVDuYLUHZJMiDFptvP41MSnWofm8dnCm0256ZNfZIM7DSzuSMAFnjHA==
+
+zod@^3.23.8:
+  version "3.25.76"
+  resolved "https://registry.yarnpkg.com/zod/-/zod-3.25.76.tgz#26841c3f6fd22a6a2760e7ccb719179768471e34"
+  integrity sha512-gzUt/qt81nXsFGKIFcC3YnfEAx5NkunCfnDlvuBSSFS02bcXu4Lmea0AFIUwbLWxWPx3d9p8S5QoaujKcNQxcQ==

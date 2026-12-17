@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useRef, useState } from 'react'
 import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Box, Paper } from '@mui/material'
 
@@ -150,3 +150,40 @@ const WithComposerDemo = (args: React.ComponentProps<typeof MessageList>) => {
  * with the same client message ID.
  */
 export const WithComposer: Story = { render: (args) => <WithComposerDemo {...args} /> }
+
+const WithActionsDemo = (args: React.ComponentProps<typeof MessageList>) => {
+  const [messages, setMessages] = useState<ChatMessageView[]>(conversation)
+  const calls = useRef(0)
+  // Every third action fails, to show how an error keeps the editor or dialog open.
+  const act = async () => {
+    calls.current += 1
+    const n = calls.current
+    await new Promise((resolve) => setTimeout(resolve, 400))
+    if (n % 3 === 0) throw new Error('The service did not answer. Try again.')
+  }
+  const update = (seq: number | undefined, change: Partial<ChatMessageView>) =>
+    setMessages((all) => all.map((m) => (m.seq === seq ? { ...m, ...change } : m)))
+  return (
+    <MessageList
+      {...args}
+      messages={messages}
+      onEdit={async (message, edit) => {
+        await act()
+        update(message.seq, { ...edit, editedAt: new Date().toISOString() })
+      }}
+      onDelete={async (message) => {
+        await act()
+        update(message.seq, { body: '', mentions: [], deletedAt: new Date().toISOString() })
+      }}
+      onReport={act}
+    />
+  )
+}
+
+/** Edit and Delete on your messages, Report on others' (followups-3 chat-1-38). */
+export const WithActions: Story = { render: (args) => <WithActionsDemo {...args} /> }
+
+/** A conversation admin can delete anyone's message. */
+export const WithActionsAsModerator: Story = {
+  render: (args) => <WithActionsDemo {...args} canModerate />,
+}

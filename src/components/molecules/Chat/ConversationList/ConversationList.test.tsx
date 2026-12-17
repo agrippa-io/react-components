@@ -1,10 +1,14 @@
 import React from 'react'
 import { fireEvent, render, screen, within } from '@testing-library/react'
+import { ThemeProvider, createTheme, getContrastRatio, hexToRgb } from '@mui/material/styles'
 
 import { ConversationList } from './ConversationList'
 import { CONVERSATIONS, STORY_TIME } from './storybook/conversations.fixtures'
 
 const rowOf = (name: RegExp) => screen.getByRole('button', { name })
+
+/** A theme colour as the browser reports it in a computed style. */
+const toCss = (color: string) => (color.startsWith('#') ? hexToRgb(color) : color)
 
 describe('ConversationList', () => {
   it('shows each conversation with its last message, time and badges', () => {
@@ -134,4 +138,26 @@ describe('ConversationList', () => {
     rerender(<ConversationList conversations={[]} emptyMessage="Nothing here" />)
     expect(screen.getByText('Nothing here')).toBeInTheDocument()
   })
+
+  it.each(['light', 'dark'] as const)(
+    'gives avatar initials WCAG AA contrast in %s mode',
+    (mode) => {
+      const theme = createTheme({ palette: { mode } })
+      render(
+        <ThemeProvider theme={theme}>
+          <ConversationList
+            conversations={[{ ...CONVERSATIONS[0], presence: undefined }]}
+            timeOptions={STORY_TIME}
+          />
+        </ThemeProvider>,
+      )
+      const avatar = screen.getByText('GH').closest('.MuiAvatar-root') as HTMLElement
+      const style = getComputedStyle(avatar)
+      expect(style.backgroundColor).toBe(toCss(theme.palette.primary.main))
+      expect(style.color).toBe(toCss(theme.palette.primary.contrastText))
+      expect(
+        getContrastRatio(theme.palette.primary.main, theme.palette.primary.contrastText),
+      ).toBeGreaterThanOrEqual(4.5)
+    },
+  )
 })

@@ -1,5 +1,6 @@
 import React from 'react'
 import { act, fireEvent, render, screen, within } from '@testing-library/react'
+import { ThemeProvider, createTheme, getContrastRatio, hexToRgb } from '@mui/material/styles'
 
 import { MessageList, type MessageListProps } from './MessageList'
 import { formatReaders } from './MessageItem'
@@ -20,6 +21,9 @@ const setScroll = (el: HTMLElement, { top, height }: { top: number; height: numb
   el.scrollTop = top
   fireEvent.scroll(el)
 }
+
+/** A theme colour as the browser reports it in a computed style. */
+const toCss = (color: string) => (color.startsWith('#') ? hexToRgb(color) : color)
 
 describe('MessageList', () => {
   it('shows day separators, authors, edited and deleted messages and mentions', () => {
@@ -253,4 +257,25 @@ describe('formatReaders', () => {
     expect(formatReaders(['A', 'B', 'C'])).toBe('A, B and C')
     expect(formatReaders(['A', 'B', 'C', 'D', 'E'])).toBe('A, B and 3 others')
   })
+})
+
+describe('MessageList avatars', () => {
+  it.each(['light', 'dark'] as const)(
+    'gives avatar initials WCAG AA contrast in %s mode',
+    (mode) => {
+      const theme = createTheme({ palette: { mode } })
+      render(
+        <ThemeProvider theme={theme}>
+          <MessageList {...base} messages={conversation} />
+        </ThemeProvider>,
+      )
+      const avatar = screen.getAllByText('GH')[0].closest('.MuiAvatar-root') as HTMLElement
+      const style = getComputedStyle(avatar)
+      expect(style.backgroundColor).toBe(toCss(theme.palette.primary.main))
+      expect(style.color).toBe(toCss(theme.palette.primary.contrastText))
+      expect(
+        getContrastRatio(theme.palette.primary.main, theme.palette.primary.contrastText),
+      ).toBeGreaterThanOrEqual(4.5)
+    },
+  )
 })

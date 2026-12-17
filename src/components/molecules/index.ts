@@ -1,4 +1,5 @@
 export * from './Field'
+export * from './MapGoogle'
 export * from './Usage'
 export * from './Chat'
 export * from './Notifications'

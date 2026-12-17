@@ -1,3 +1,5 @@
 export * from './MessageList'
 export * from './MessageItem'
 export * from './virtual'
+export * from './MessageActions'
+export * from './messageActions.utils'

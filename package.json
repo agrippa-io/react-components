@@ -1,6 +1,6 @@
 {
   "name": "@agrippa-io/react-components",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "type": "module",
   "files": [
     "/dist"
@@ -18,12 +18,44 @@
       "types": "./dist/hooks/chat/index.d.ts",
       "import": "./dist/chat.es.js",
       "require": "./dist/chat.cjs.js"
+    },
+    "./chat/testing": {
+      "types": "./dist/hooks/chat/testing/index.d.ts",
+      "import": "./dist/chat-testing.es.js",
+      "require": "./dist/chat-testing.cjs.js"
+    },
+    "./chat/ui": {
+      "types": "./dist/components/molecules/Chat/index.d.ts",
+      "import": "./dist/chat-ui.es.js",
+      "require": "./dist/chat-ui.cjs.js"
+    },
+    "./theme": {
+      "types": "./dist/theme/index.d.ts",
+      "import": "./dist/theme.es.js",
+      "require": "./dist/theme.cjs.js"
+    },
+    "./usage": {
+      "types": "./dist/components/molecules/Usage/index.d.ts",
+      "import": "./dist/usage.es.js",
+      "require": "./dist/usage.cjs.js"
     }
   },
   "typesVersions": {
     "*": {
       "chat": [
         "dist/hooks/chat/index.d.ts"
+      ],
+      "chat/testing": [
+        "dist/hooks/chat/testing/index.d.ts"
+      ],
+      "chat/ui": [
+        "dist/components/molecules/Chat/index.d.ts"
+      ],
+      "theme": [
+        "dist/theme/index.d.ts"
+      ],
+      "usage": [
+        "dist/components/molecules/Usage/index.d.ts"
       ]
     }
   },
@@ -37,7 +69,17 @@
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-hook-form": "^7.0.0",
-    "react-redux": "^8.0.0 || ^9.0.0"
+    "react-redux": "^8.0.0 || ^9.0.0",
+    "@agrippa-io/platform-contracts": "^1.5.0",
+    "@agrippa-io/realtime-client": "^1.0.0"
+  },
+  "peerDependenciesMeta": {
+    "@agrippa-io/platform-contracts": {
+      "optional": true
+    },
+    "@agrippa-io/realtime-client": {
+      "optional": true
+    }
   },
   "dependencies": {
     "@emotion/react": "^11.10.5",
@@ -89,6 +131,8 @@
     "@types/react-dom": "^18.3.0"
   },
   "devDependencies": {
+    "@agrippa-io/platform-contracts": "^1.5.0",
+    "@agrippa-io/realtime-client": "^1.0.0",
     "@storybook/addon-links": "^10.3.6",
     "@storybook/addon-mcp": "^0.6.0",
     "@storybook/addon-vitest": "^10.3.6",
@@ -127,6 +171,7 @@
     "ts-node": "^10.9.2",
     "vite": "^5.0.8",
     "vite-plugin-dts": "^3.6.4",
-    "vitest": "^3.0.0"
+    "vitest": "^3.0.0",
+    "zod": "^3.23.8"
   }
 }

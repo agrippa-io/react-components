@@ -71,7 +71,14 @@ const ConversationAvatar = ({ conversation }: { conversation: ConversationSummar
       src={avatarUrl}
       alt=""
       variant={kind === 'channel' ? 'rounded' : 'circular'}
-      sx={{ width: 40, height: 40, fontSize: '0.95rem' }}
+      sx={{
+        width: 40,
+        height: 40,
+        fontSize: '0.95rem',
+        // MUI's default greys fail WCAG AA contrast for the initials in both modes.
+        bgcolor: 'primary.main',
+        color: 'primary.contrastText',
+      }}
     >
       {kind === 'channel' ? '#' : conversationInitials(title)}
     </Avatar>

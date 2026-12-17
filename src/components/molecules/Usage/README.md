@@ -11,8 +11,15 @@ Quantities are `number | string`: the service sends decimal strings.
 | `UsageTile` | One meter's usage this period: the value (compact, with the full figure on hover), a status chip, a `QuotaBar`, the limit's source and a caption. Has loading, error and clickable variants. With no limit, it shows the value alone. | the same summary line, or `month.used` for a meter with no quota |
 | `UsageChart` | Usage over time, one stacked layer per group, as areas (default) or bars. Has a y axis in the meter's unit, UTC bucket labels per granularity, a legend with each group's total, and a tooltip per bucket. `other` series are grey. Shows a message when empty and a skeleton while loading. Built in plain SVG, so it adds no dependency. | `GET /usage/v1/series` → `series[]` (`key`, `other`, `points[]`), with `granularity` and `unit` |
 
+## Importing
+
+From the package root, or from the `usage` subpath. A browser app should use
+the subpath: it depends on React and MUI only, while the root also carries the
+MJML email renderer, which pulls Node-only modules (`mjml`, `html-minifier`)
+into a browser bundle.
+
 ```tsx
-import { QuotaBar, UsageChart, UsageTile } from '@agrippa-io/react-components'
+import { QuotaBar, UsageChart, UsageTile } from '@agrippa-io/react-components/usage'
 
 <UsageTile label="Input tokens" unit="tokens" value={q.used} limit={q.limit} status={q.status}
   limitKind={q.limitKind} source="Override" caption="This month" />

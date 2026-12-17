@@ -65,6 +65,11 @@ plus the deployed Storybook origin.
 
 ### Rotation checklist
 
+> **Operator walkthrough:** the step-by-step rotation of both leaked keys (exact
+> console paths, commands that never print the key, checks) is the internal
+> recipe [`operator-rotate-leaked-maps-and-grafana-keys`](https://github.com/agrippa-io/node-service-docs/blob/develop/docs/recipes/operator-rotate-leaked-maps-and-grafana-keys.md)
+> (`operator-actions-0` 3.10). Change it along with this section.
+
 Two keys were committed earlier and **stay readable in git history and in
 published npm versions** (`dist/` bundles from 2023–2024 and every version
 that exported `MapGoogleConfig`). History is not rewritten, so **rotating is
@@ -131,7 +136,10 @@ for theming changes.
 `molecules/Usage` holds `UsageTile` (a value against its limit), `QuotaBar` (a
 quota as a bar) and `UsageChart` (a stacked time series in plain SVG, with no
 chart dependency). They take the shapes `node-service-usage` returns (decimal
-strings, `series[]`, `quotas[]`). See
+strings, `series[]`, `quotas[]`). They are exported from the package root and
+from the `@agrippa-io/react-components/usage` subpath, which needs only React
+and MUI: a browser app imports the subpath so it doesn't bundle the root's email
+renderer (mjml is Node-only). See
 [`src/components/molecules/Usage/README.md`](./src/components/molecules/Usage/README.md).
 
 ### Chat
@@ -141,7 +149,10 @@ viewer's conversations with unread and mention badges, the last message and
 presence. `MessageList` shows a conversation with virtual scrolling, older
 pages on scroll, day separators, edited and deleted messages, read markers and
 pending and failed sends. `Composer` is the input, with `@` mentions, Enter to
-send and an optimistic send with retry. They are exported from the package. See
+send and an optimistic send with retry. They are exported from the package root
+and from the `@agrippa-io/react-components/chat/ui` subpath, which needs only
+React and MUI: a browser app imports the subpath so it doesn't bundle the root's
+email renderer (mjml is Node-only). See
 [`src/components/molecules/Chat/README.md`](./src/components/molecules/Chat/README.md).
 
 ### Chat hook
@@ -152,6 +163,14 @@ from history after a reconnect or a truncated resume. It imports React only and
 is also published as the `@agrippa-io/react-components/chat` subpath, so React
 Native apps use it without the web components. See
 [`src/hooks/chat/README.md`](./src/hooks/chat/README.md).
+
+### Theme
+
+`theme` holds the shared light and dark MUI themes (`lightTheme`,
+`darkTheme`, `getTheme(mode)` with `'system'` following the OS), AA-checked in
+both modes. They are exported from the package and from the
+`@agrippa-io/react-components/theme` subpath, which imports MUI only. See
+[`src/theme/README.md`](./src/theme/README.md).
 
 ### Email templates (MJML)
 

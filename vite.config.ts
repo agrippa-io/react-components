@@ -10,10 +10,26 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 export default defineConfig({
   build: {
     lib: {
-      // Two entry points: the whole library, and `chat`, the headless chat hook
+      // Six entry points: the whole library; `chat`, the headless chat hook
       // (`@agrippa-io/react-components/chat`), which imports React and nothing
-      // else so a React Native app can use it without the web components.
-      entry: { index: './src/index.ts', chat: './src/hooks/chat/index.ts' },
+      // else so a React Native app can use it without the web components;
+      // `chat-ui` (`@agrippa-io/react-components/chat/ui`), the chat UI kit
+      // (ConversationList, MessageList, Composer) on React and MUI alone, so a
+      // browser app gets it without the root's email renderer (mjml);
+      // `chat-testing` (`@agrippa-io/react-components/chat/testing`), the fake
+      // history server and realtime source for apps' own stories and tests;
+      // `theme` (`@agrippa-io/react-components/theme`), the shared MUI themes;
+      // and `usage` (`@agrippa-io/react-components/usage`), the usage tiles,
+      // quota bar and chart on React and MUI alone, so a browser app gets them
+      // without the root's email renderer (mjml, which is Node-only).
+      entry: {
+        index: './src/index.ts',
+        chat: './src/hooks/chat/index.ts',
+        'chat-ui': './src/components/molecules/Chat/index.ts',
+        'chat-testing': './src/hooks/chat/testing/index.ts',
+        theme: './src/theme/index.ts',
+        usage: './src/components/molecules/Usage/index.ts',
+      },
       name: '@agrippa-io/react-components', // Sets the name of the generated library.
       fileName: (format, entryName) => `${entryName}.${format}.js`, // index.es.js, chat.cjs.js, ...
       formats: ['cjs', 'es'], // Specifies the output formats (CommonJS and ES modules).
@@ -37,6 +53,10 @@ export default defineConfig({
         'mjml',
         'mjml-browser',
         'react-input-mask',
+        // Field and MapGoogle (followups-3 chat-1-33): runtime dependencies the
+        // consumer installs with the package, so the bundle does not inline them.
+        'google-map-react',
+        'credit-card-type',
         /^@emotion\//,
         /^@mui\//,
         /^@reduxjs\//,
@@ -75,7 +95,6 @@ export default defineConfig({
         '**/storybook/**',
         '**/*.test.ts',
         '**/*.test.tsx',
-        '**/testing/**',
       ],
     }),
   ], // Uses the 'vite-plugin-dts' plugin for generating TypeScript declaration files (d.ts).

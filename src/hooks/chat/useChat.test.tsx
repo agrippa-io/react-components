@@ -7,7 +7,7 @@ import * as library from '../../index'
 import {
   CONVERSATION,
   FakeChatServer,
-  FakeRealtime,
+  FakeChatRealtime,
   ME,
   OTHER_CONVERSATION,
   flush,
@@ -23,7 +23,7 @@ describe('useChat', () => {
       ...range(1, 5),
       message(1, { conversationId: OTHER_CONVERSATION, messageId: 'o-1', body: 'elsewhere' }),
     ])
-    const realtime = new FakeRealtime()
+    const realtime = new FakeChatRealtime()
     const props: UseChatOptions = {
       conversationId: CONVERSATION,
       userId: ME,
