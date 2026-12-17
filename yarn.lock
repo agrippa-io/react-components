@@ -14,10 +14,12 @@
   dependencies:
     zod-to-json-schema "^3.25.2"
 
-"@agrippa-io/realtime-client@^1.0.0":
-  version "1.0.0"
-  resolved "https://registry.yarnpkg.com/@agrippa-io/realtime-client/-/realtime-client-1.0.0.tgz#8c47366d101a66b315bcac15bb07f68fbcdfccd8"
-  integrity sha512-a7tmDUyy8Hv152uhVQon1ano7ZAyWvMFC8usXX/QpdViquVIa63a9vQw2R+VNXYDcQR67g61Zm2dMdGAiww0Gg==
+"@agrippa-io/realtime-client@^2.0.0":
+  version "2.0.0"
+  resolved "https://registry.yarnpkg.com/@agrippa-io/realtime-client/-/realtime-client-2.0.0.tgz#46029ef94cd57d701d15cf65f1d0bdb14fbbf16e"
+  integrity sha512-VQHUTlXPdvPMMU5NywIiBUSTOSujoayFVroDzexO5/6UMj0G7pZtGERm/XZUHaUe66Zb4QNlpWjz1VPQApRmug==
+  dependencies:
+    "@agrippa-io/platform-contracts" "^1.5.0"
 
 "@ampproject/remapping@^2.3.0":
   version "2.3.0"
