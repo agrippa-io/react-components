@@ -112,13 +112,18 @@ jobs:
   gitleaks:
     uses: agrippa-io/github-actions/.github/workflows/gitleaks.yml@v1.9.1
 
+  # Validate deploy.yaml with the published deploy-kit (deploy-kit-1 3.7).
+  # Pinned to main until agrippa-io/github-actions cuts a tag with manifest-check.
+  manifest-check:
+    uses: agrippa-io/github-actions/.github/workflows/manifest-check.yml@main
+
   # Aggregate gate — the single stable check the org branch ruleset requires.
   # Gates on the validation jobs; the canary publish is a side-effect, not a
   # merge gate.
   ci-ok:
     name: ci-ok
     if: always()
-    needs: [format, lint, test, build, gitleaks]
+    needs: [format, lint, test, build, gitleaks, manifest-check]
     runs-on: ubuntu-latest
     steps:
       - run: |
@@ -126,7 +131,8 @@ jobs:
             && [ "${{ needs.lint.result }}" = "success" ] \
             && [ "${{ needs.test.result }}" = "success" ] \
             && [ "${{ needs.build.result }}" = "success" ] \
-            && [ "${{ needs.gitleaks.result }}" = "success" ]
+            && [ "${{ needs.gitleaks.result }}" = "success" ] \
+            && [ "${{ needs.manifest-check.result }}" = "success" ]
 
   # Publish the app manifest to the docs platform (docs-platform-0 14.1): the pull-request dry run;
   # merges publish from release.yml. Runs after the ci-ok gate; not part of it.
