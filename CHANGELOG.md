@@ -92,7 +92,7 @@ Includes what shipped in 0.1.0, which had no section of its own.
 
 ### CI / release
 
-- **GitHub Actions workflows added**: `ci.yml` (PR validation + canary
+- **GitHub Actions workflows added**: `verify.yml` (PR validation + canary
   publish), `release.yml` (push-triggered publish to `dev`/`staging`/`latest`),
   `release-stage.yml` (operator-dispatched release branch cut + draft PR to
   `main`).
