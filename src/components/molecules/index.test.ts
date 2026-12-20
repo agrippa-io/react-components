@@ -21,6 +21,7 @@ describe('molecule exports', () => {
     // Usage
     'QuotaBar',
     'UsageChart',
+    'UsageDonut',
     'UsageTile',
     // Chat
     'MessageList',
