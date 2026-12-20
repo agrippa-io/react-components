@@ -413,3 +413,7 @@ from the workspace root (`repos-agrippa/`, agrippa-stack `develop`).
 
 Local versions are `<version>-dev.<sha>` (plus `.local.<hash>` for uncommitted changes), so
 they never collide with CI's. See [`docs-publish-local.mjs`](https://github.com/agrippa-io/agrippa-stack/blob/develop/deploy/scripts/README.md) for the options.
+
+## Local CI
+
+`npm run ci:local` runs the gates of `.github/workflows/ci.yml` on your machine (lint, type-check, tests with the coverage gate, build). Run it through `ci-local run` / `ci-local push` (`agrippa-io/github-actions`, `ci-local/`), which runs it in a clean worktree and posts the `ci-ok` commit status (epic `ci-cost-1`).
