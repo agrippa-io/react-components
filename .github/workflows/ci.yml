@@ -2,12 +2,16 @@ name: ci
 
 on:
   pull_request:
+    paths-ignore:
+      - '**/*.md'
     branches:
       - develop
       - 'release/**'
       - main
   # Merges run CI too, so the cost-inventory job below runs after ci-ok.
   push:
+    paths-ignore:
+      - '**/*.md'
     branches: [develop, main]
 
 concurrency:
@@ -16,6 +20,7 @@ concurrency:
 
 jobs:
   format:
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
     uses: agrippa-io/github-actions/.github/workflows/npm-format.yml@v1
     with:
       npm-scope: '@agrippa-io'
@@ -23,6 +28,7 @@ jobs:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
   lint:
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
     uses: agrippa-io/github-actions/.github/workflows/npm-lint.yml@v1
     with:
       npm-scope: '@agrippa-io'
@@ -30,6 +36,7 @@ jobs:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
   test:
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
     uses: agrippa-io/github-actions/.github/workflows/npm-test.yml@v1
     with:
       npm-scope: '@agrippa-io'
@@ -38,6 +45,7 @@ jobs:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
   build:
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
     needs: [format, lint, test]
     uses: agrippa-io/github-actions/.github/workflows/npm-build.yml@v1
     with:
@@ -52,7 +60,7 @@ jobs:
   publish-canary:
     name: Stage canary on npm
     needs: build
-    if: github.event_name == 'pull_request' && github.event.pull_request.draft == false && vars.STAGE_DEV_BUILDS == 'true'
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') && (github.event_name == 'pull_request' && github.event.pull_request.draft == false && vars.STAGE_DEV_BUILDS == 'true') }}
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -110,14 +118,15 @@ jobs:
             })
 
   gitleaks:
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
     uses: agrippa-io/github-actions/.github/workflows/gitleaks.yml@v1.9.1
 
   # Aggregate gate — the single stable check the org branch ruleset requires.
   # Gates on the validation jobs; the canary publish is a side-effect, not a
   # merge gate.
   ci-ok:
-    name: ci-ok
-    if: always()
+    name: ${{ (vars.CI_MODE == 'local' && github.event_name == 'pull_request') && 'ci-cloud-skipped' || 'ci-ok' }}
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') && (always()) }}
     needs: [format, lint, test, build, gitleaks]
     runs-on: ubuntu-latest
     steps:
@@ -133,7 +142,7 @@ jobs:
   publish-docs:
     needs: ci-ok
     # Pull requests only: CI now also runs on merges (for cost-inventory), and merges publish elsewhere.
-    if: github.event_name == 'pull_request'
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') && (github.event_name == 'pull_request') }}
     uses: agrippa-io/github-actions/.github/workflows/publish-docs.yml@v1.13.0
     with:
       kind: application
@@ -155,7 +164,7 @@ jobs:
   # (cost-planner-0-28) it prints a notice and succeeds. Not part of ci-ok.
   cost-inventory:
     needs: ci-ok
-    if: github.event_name == 'push'
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') && (github.event_name == 'push') }}
     uses: agrippa-io/github-actions/.github/workflows/cost-inventory.yml@v1.26.0
     secrets:
       cost-planner-token: ${{ secrets.COST_PLANNER_TRIGGER_TOKEN }}
