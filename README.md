@@ -95,7 +95,7 @@ the real fix**:
 5. Run `yarn start:storybook` and open *MapGoogle* and *GooglePlacesAutocomplete*
    to confirm the new key works.
 
-The gitleaks job in CI (`.github/workflows/ci.yml`) fails a PR that adds a key.
+The gitleaks job in CI (`.github/workflows/verify.yml`) fails a PR that adds a key.
 
 ## Project architecture
 
@@ -354,7 +354,7 @@ or env var belongs in it too.
 
 The shared [`publish-docs` workflow](https://github.com/agrippa-io/github-actions/blob/main/docs/README.md#reusable-workflow-publish-docsyml) (github-actions `v1.13.0`) does the publishing:
 
-- **Pull requests:** job `publish-docs` in `.github/workflows/ci.yml`, after `ci-ok`,
+- **Pull requests:** job `publish-docs` in `.github/workflows/verify.yml`, after `ci-ok`,
   checks the app manifest and dry-runs the publish: the request is validated, nothing is sent.
 - **Pushes to `develop`, `release/**` and `main`:** job `publish-docs` in `.github/workflows/release.yml`, after
   its `build` job (lint + test), PUTs the version to `<DOCS_API_URL>/sources/react-components/versions/<version>`, where
@@ -413,3 +413,7 @@ from the workspace root (`repos-agrippa/`, agrippa-stack `develop`).
 
 Local versions are `<version>-dev.<sha>` (plus `.local.<hash>` for uncommitted changes), so
 they never collide with CI's. See [`docs-publish-local.mjs`](https://github.com/agrippa-io/agrippa-stack/blob/develop/deploy/scripts/README.md) for the options.
+
+## Local CI
+
+`npm run ci:local` runs the gates of `.github/workflows/verify.yml` on your machine (lint, type-check, tests with the coverage gate, build). Run it through `ci-local run` / `ci-local push` (`agrippa-io/github-actions`, `ci-local/`), which runs it in a clean worktree and posts the `ci-ok` commit status (epic `ci-cost-1`).

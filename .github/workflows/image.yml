@@ -13,8 +13,12 @@ name: image
 
 on:
   push:
+    paths-ignore:
+      - '**/*.md'
     branches: [develop]
   pull_request:
+    paths-ignore:
+      - '**/*.md'
     branches: [develop]
   workflow_dispatch:
 
@@ -27,6 +31,7 @@ permissions:
 
 jobs:
   image:
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
     uses: agrippa-io/github-actions/.github/workflows/image-build.yml@v1
     permissions:
       contents: read
