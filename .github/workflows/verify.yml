@@ -16,11 +16,17 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Validate deploy.yaml with the published deploy-kit (deploy-kit-1 3.7).
+  # Pinned to main until agrippa-io/github-actions cuts a tag with manifest-check.
+  manifest-check:
+    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') && (!(vars.CI_MODE == 'local' && github.event_name == 'pull_request')) }}
+    uses: agrippa-io/github-actions/.github/workflows/manifest-check.yml@main
+
   # Aggregate gate: the single stable check the org ruleset requires.
   ci-ok:
     name: ${{ (vars.CI_MODE == 'local' && github.event_name == 'pull_request') && 'ci-cloud-skipped' || 'ci-ok' }}
     if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') && github.event.pull_request.draft != true && always() }}
-    needs: [format, lint, test, build, gitleaks]
+    needs: [format, lint, test, build, gitleaks, manifest-check]
     runs-on: ${{ vars.RUNNER_SMALL || vars.RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Check results
@@ -33,7 +39,8 @@ jobs:
             && ok "${{ needs.lint.result }}" \
             && ok "${{ needs.test.result }}" \
             && ok "${{ needs.build.result }}" \
-            && ok "${{ needs.gitleaks.result }}"
+            && ok "${{ needs.gitleaks.result }}" \
+            && ok "${{ needs.manifest-check.result }}"
 
   format:
     if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') && (!(vars.CI_MODE == 'local' && github.event_name == 'pull_request')) }}

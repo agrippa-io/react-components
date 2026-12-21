@@ -1,4 +1,4 @@
-# yaml-language-server: $schema=../../deploy/registry/schema/deploy.schema.json
+# yaml-language-server: $schema=https://unpkg.com/@agrippa-io/deploy-kit/schema/deploy.schema.json
 # Deployment manifest (deployment-e2e-cloud-1 DC-1). Says what this workload is and
 # needs; agrippa-stack deploy/environments/<env>.yaml says where it runs.
 # Schema and rules: agrippa-stack deploy/registry/src/manifest/README.md
