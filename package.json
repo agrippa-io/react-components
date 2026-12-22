@@ -1,6 +1,6 @@
 {
   "name": "@agrippa-io/react-components",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "files": [
     "/dist"
@@ -131,7 +131,8 @@
     "test:watch": "./node_modules/.bin/vitest",
     "test:storybook": "./node_modules/.bin/vitest run --project storybook",
     "test:ui": "./node_modules/.bin/vitest --ui",
-    "upgrade:storybook": "npx storybook upgrade"
+    "upgrade:storybook": "npx storybook upgrade",
+    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && npx playwright install chromium && yarn vitest run --coverage && yarn build && yarn build:storybook"
   },
   "resolutions": {
     "@types/minimatch": "5.1.2",

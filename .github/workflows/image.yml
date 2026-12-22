@@ -8,12 +8,17 @@ name: image
 #     whose gitops-bump pins the digest in deploy/envs/e2e/images.yaml.
 # The image name is the deploy.yaml workload name (`storybook`), which is what
 # agrippa-deploy composes as <registry>/<workload>@<digest>.
-# The dispatch uses GITOPS_TOKEN, or the org RELEASE_TOKEN until that exists.
+# The dispatch uses the agrippa-gitops-dispatch app (Actions write on agrippa-stack
+# only), or the org RELEASE_TOKEN while the app's key is not set.
 
 on:
   push:
+    paths-ignore:
+      - '**/*.md'
     branches: [develop]
   pull_request:
+    paths-ignore:
+      - '**/*.md'
     branches: [develop]
   workflow_dispatch:
 
@@ -26,6 +31,7 @@ permissions:
 
 jobs:
   image:
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
     uses: agrippa-io/github-actions/.github/workflows/image-build.yml@v1
     permissions:
       contents: read
@@ -36,8 +42,11 @@ jobs:
       workload: storybook
       push: ${{ github.ref == 'refs/heads/develop' }}
       buildkit-secret-name: npm_token
+      buildkit-secret-2-name: google_maps_api_key
     secrets:
       buildkit-secret-value: ${{ secrets.NPM_TOKEN }}
-      # RELEASE_TOKEN stands in until a scoped GITOPS_TOKEN exists (agrippa-stack
-      # DEPLOYMENT.md §2, THREAT-MODEL R-15; deployment-e2e-cloud-1 4.1.5).
-      dispatch-token: ${{ secrets.GITOPS_TOKEN || secrets.RELEASE_TOKEN }}
+      buildkit-secret-2-value: ${{ secrets.GOOGLE_MAPS_API_KEY }}
+      dispatch-app-private-key: ${{ secrets.GITOPS_DISPATCH_APP_PRIVATE_KEY }}
+      # Used only while the app's key is not set; goes once a build has dispatched with
+      # the app (agrippa-stack DEPLOYMENT.md §2, THREAT-MODEL R-15).
+      dispatch-token: ${{ secrets.RELEASE_TOKEN }}

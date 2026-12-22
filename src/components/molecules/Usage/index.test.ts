@@ -8,6 +8,7 @@ describe('Usage exports', () => {
   const names = [
     'QuotaBar',
     'UsageChart',
+    'UsageDonut',
     'UsageTile',
     'formatQuantity',
     'formatPercent',

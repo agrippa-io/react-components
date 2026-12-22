@@ -225,6 +225,95 @@ describe('createChatController', () => {
     expect(quiet.seqs()).toEqual([1, 2, 3, 4, 5])
   })
 
+  it('is not live while the connection is away, and says when it is reconnecting', async () => {
+    const { realtime, controller } = setup()
+    realtime.state = 'open'
+    controller.start()
+    await flush()
+    expect(controller.getSnapshot()).toMatchObject({
+      live: true,
+      connection: 'open',
+      reconnecting: false,
+    })
+
+    realtime.setState('reconnecting')
+    expect(controller.getSnapshot()).toMatchObject({
+      live: false,
+      connection: 'reconnecting',
+      reconnecting: true,
+    })
+    realtime.setState('connecting')
+    expect(controller.getSnapshot()).toMatchObject({
+      live: false,
+      connection: 'connecting',
+      reconnecting: true,
+    })
+    realtime.setState('open')
+    await flush()
+    expect(controller.getSnapshot()).toMatchObject({
+      live: true,
+      connection: 'open',
+      reconnecting: false,
+    })
+
+    realtime.setState('paused')
+    expect(controller.getSnapshot()).toMatchObject({
+      live: false,
+      connection: 'paused',
+      reconnecting: false,
+    })
+    realtime.setState('closed')
+    expect(controller.getSnapshot()).toMatchObject({
+      live: false,
+      connection: 'closed',
+      reconnecting: false,
+    })
+
+    // A restart reads the source's state afresh.
+    controller.start()
+    expect(controller.getSnapshot()).toMatchObject({ connection: 'closed', live: false })
+  })
+
+  it('a first connect is not a reconnect; a source with no state counts as open', async () => {
+    const { realtime, controller } = setup()
+    realtime.state = 'connecting'
+    controller.start()
+    await flush()
+    expect(controller.getSnapshot()).toMatchObject({
+      live: false,
+      connection: 'connecting',
+      reconnecting: false,
+    })
+    realtime.setState('open')
+    expect(controller.getSnapshot()).toMatchObject({ live: true, connection: 'open' })
+
+    const quiet = setup()
+    quiet.controller.start()
+    await flush()
+    expect(quiet.controller.getSnapshot()).toMatchObject({
+      live: true,
+      connection: null,
+      reconnecting: false,
+    })
+    const listener = vi.fn()
+    quiet.controller.subscribe(listener)
+    quiet.realtime.setState('open')
+    quiet.realtime.setState('open')
+    // A repeated state is no change.
+    expect(listener).toHaveBeenCalledTimes(1)
+  })
+
+  it('without a realtime source there is no connection', async () => {
+    const { controller } = setup(range(1, 5), { realtime: null })
+    controller.start()
+    await flush()
+    expect(controller.getSnapshot()).toMatchObject({
+      live: false,
+      connection: null,
+      reconnecting: false,
+    })
+  })
+
   it('applies edits and deletes, and ignores other conversations and other types', async () => {
     const { realtime, controller } = setup()
     controller.start()

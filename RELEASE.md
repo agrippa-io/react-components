@@ -37,7 +37,7 @@ this document says those versions are "published", read "staged".
 
 ## Workflows
 
-### `ci.yml` — pull request validation + canary publish
+### `verify.yml` — pull request validation + canary publish
 
 Triggered on `pull_request` targeting `develop`, `release/**`, or `main`.
 
@@ -641,7 +641,7 @@ integration` at runtime.
 
 | Job                                       | Permissions                                | Used by                                                           |
 | ----------------------------------------- | ------------------------------------------ | ----------------------------------------------------------------- |
-| `ci.yml` → `publish-canary`               | `contents: read`, `pull-requests: write`   | `issues.createComment` to post the canary install snippet         |
+| `verify.yml` → `publish-canary`               | `contents: read`, `pull-requests: write`   | `issues.createComment` to post the canary install snippet         |
 | `release.yml` → `publish-dev`             | `contents: read`, `pull-requests: read`    | `repos.listPullRequestsAssociatedWithCommit` for PR lookup        |
 | `release.yml` → `publish-prod`            | `contents: write`, `id-token: write`       | `repos.createRelease` (which also creates the `vX.Y.Z` tag); `id-token` reserved for npm OIDC |
 | `release-stage.yml` → `cut-release-branch`| `contents: read`, `pull-requests: write`   | `gh pr create` opens the draft promotion PR (push + contents API uses RELEASE_TOKEN) |

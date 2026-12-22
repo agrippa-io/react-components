@@ -56,7 +56,7 @@ Google Maps JavaScript and Places APIs. The key is **never committed**:
 | ----- | ------------- |
 | Local dev | `cp .env.example .env` and fill in `STORYBOOK_GOOGLE_MAPS_API_KEY` (`.env` is git-ignored and docker-ignored). |
 | Storybook image (`Dockerfile`) | `docker build --secret id=google_maps_api_key,src=<file> …`. Optional. |
-| CI image build (`.github/workflows/image.yml`) | Repo secret `GOOGLE_MAPS_API_KEY`. The shared `image-build.yml` takes one BuildKit secret today (`npm_token`), so wiring a second one is a follow-up. Until then the deployed Storybook has no Maps key. |
+| CI image build (`.github/workflows/image.yml`) | Repo secret `GOOGLE_MAPS_API_KEY`. The workflow passes it to the shared `image-build.yml` as its second BuildKit secret (`buildkit-secret-2-name: google_maps_api_key`, next to `npm_token`). While the repo secret is unset the deployed Storybook has no Maps key. |
 
 A browser key always ends up in the built JS of the static Storybook site, so
 its protection is the **restriction**, not secrecy: limit it to the Maps
@@ -86,7 +86,7 @@ the real fix**:
 2. **Create a new key** (or use *Regenerate key* on the current one), restrict
    it to *Maps JavaScript API* + *Places API* and to the HTTP referrers above.
 3. Put the new value where it is read: your local `.env`, the
-   `GOOGLE_MAPS_API_KEY` repo secret (for the image build once wired), and the
+   `GOOGLE_MAPS_API_KEY` repo secret (for the image build), and the
    `docker build --secret` file for manual image builds. Never paste it into a
    tracked file.
 4. **Delete** both old keys (or, if something still needs them for a short
@@ -95,7 +95,7 @@ the real fix**:
 5. Run `yarn start:storybook` and open *MapGoogle* and *GooglePlacesAutocomplete*
    to confirm the new key works.
 
-The gitleaks job in CI (`.github/workflows/ci.yml`) fails a PR that adds a key.
+The gitleaks job in CI (`.github/workflows/verify.yml`) fails a PR that adds a key.
 
 ## Project architecture
 
@@ -354,7 +354,7 @@ or env var belongs in it too.
 
 The shared [`publish-docs` workflow](https://github.com/agrippa-io/github-actions/blob/main/docs/README.md#reusable-workflow-publish-docsyml) (github-actions `v1.13.0`) does the publishing:
 
-- **Pull requests:** job `publish-docs` in `.github/workflows/ci.yml`, after `ci-ok`,
+- **Pull requests:** job `publish-docs` in `.github/workflows/verify.yml`, after `ci-ok`,
   checks the app manifest and dry-runs the publish: the request is validated, nothing is sent.
 - **Pushes to `develop`, `release/**` and `main`:** job `publish-docs` in `.github/workflows/release.yml`, after
   its `build` job (lint + test), PUTs the version to `<DOCS_API_URL>/sources/react-components/versions/<version>`, where
@@ -413,3 +413,7 @@ from the workspace root (`repos-agrippa/`, agrippa-stack `develop`).
 
 Local versions are `<version>-dev.<sha>` (plus `.local.<hash>` for uncommitted changes), so
 they never collide with CI's. See [`docs-publish-local.mjs`](https://github.com/agrippa-io/agrippa-stack/blob/develop/deploy/scripts/README.md) for the options.
+
+## Local CI
+
+`npm run ci:local` runs the gates of `.github/workflows/verify.yml` on your machine (lint, type-check, tests with the coverage gate, build). Run it through `ci-local run` / `ci-local push` (`agrippa-io/github-actions`, `ci-local/`), which runs it in a clean worktree and posts the `ci-ok` commit status (epic `ci-cost-1`).
