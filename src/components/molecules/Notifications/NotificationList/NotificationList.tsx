@@ -45,6 +45,11 @@ export interface NotificationListProps<T extends NotificationItem = Notification
   hasMore?: boolean
   loadingMore?: boolean
   onLoadMore?: () => void
+  /**
+   * An extra secondary line under the body (a template, a scope). Return
+   * null or nothing to leave a row without one.
+   */
+  renderMeta?: (notification: T) => React.ReactNode
   /** Tighter rows with the body on one line (the bell's popover). */
   dense?: boolean
   /** Time formatting: pass `now` (and `timeZone`) for stable stories and tests. */
@@ -76,10 +81,12 @@ const RowContent = ({
   notification,
   time,
   dense,
+  meta,
 }: {
   notification: NotificationItem
   time: string
   dense: boolean
+  meta?: React.ReactNode
 }) => {
   const unread = isUnread(notification)
   return (
@@ -121,6 +128,11 @@ const RowContent = ({
             {notification.body}
           </Typography>
         )}
+        {meta && (
+          <Typography variant="caption" color="text.secondary" component="div" noWrap>
+            {meta}
+          </Typography>
+        )}
       </Box>
     </Box>
   )
@@ -132,19 +144,21 @@ const NotificationRow = <T extends NotificationItem>({
   onMarkRead,
   dense,
   timeOptions,
+  renderMeta,
 }: {
   notification: T
   onOpen?: NotificationListProps<T>['onOpen']
   onMarkRead?: NotificationListProps<T>['onMarkRead']
   dense: boolean
   timeOptions?: NotificationTimeOptions
+  renderMeta?: NotificationListProps<T>['renderMeta']
 }) => {
   const n = notification
   const unread = isUnread(n)
   const time = formatNotificationTime(n.createdAt, timeOptions)
   const href = notificationLink(n)
   const label = notificationLabel(n, time)
-  const content = <RowContent notification={n} time={time} dense={dense} />
+  const content = <RowContent notification={n} time={time} dense={dense} meta={renderMeta?.(n)} />
   const py = dense ? 1 : 1.5
   // Leave room for the mark-read button so the time is not under it.
   const pr = onMarkRead && unread ? 7 : 2
@@ -223,6 +237,7 @@ export const NotificationList = <T extends NotificationItem>({
   loadingMore = false,
   onLoadMore,
   dense = false,
+  renderMeta,
   timeOptions,
   'aria-label': ariaLabel = 'Notifications',
   sx,
@@ -283,6 +298,7 @@ export const NotificationList = <T extends NotificationItem>({
             onOpen={onOpen}
             onMarkRead={onMarkRead}
             dense={dense}
+            renderMeta={renderMeta}
             timeOptions={timeOptions}
           />
         ))}

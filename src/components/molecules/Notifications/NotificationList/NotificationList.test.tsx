@@ -30,6 +30,22 @@ describe('NotificationList', () => {
     expect(read).toHaveAttribute('data-unread', 'false')
   })
 
+  it('shows the renderMeta line under the body, only for rows that return one', () => {
+    render(
+      <NotificationList
+        notifications={NOTIFICATIONS}
+        timeOptions={STORY_TIME}
+        onOpen={vi.fn()}
+        renderMeta={(n) => (n.id === 'n-5' ? 'Invoice paid · This organization' : null)}
+      />,
+    )
+    expect(screen.getAllByText('Invoice paid · This organization')).toHaveLength(1)
+    const row = document.querySelector('[data-notification-id="n-5"]')!
+    expect(
+      within(row as HTMLElement).getByText('Invoice paid · This organization'),
+    ).toBeInTheDocument()
+  })
+
   it('reports a click with where the row points', () => {
     const onOpen = vi.fn()
     render(
