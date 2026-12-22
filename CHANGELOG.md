@@ -15,6 +15,31 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-21
+
+### Added
+
+- **`UsageDonut`** (root and `/usage`): a small SVG ring of the percent of a
+  window used, with a centre label and a colour per tier: green under 50,
+  blue to 80, amber to 100, red above (#76).
+- **`useChat` reports the connection** (`/chat`): `ChatSnapshot` gains
+  `connection` and `reconnecting`, and `ChatRealtimeSource` an optional
+  `state` (#62).
+
+### Changed
+
+- `useChat`'s `live` is true only while the subscription is held **and** the
+  connection is open, so it turns false during a drop. A source that reports
+  no state counts as open, as before (#62).
+
+### Tooling
+
+- One `verify` workflow replaces the per-gate CI jobs, with `yarn ci:local`
+  for the same gates on a developer machine (#74, #75, #77).
+- CI validates `deploy.yaml` with deploy-kit (#73). Image builds can dispatch
+  the GitOps bump through a GitHub App (#72) and take `GOOGLE_MAPS_API_KEY`
+  as a BuildKit secret (#78).
+
 ## [0.3.0] - 2026-12-17
 
 ### Added
