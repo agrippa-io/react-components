@@ -56,7 +56,7 @@ Google Maps JavaScript and Places APIs. The key is **never committed**:
 | ----- | ------------- |
 | Local dev | `cp .env.example .env` and fill in `STORYBOOK_GOOGLE_MAPS_API_KEY` (`.env` is git-ignored and docker-ignored). |
 | Storybook image (`Dockerfile`) | `docker build --secret id=google_maps_api_key,src=<file> …`. Optional. |
-| CI image build (`.github/workflows/image.yml`) | Repo secret `GOOGLE_MAPS_API_KEY`. The shared `image-build.yml` takes one BuildKit secret today (`npm_token`), so wiring a second one is a follow-up. Until then the deployed Storybook has no Maps key. |
+| CI image build (`.github/workflows/image.yml`) | Repo secret `GOOGLE_MAPS_API_KEY`. The workflow passes it to the shared `image-build.yml` as its second BuildKit secret (`buildkit-secret-2-name: google_maps_api_key`, next to `npm_token`). While the repo secret is unset the deployed Storybook has no Maps key. |
 
 A browser key always ends up in the built JS of the static Storybook site, so
 its protection is the **restriction**, not secrecy: limit it to the Maps
@@ -86,7 +86,7 @@ the real fix**:
 2. **Create a new key** (or use *Regenerate key* on the current one), restrict
    it to *Maps JavaScript API* + *Places API* and to the HTTP referrers above.
 3. Put the new value where it is read: your local `.env`, the
-   `GOOGLE_MAPS_API_KEY` repo secret (for the image build once wired), and the
+   `GOOGLE_MAPS_API_KEY` repo secret (for the image build), and the
    `docker build --secret` file for manual image builds. Never paste it into a
    tracked file.
 4. **Delete** both old keys (or, if something still needs them for a short
