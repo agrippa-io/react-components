@@ -42,8 +42,10 @@ jobs:
       workload: storybook
       push: ${{ github.ref == 'refs/heads/develop' }}
       buildkit-secret-name: npm_token
+      buildkit-secret-2-name: google_maps_api_key
     secrets:
       buildkit-secret-value: ${{ secrets.NPM_TOKEN }}
+      buildkit-secret-2-value: ${{ secrets.GOOGLE_MAPS_API_KEY }}
       dispatch-app-private-key: ${{ secrets.GITOPS_DISPATCH_APP_PRIVATE_KEY }}
       # Used only while the app's key is not set; goes once a build has dispatched with
       # the app (agrippa-stack DEPLOYMENT.md §2, THREAT-MODEL R-15).
