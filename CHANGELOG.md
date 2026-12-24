@@ -15,6 +15,14 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-24
+
+### Added
+
+- `ui` and `sensitive` props, `Panel` and `uiProps` (#83).
+- `FieldSelect`, `FieldCheckbox` and `FieldDate`, with `ui` props (#84).
+- `NotificationList`: `renderMeta` slot (#81).
+
 ## [0.4.0] - 2026-12-21
 
 ### Added

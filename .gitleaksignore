@@ -1,0 +1,18 @@
+# Found by the full-history scan the nightly sweep runs (ci-cost-1): Google Maps browser keys in old commits (2022-2024 stories, config and dist bundles). The owner reviewed them on 2026-12-24.
+34c85989f082c21bdcc82b44cb4b572018180c17:dist/index.cjs.js.map:gcp-api-key:1
+34c85989f082c21bdcc82b44cb4b572018180c17:dist/index.cjs.js:gcp-api-key:662
+34c85989f082c21bdcc82b44cb4b572018180c17:dist/index.es.js.map:gcp-api-key:1
+403dddb9f2bdcd697a78d420158b8c757a68cd62:src/features/MapGoogle/config/MapGoogle.config.ts:gcp-api-key:2
+51faaa8fd358c6b2ac6ab61fb3036cc8b9a8699b:src/features/GooglePlacesAutocomplete/storybook/GooglePlacesAutocomplete.story.tsx:gcp-api-key:18
+66555b0e4b6804005bf66e8d9c679741ed4adecc:dist/index.cjs.js.map:gcp-api-key:1
+66555b0e4b6804005bf66e8d9c679741ed4adecc:dist/index.cjs.js:gcp-api-key:662
+66555b0e4b6804005bf66e8d9c679741ed4adecc:dist/index.es.js.map:gcp-api-key:1
+66555b0e4b6804005bf66e8d9c679741ed4adecc:dist/index.es.js:gcp-api-key:70174
+7606c08b4ccbe7822c98a14209d36cf0c368f2a8:src/features/GooglePlacesAutocomplete/storybook/GooglePlacesAutocomplete.story.tsx:gcp-api-key:16
+7606c08b4ccbe7822c98a14209d36cf0c368f2a8:src/features/MapGoogle/storybook/MapGoogle.story.tsx:gcp-api-key:14
+7606c08b4ccbe7822c98a14209d36cf0c368f2a8:src/features/PlaceList/storybook/PlaceListItemDetailed.story.tsx:gcp-api-key:16
+7606c08b4ccbe7822c98a14209d36cf0c368f2a8:src/features/PlaceList/storybook/PlaceListItemSimple.story.tsx:gcp-api-key:14
+bb702af662fbf11cb16d790dfd2c3cd5acde0996:src/features/MapGoogle/config/MapGoogle.config.ts:gcp-api-key:2
+c55c8961a9f25d887b8eb51e0c8b3badbeafe52c:config/MapGoogle.config.ts:gcp-api-key:2
+d49591dd9e387f005e8021aacf671036083cd6f5:src/features/GooglePlacesAutocomplete/storybook/GooglePlacesAutocomplete.story.tsx:gcp-api-key:16
+d49591dd9e387f005e8021aacf671036083cd6f5:src/features/MapGoogle/config/MapGoogle.config.ts:gcp-api-key:2
