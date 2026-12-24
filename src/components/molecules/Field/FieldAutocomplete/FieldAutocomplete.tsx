@@ -7,6 +7,7 @@ import {
   AutocompleteFreeSoloValueMapping,
 } from '@mui/material'
 import debounce from 'lodash/debounce'
+import { IUiProps, uiProps } from '../../../atoms/Ui'
 import { AutocompleteProps } from '@mui/material/Autocomplete/Autocomplete'
 
 export interface IAutocompleteOption {
@@ -19,10 +20,10 @@ export interface IFieldAutocompleteProps<
   Multiple extends boolean | undefined = undefined,
   DisableClearable extends boolean | undefined = undefined,
   FreeSolo extends boolean | undefined = undefined,
-> extends Omit<
-  AutocompleteProps<T, Multiple, DisableClearable, FreeSolo>,
-  'options' | 'renderInput'
-> {
+>
+  extends
+    IUiProps,
+    Omit<AutocompleteProps<T, Multiple, DisableClearable, FreeSolo>, 'options' | 'renderInput'> {
   options?: T[]
   renderInput?: (params: AutocompleteRenderInputParams) => React.ReactNode
   debounceInterval?: number
@@ -43,6 +44,8 @@ export function FieldAutocomplete<
   onInputChange,
   debounceInterval = 250,
   debounceOptions = {},
+  ui,
+  sensitive,
   ...props
 }: IFieldAutocompleteProps<T, Multiple, DisableClearable, FreeSolo>) {
   const onInputChangeDebounce = useCallback(
@@ -77,6 +80,7 @@ export function FieldAutocomplete<
   return (
     <Autocomplete
       {...props}
+      {...uiProps(ui, { sensitive })}
       options={options}
       getOptionLabel={getOptionLabel ?? getOptionLabelFallback}
       renderOption={renderOption ?? renderOptionFallback}

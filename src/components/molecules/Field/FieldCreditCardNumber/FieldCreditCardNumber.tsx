@@ -4,8 +4,9 @@ import { Box, TextFieldProps, TextField } from '@mui/material'
 import { Controller, ControllerProps } from 'react-hook-form'
 import CreditCardType from 'credit-card-type'
 import { IconCreditCardLogo } from '../../../atoms/Icons'
+import { IUiProps, uiProps } from '../../../atoms/Ui'
 
-export interface IFieldCreditCardNumberProps extends Omit<ControllerProps, 'render'> {
+export interface IFieldCreditCardNumberProps extends Omit<ControllerProps, 'render'>, IUiProps {
   textFieldProps: TextFieldProps
 }
 
@@ -15,6 +16,8 @@ export const FieldCreditCardNumber = ({
   defaultValue,
   shouldUnregister,
   rules = {},
+  ui,
+  sensitive = true, // a card number is sensitive unless said otherwise
   textFieldProps = {},
 }: IFieldCreditCardNumberProps) => (
   <Controller
@@ -48,6 +51,7 @@ export const FieldCreditCardNumber = ({
         <Box sx={{ display: 'flex', alignItems: 'start' }}>
           <TextField
             {...textFieldProps}
+            {...uiProps(ui, { sensitive })}
             inputProps={textFieldProps?.inputProps}
             id={name}
             name={name}

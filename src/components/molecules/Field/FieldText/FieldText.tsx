@@ -2,8 +2,9 @@ import React from 'react'
 
 import { TextFieldProps, TextField } from '@mui/material'
 import { Controller, ControllerProps } from 'react-hook-form'
+import { IUiProps, uiProps } from '../../../atoms/Ui'
 
-export interface IFieldTextProps extends Omit<ControllerProps, 'render'> {
+export interface IFieldTextProps extends Omit<ControllerProps, 'render'>, IUiProps {
   textFieldProps: TextFieldProps
 }
 
@@ -13,6 +14,8 @@ export const FieldText = ({
   defaultValue,
   shouldUnregister,
   rules = {},
+  ui,
+  sensitive,
   textFieldProps = {},
 }: IFieldTextProps) => (
   <Controller
@@ -31,6 +34,7 @@ export const FieldText = ({
       return (
         <TextField
           {...textFieldProps}
+          {...uiProps(ui, { sensitive })}
           inputProps={textFieldProps?.inputProps}
           id={name}
           name={name}
