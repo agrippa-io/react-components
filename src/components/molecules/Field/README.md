@@ -25,5 +25,6 @@ installs; the library build leaves them out of the bundle.
 
 Every Field takes `ui` (emitted as `data-ui`, unique within its panel, a literal) and
 `sensitive` (emitted as `data-ui-sensitive`; `FieldCreditCardNumber` defaults to `true`).
+`FieldSelect`, `FieldCheckbox` and `FieldDate` (a native date input) take the same props; `ui` lands on the MUI root.
 Wrap a screen in `<Panel ui="area.name">` (atoms/Ui) and use `uiProps('id', { sensitive })`
 where MUI is used directly.

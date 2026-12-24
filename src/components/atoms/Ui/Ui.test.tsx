@@ -1,5 +1,5 @@
 import React from 'react'
-import { render } from '@testing-library/react'
+import { fireEvent, render } from '@testing-library/react'
 import { useForm } from 'react-hook-form'
 import { describe, expect, it } from 'vitest'
 
@@ -9,6 +9,9 @@ import { FieldText } from '../../molecules/Field/FieldText'
 import { FieldCreditCardNumber } from '../../molecules/Field/FieldCreditCardNumber'
 import { FieldCreditCardExpiration } from '../../molecules/Field/FieldCreditCardExpirationNumber'
 import { FieldAutocomplete } from '../../molecules/Field/FieldAutocomplete'
+import { FieldSelect } from '../../molecules/Field/FieldSelect'
+import { FieldCheckbox } from '../../molecules/Field/FieldCheckbox'
+import { FieldDate } from '../../molecules/Field/FieldDate'
 
 describe('uiProps', () => {
   it('emits data-ui', () => {
@@ -55,5 +58,42 @@ describe('Panel and fields', () => {
   it('renders no data-ui without ui', () => {
     const { container } = render(<Form />)
     expect(container.querySelectorAll('[data-ui]')).toHaveLength(4)
+  })
+})
+
+describe('FieldSelect, FieldCheckbox, FieldDate', () => {
+  const Extra = () => {
+    const { control, watch } = useForm({ defaultValues: { s: 'a', c: false, d: '2026-01-02' } })
+    return (
+      <Panel ui="extra">
+        <FieldSelect
+          name="s"
+          control={control}
+          ui="kind"
+          options={[{ value: 'a', label: 'A' }, { value: 'b' }]}
+        />
+        <FieldCheckbox name="c" control={control} ui="agree" label="Agree" />
+        <FieldDate name="d" control={control} ui="when" sensitive />
+        <output data-testid="v">{JSON.stringify(watch())}</output>
+      </Panel>
+    )
+  }
+  it('emits ids, sensitive and keeps form values', () => {
+    const { container, getByTestId } = render(<Extra />)
+    for (const id of ['kind', 'agree', 'when']) {
+      expect(container.querySelectorAll(`[data-ui-panel] [data-ui="${id}"]`)).toHaveLength(1)
+    }
+    expect(container.querySelector('[data-ui="when"]')?.getAttribute('data-ui-sensitive')).toBe(
+      'true',
+    )
+    expect(
+      container.querySelector('[data-ui="kind"]')?.getAttribute('data-ui-sensitive'),
+    ).toBeNull()
+    fireEvent.click(container.querySelector('[data-ui="agree"] input') as Element)
+    expect(JSON.parse(getByTestId('v').textContent as string).c).toBe(true)
+    const date = container.querySelector('[data-ui="when"] input') as HTMLInputElement
+    expect(date.type).toBe('date')
+    fireEvent.change(date, { target: { value: '2026-03-04' } })
+    expect(JSON.parse(getByTestId('v').textContent as string).d).toBe('2026-03-04')
   })
 })

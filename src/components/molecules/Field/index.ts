@@ -1,4 +1,7 @@
 export * from './FieldAutocomplete'
+export * from './FieldCheckbox'
 export * from './FieldCreditCardExpirationNumber'
 export * from './FieldCreditCardNumber'
+export * from './FieldDate'
+export * from './FieldSelect'
 export * from './FieldText'
