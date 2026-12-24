@@ -4,8 +4,9 @@ import { Box, TextFieldProps, TextField } from '@mui/material'
 import { Controller, ControllerProps } from 'react-hook-form'
 import InputMask from 'react-input-mask'
 import { validateIsExpirationDate, validateIsExpirationDateCurrent } from '../../../../services'
+import { IUiProps, uiProps } from '../../../atoms/Ui'
 
-export interface IFieldCreditCardExpirationProps extends Omit<ControllerProps, 'render'> {
+export interface IFieldCreditCardExpirationProps extends Omit<ControllerProps, 'render'>, IUiProps {
   textFieldProps?: Omit<TextFieldProps, 'onChange' | 'onBlur' | 'onFocus'>
   inputMaskProps?: InputMask
 }
@@ -15,6 +16,8 @@ export const FieldCreditCardExpiration = ({
   control,
   defaultValue,
   shouldUnregister,
+  ui,
+  sensitive,
   rules = {
     required: 'Expiration is required',
     validate: {
@@ -60,6 +63,7 @@ export const FieldCreditCardExpiration = ({
               {() => (
                 <TextField
                   {...mergedTextFieldProps}
+                  {...uiProps(ui, { sensitive })}
                   error={invalid}
                   aria-describedby={`${name}-helper-text`}
                   helperText={helperTextActive}

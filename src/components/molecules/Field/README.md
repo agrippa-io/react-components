@@ -20,3 +20,10 @@ import { FieldText, FieldCreditCardNumber } from '@agrippa-io/react-components'
 
 `credit-card-type` and `react-input-mask` are runtime dependencies the package
 installs; the library build leaves them out of the bundle.
+
+## Element ids (ui-contract-1)
+
+Every Field takes `ui` (emitted as `data-ui`, unique within its panel, a literal) and
+`sensitive` (emitted as `data-ui-sensitive`; `FieldCreditCardNumber` defaults to `true`).
+Wrap a screen in `<Panel ui="area.name">` (atoms/Ui) and use `uiProps('id', { sensitive })`
+where MUI is used directly.
