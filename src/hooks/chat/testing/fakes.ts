@@ -191,6 +191,11 @@ export class FakeChatRealtime implements ChatRealtimeSource {
     for (const handler of [...this.handlers]) handler({ type, payload, topic })
   }
 
+  /** Deliver a message exactly as given: no topic (the user target), or a `src`. */
+  emitRaw(message: { type: string; payload: unknown; topic?: string; src?: string }): void {
+    for (const handler of [...this.handlers]) handler(message)
+  }
+
   created(...messages: ChatApiMessage[]): void {
     for (const m of messages)
       this.emit('chat.message.created', m, `chat.conversation.${m.conversationId}`)

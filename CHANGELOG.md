@@ -15,6 +15,14 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+### Security
+
+- **`useChat` hardening** (`/chat`, realtime-security-1 11.2): `chat.*` is
+  accepted only on the conversation's own topic (a user-target or other-topic
+  message is dropped) and, when the client reports `src`, only from `chat`.
+  New exports `CHAT_PRODUCER` and `REALTIME_PRODUCER`; `ChatRealtimeMessage`
+  gains `src`; `FakeChatRealtime.emitRaw` for tests.
+
 ## [0.4.0] - 2026-12-21
 
 ### Added
