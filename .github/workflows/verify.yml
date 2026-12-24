@@ -28,7 +28,7 @@ jobs:
   ci-ok:
     name: ${{ (vars.CI_MODE == 'local' && github.event_name == 'pull_request') && 'ci-cloud-skipped' || 'ci-ok' }}
     if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') && github.event.pull_request.draft != true && always() }}
-    needs: [format, lint, test, build, gitleaks, manifest-check]
+    needs: [verify, manifest-check]
     runs-on: ${{ vars.RUNNER_SMALL || vars.RUNNER || 'ubuntu-latest' }}
     steps:
       - name: Check results
@@ -37,46 +37,22 @@ jobs:
         run: |
           ok() { [ "$1" = success ] || { [ "$SKIP_OK" = true ] && [ "$1" = skipped ]; }; }
           ok_or_skipped() { [ "$1" = success ] || [ "$1" = skipped ]; }
-          ok "${{ needs.format.result }}" \
-            && ok "${{ needs.lint.result }}" \
-            && ok "${{ needs.test.result }}" \
-            && ok "${{ needs.build.result }}" \
-            && ok "${{ needs.gitleaks.result }}" \
+          ok "${{ needs.verify.result }}" \
             && ok "${{ needs.manifest-check.result }}"
 
-  format:
-    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') && (!(vars.CI_MODE == 'local' && github.event_name == 'pull_request')) }}
-    uses: agrippa-io/github-actions/.github/workflows/npm-format.yml@v1
+  # One job (ci-cost-1 D7, fu-37): checkout + yarn install once, then lint ->
+  # format check -> tests with coverage (Playwright browsers installed) ->
+  # build -> Storybook build -> gitleaks.
+  verify:
+    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') }}
+    uses: agrippa-io/github-actions/.github/workflows/verify.yml@v1.34.0
     with:
       npm-scope: '@agrippa-io'
-    secrets:
-      npm-token: ${{ secrets.NPM_TOKEN }}
-
-  lint:
-    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') && (!(vars.CI_MODE == 'local' && github.event_name == 'pull_request')) }}
-    uses: agrippa-io/github-actions/.github/workflows/npm-lint.yml@v1
-    with:
-      npm-scope: '@agrippa-io'
-    secrets:
-      npm-token: ${{ secrets.NPM_TOKEN }}
-
-  test:
-    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') && (!(vars.CI_MODE == 'local' && github.event_name == 'pull_request')) }}
-    uses: agrippa-io/github-actions/.github/workflows/npm-test.yml@v1
-    with:
-      npm-scope: '@agrippa-io'
+      typecheck-script: ''
+      pre-build-script: format:check
+      test-script: test
       with-playwright: true
-    secrets:
-      npm-token: ${{ secrets.NPM_TOKEN }}
-
-  build:
-    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') && (!(vars.CI_MODE == 'local' && github.event_name == 'pull_request')) }}
-    needs: [format, lint, test]
-    uses: agrippa-io/github-actions/.github/workflows/npm-build.yml@v1
-    with:
-      npm-scope: '@agrippa-io'
-      with-storybook: true
-      artifact-name: dist-${{ github.event.pull_request.head.sha }}
+      extra-test-script: build:storybook
     secrets:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
@@ -84,7 +60,7 @@ jobs:
   # repository variable STAGE_DEV_BUILDS is 'true'.
   publish-canary:
     name: Stage canary on npm
-    needs: build
+    needs: verify
     if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') && (github.event_name == 'pull_request' && github.event.pull_request.draft == false && vars.STAGE_DEV_BUILDS == 'true') }}
     runs-on: ubuntu-latest
     permissions:
@@ -141,10 +117,6 @@ jobs:
               repo: context.repo.repo,
               body,
             })
-
-  gitleaks:
-    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') && (!(vars.CI_MODE == 'local' && github.event_name == 'pull_request')) }}
-    uses: agrippa-io/github-actions/.github/workflows/gitleaks.yml@v1.9.1
 
   # Publish the app manifest to the docs platform (docs-platform-0 14.1): the pull-request dry run;
   # merges publish from release.yml. Runs after the ci-ok gate; not part of it.
