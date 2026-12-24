@@ -3,6 +3,7 @@
 // catches up after gaps, truncated resumes and reconnects, and sends
 // optimistically. A React Native app without hooks can drive it directly.
 
+import { CHAT_PRODUCER } from './chat.types'
 import type {
   ChatApi,
   ChatApiMessage,
@@ -285,7 +286,9 @@ export const createChatController = (options: ChatControllerOptions): ChatContro
   }
 
   const onRealtime = (message: ChatRealtimeMessage) => {
-    if (message.topic !== undefined && message.topic !== topic) return
+    // Only this conversation's topic, and only from the chat service: a user-target or other-topic `chat.*` is not a timeline message.
+    if (message.topic !== topic) return
+    if (message.src !== undefined && message.src !== CHAT_PRODUCER) return
     const { payload } = message
     if (message.type === 'chat.message.created' || message.type === 'chat.message.updated') {
       if (!isMessage(payload) || payload.conversationId !== conversationId) return

@@ -53,7 +53,13 @@ export type ChatApiMessageDeleted = Pick<
 >
 
 /** One realtime message as the hook reads it: the realtime client's `RealtimeMessage`, without the envelope and cursor it does not use. */
-export type ChatRealtimeMessage = Pick<RealtimeMessage, 'type' | 'payload' | 'topic'>
+export type ChatRealtimeMessage = Pick<RealtimeMessage, 'type' | 'payload' | 'topic' | 'src'>
+
+/** The service that signs `chat.*` messages (realtime-security-1 D3). */
+export const CHAT_PRODUCER = 'chat'
+
+/** The realtime service, the only sender of `signal.*` and `presence.changed` (D3). */
+export const REALTIME_PRODUCER = 'realtime'
 
 /** The realtime connection state (`open`, `reconnecting`, ...). */
 export type ChatRealtimeState = ConnectionState
