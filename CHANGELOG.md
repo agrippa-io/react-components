@@ -23,6 +23,10 @@ benefit from a hand-written narrative.
   New exports `CHAT_PRODUCER` and `REALTIME_PRODUCER`; `ChatRealtimeMessage`
   gains `src`; `FakeChatRealtime.emitRaw` for tests.
 
+### Added
+
+- `@agrippa-io/react-components/kits`: UI test kits for the field components (`textKit`, `selectKit`, `checkboxKit`, `dateKit`, `autocompleteKit`), each with self-tests (ui-test-kits-1 3.1).
+
 ## [0.4.0] - 2026-12-21
 
 ### Added

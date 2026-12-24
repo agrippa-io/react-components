@@ -24,7 +24,9 @@ export default defineConfig({
       // without the root's email renderer (mjml, which is Node-only);
       // and `notifications` (`@agrippa-io/react-components/notifications`), the
       // NotificationBell and NotificationList on React and MUI alone, likewise
-      // free of mjml.
+      // free of mjml;
+      // and `kits` (`@agrippa-io/react-components/kits`), the UI test kits for
+      // the field components (ui-test-kits-1 3.1), pure functions over element ids.
       entry: {
         index: './src/index.ts',
         chat: './src/hooks/chat/index.ts',
@@ -33,6 +35,7 @@ export default defineConfig({
         theme: './src/theme/index.ts',
         usage: './src/components/molecules/Usage/index.ts',
         notifications: './src/components/molecules/Notifications/index.ts',
+        kits: './src/kits/index.ts',
       },
       name: '@agrippa-io/react-components', // Sets the name of the generated library.
       fileName: (format, entryName) => `${entryName}.${format}.js`, // index.es.js, chat.cjs.js, ...
