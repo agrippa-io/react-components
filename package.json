@@ -43,6 +43,11 @@
       "types": "./dist/components/molecules/Notifications/index.d.ts",
       "import": "./dist/notifications.es.js",
       "require": "./dist/notifications.cjs.js"
+    },
+    "./kits": {
+      "types": "./dist/kits/index.d.ts",
+      "import": "./dist/kits.es.js",
+      "require": "./dist/kits.cjs.js"
     }
   },
   "typesVersions": {
@@ -64,6 +69,9 @@
       ],
       "notifications": [
         "dist/components/molecules/Notifications/index.d.ts"
+      ],
+      "kits": [
+        "dist/kits/index.d.ts"
       ]
     }
   },
