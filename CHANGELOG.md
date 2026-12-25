@@ -39,6 +39,14 @@ benefit from a hand-written narrative.
 
 - `@agrippa-io/react-components/kits`: UI test kits for the field components (`textKit`, `selectKit`, `checkboxKit`, `dateKit`, `autocompleteKit`), each with self-tests (ui-test-kits-1 3.1).
 
+## [0.5.0] - 2026-12-24
+
+### Added
+
+- `ui` and `sensitive` props, `Panel` and `uiProps` (#83).
+- `FieldSelect`, `FieldCheckbox` and `FieldDate`, with `ui` props (#84).
+- `NotificationList`: `renderMeta` slot (#81).
+
 ## [0.4.0] - 2026-12-21
 
 ### Added
