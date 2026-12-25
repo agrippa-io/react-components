@@ -1,3 +1,4 @@
+import { CHAT_PRODUCER, REALTIME_PRODUCER } from './chat.types'
 import {
   chatConversationTopic,
   createChatController,
@@ -312,6 +313,32 @@ describe('createChatController', () => {
       connection: null,
       reconnecting: false,
     })
+  })
+
+  it('accepts chat.* only on its own topic and only from the chat service (11.2)', async () => {
+    const { realtime, controller, seqs } = setup()
+    controller.start()
+    await flush()
+    const topic = `chat.conversation.${CONVERSATION}`
+    // The user target (no topic), another topic, and a wrong sender are refused.
+    realtime.emitRaw({ type: 'chat.message.created', payload: message(40) })
+    realtime.emitRaw({
+      type: 'chat.message.created',
+      payload: message(40),
+      topic: `chat.conversation.${OTHER_CONVERSATION}`,
+    })
+    realtime.emitRaw({ type: 'chat.message.created', payload: message(40), topic, src: 'realtime' })
+    expect(seqs()).not.toContain(40)
+    // The right topic with `src` chat, or an older client without `src`, applies.
+    realtime.emitRaw({
+      type: 'chat.message.created',
+      payload: message(40),
+      topic,
+      src: CHAT_PRODUCER,
+    })
+    realtime.emitRaw({ type: 'chat.message.created', payload: message(41), topic })
+    expect(seqs()).toEqual([1, 2, 3, 4, 5, 40, 41])
+    expect(REALTIME_PRODUCER).toBe('realtime')
   })
 
   it('applies edits and deletes, and ignores other conversations and other types', async () => {
