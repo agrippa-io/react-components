@@ -15,6 +15,8 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-24
+
 ### Added
 
 - **`/ui` subpath** (ui-contract-1 fu-3): `uiProps`, `UI_ATTR` and the other
