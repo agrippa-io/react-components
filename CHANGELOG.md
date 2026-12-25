@@ -15,6 +15,32 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+## [0.6.0] - 2026-12-24
+
+### Added
+
+- **`/ui` subpath** (ui-contract-1 fu-3): `uiProps`, `UI_ATTR` and the other
+  `data-ui` constants and `Panel`, browser-safe (no mjml), so an app drops its
+  local copy of `uiProps`.
+
+- **`/kits` subpath**: UI test kits (named actions and checks) published with the
+  components, from `@agrippa-io/react-components/kits`. Field kits: text, select,
+  checkbox, date, autocomplete. Composite kits: payment, address, dataTable,
+  confirmDialog. Each kit has self-tests run against its story or mock page with
+  `@agrippa-io/ui-test`. See [src/kits/README.md](./src/kits/README.md).
+
+### Security
+
+- **`useChat` hardening** (`/chat`, realtime-security-1 11.2): `chat.*` is
+  accepted only on the conversation's own topic (a user-target or other-topic
+  message is dropped) and, when the client reports `src`, only from `chat`.
+  New exports `CHAT_PRODUCER` and `REALTIME_PRODUCER`; `ChatRealtimeMessage`
+  gains `src`; `FakeChatRealtime.emitRaw` for tests.
+
+### Added
+
+- `@agrippa-io/react-components/kits`: UI test kits for the field components (`textKit`, `selectKit`, `checkboxKit`, `dateKit`, `autocompleteKit`), each with self-tests (ui-test-kits-1 3.1).
+
 ## [0.5.0] - 2026-12-24
 
 ### Added

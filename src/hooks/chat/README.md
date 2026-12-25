@@ -48,6 +48,12 @@ chat.lastSeq      // what to mark read (POST …/read { seq })
 | `generateId` | random UUID | client message IDs (falls back from `crypto.randomUUID` where it is missing) |
 | `now` | `new Date()` | the `createdAt` of optimistic sends |
 
+Realtime messages are accepted only on this conversation's topic (never the
+user target) and, when the client reports a verified `src` (client >= 1.1),
+only from `chat` (realtime-security-1 11.2). `CHAT_PRODUCER` (`'chat'`) and
+`REALTIME_PRODUCER` (`'realtime'`, the sender of `signal.*` and
+`presence.changed`) are exported for consumers that filter their own listeners.
+
 A change of `conversationId`, `userId`, `api`, `realtime` or `pageSize`
 starts a fresh timeline and lets go of the old topic.
 
@@ -99,7 +105,7 @@ realtime client's, imported as types only:
 |---|---|
 | `ChatApiMessage` | `ChatMessage` from `@agrippa-io/platform-contracts/chat` |
 | `ChatApiMessageDeleted` | the fields of the contract's `ChatMessageDeleted` the hook reads (`messageId`, `conversationId`, `seq`, `deletedAt`) |
-| `ChatRealtimeMessage` | `type`, `payload` and `topic` of `RealtimeMessage` from `@agrippa-io/realtime-client` |
+| `ChatRealtimeMessage` | `type`, `payload`, `topic` and `src` of `RealtimeMessage` from `@agrippa-io/realtime-client` |
 | `ChatRealtimeState` | the realtime client's `ConnectionState` |
 | `ChatRealtimeSource` | the part of `RealtimeClient` the hook calls; a `RealtimeClient` fits as it is |
 | `ChatApiMessagePage`, `ChatApiMessageQuery`, `ChatApiSendMessage` | the chat service's HTTP shapes (`/chat/v1`), which the contract does not carry |
@@ -149,7 +155,7 @@ server.holdLists = true; server.release() // hold history answers, then let them
 | Export | What |
 |---|---|
 | `FakeChatServer` | a `ChatApi` with the service's paging (`limit` newest, `before`, `since` up to `sinceLimit`), idempotent sends by client message id stored as `userId` (default `ME`), queued `listFailures`/`sendFailures`, `holdLists`/`release()`, and `store()` for others' messages; records `queries` and `sends` |
-| `FakeChatRealtime` | a `ChatRealtimeSource` driven by hand: `emit(type, payload, topic?)`, `created(...messages)`, `truncate(topic?)`, `setState(state)`, `refuse` to fail `subscribe`; records `subscribed`/`unsubscribed` |
+| `FakeChatRealtime` | a `ChatRealtimeSource` driven by hand: `emit(type, payload, topic?)`, `emitRaw({ type, payload, topic?, src? })` (as given: no topic, or a `src`), `created(...messages)`, `truncate(topic?)`, `setState(state)`, `refuse` to fail `subscribe`; records `subscribed`/`unsubscribed` |
 | `message(seq, over?)`, `range(from, to)` | service-shaped messages in `CONVERSATION` from `ALICE` |
 | `CONVERSATION`, `OTHER_CONVERSATION`, `ME`, `ALICE` | fixed ids |
 | `deferred()`, `flush()` | promise helpers for tests |

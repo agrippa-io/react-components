@@ -1,6 +1,6 @@
 {
   "name": "@agrippa-io/react-components",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "type": "module",
   "files": [
     "/dist"
@@ -43,6 +43,16 @@
       "types": "./dist/components/molecules/Notifications/index.d.ts",
       "import": "./dist/notifications.es.js",
       "require": "./dist/notifications.cjs.js"
+    },
+    "./kits": {
+      "types": "./dist/kits/index.d.ts",
+      "import": "./dist/kits.es.js",
+      "require": "./dist/kits.cjs.js"
+    },
+    "./ui": {
+      "types": "./dist/components/atoms/Ui/index.d.ts",
+      "import": "./dist/ui.es.js",
+      "require": "./dist/ui.cjs.js"
     }
   },
   "typesVersions": {
@@ -64,6 +74,12 @@
       ],
       "notifications": [
         "dist/components/molecules/Notifications/index.d.ts"
+      ],
+      "kits": [
+        "dist/kits/index.d.ts"
+      ],
+      "ui": [
+        "dist/components/atoms/Ui/index.d.ts"
       ]
     }
   },
