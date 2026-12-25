@@ -15,6 +15,12 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+### Added
+
+- **`/ui` subpath** (ui-contract-1 fu-3): `uiProps`, `UI_ATTR` and the other
+  `data-ui` constants and `Panel`, browser-safe (no mjml), so an app drops its
+  local copy of `uiProps`.
+
 ### Security
 
 - **`useChat` hardening** (`/chat`, realtime-security-1 11.2): `chat.*` is
