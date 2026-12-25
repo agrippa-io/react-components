@@ -21,6 +21,12 @@ benefit from a hand-written narrative.
   `data-ui` constants and `Panel`, browser-safe (no mjml), so an app drops its
   local copy of `uiProps`.
 
+- **`/kits` subpath**: UI test kits (named actions and checks) published with the
+  components, from `@agrippa-io/react-components/kits`. Field kits: text, select,
+  checkbox, date, autocomplete. Composite kits: payment, address, dataTable,
+  confirmDialog. Each kit has self-tests run against its story or mock page with
+  `@agrippa-io/ui-test`. See [src/kits/README.md](./src/kits/README.md).
+
 ### Security
 
 - **`useChat` hardening** (`/chat`, realtime-security-1 11.2): `chat.*` is
