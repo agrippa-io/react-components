@@ -15,6 +15,10 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+### Changed
+
+- `zod` devDependency moves from `^3.23.8` to `^4.0.0` (zod-4-1 6.1). Nothing in `src/` imports zod, so the published API is unchanged.
+
 ## [0.6.0] - 2026-12-24
 
 ### Added
