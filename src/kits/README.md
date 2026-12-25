@@ -15,13 +15,24 @@ await text.actions.fillAndBlur('email', 'ada@example.com')
 await text.checks.hasError('email', 'Enter a valid email')
 ```
 
-| Kit | Component | Actions | Checks |
-|---|---|---|---|
-| `textKit` | `FieldText` | `fill`, `clear`, `blur`, `fillAndBlur` | `hasValue`, `isEmpty` + common |
-| `selectKit` | native select | `choose` | `hasValue`, `hasOptions`, `offersOptions` + common |
-| `checkboxKit` | checkbox, switch | `check`, `uncheck`, `set` | `isChecked`, `isUnchecked` + common |
-| `dateKit` | `type="date"` input | `setDate`, `clear` | `hasDate`, `hasValue`, `isEmpty` + common |
-| `autocompleteKit` | `FieldAutocomplete` | `type`, `open`, `pickIndex`, `typeAndPick`, `dismiss`, `clear` | `hasValue`, `hasSuggestions`, `offersSuggestion`, `hasNoSuggestions` + common |
+| Kit                | Component                      | Actions                                                        | Checks                                                                        |
+| ------------------ | ------------------------------ | -------------------------------------------------------------- | ----------------------------------------------------------------------------- |
+| `textKit`          | `FieldText`                    | `fill`, `clear`, `blur`, `fillAndBlur`                         | `hasValue`, `isEmpty` + common                                                |
+| `selectKit`        | native select                  | `choose`                                                       | `hasValue`, `hasOptions`, `offersOptions` + common                            |
+| `checkboxKit`      | checkbox, switch               | `check`, `uncheck`, `set`                                      | `isChecked`, `isUnchecked` + common                                           |
+| `dateKit`          | `type="date"` input            | `setDate`, `clear`                                             | `hasDate`, `hasValue`, `isEmpty` + common                                     |
+| `autocompleteKit`  | `FieldAutocomplete`            | `type`, `open`, `pickIndex`, `typeAndPick`, `dismiss`, `clear` | `hasValue`, `hasSuggestions`, `offersSuggestion`, `hasNoSuggestions` + common |
+| `paymentKit`       | card form (`FieldCreditCard*`) | `fillCard`, `clearCard`                                        | `hasCardNumber`, `cardIsValid` + common                                       |
+| `addressKit`       | address block                  | `fillAddress`, `chooseCountry`                                 | `hasAddress`, `isComplete` + common                                           |
+| `dataTableKit`     | data table                     | `sortBy`, `openCell`                                           | `isVisible`, `hasRowCount`, `isEmpty`, `hasCell`                              |
+| `confirmDialogKit` | confirm dialog                 | `confirm`, `cancel`, `dismiss`                                 | `isOpen`, `isClosed`, `hasTitle`, `hasMessage`, `confirmIsEnabled`            |
+
+Composite kits span several elements. The payment and address kits take an ids
+object (`{ number, expiry, cvc?, name? }`, `{ street, city, postalCode, country, ... }`)
+so they fit any layout. The table and dialog kits take the root id and derive
+part ids by convention: `<id>.row`, `<id>.empty`, `<id>.header.<col>`,
+`<id>.cell.<row>.<col>`; `<id>.title`, `<id>.message`, `<id>.confirm`, `<id>.cancel`.
+The component's owner gives its elements those ids.
 
 Common checks: `isVisible`, `isEnabled`, `isDisabled`, `hasNoError`, `hasError(id, message?)`.
 A failing check throws `<kit>.<check>("<id>"): <what differed>`, which is what the

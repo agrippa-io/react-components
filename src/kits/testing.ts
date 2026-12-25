@@ -8,6 +8,10 @@ export interface FakeField {
   options: string[]
   /** Keys pressed, in order. */
   keys: string[]
+  /** How many elements match the id (rows of a table). */
+  count: number
+  /** Clicks received. */
+  clicks: number
 }
 
 /** A page of in-memory fields: what a kit's self-tests run against (no browser). */
@@ -21,6 +25,8 @@ export function fakePanel(fields: Record<string, Partial<FakeField>>) {
       error: null,
       options: [],
       keys: [],
+      count: 1,
+      clicks: 0,
       ...init,
     }
   }
@@ -30,7 +36,9 @@ export function fakePanel(fields: Record<string, Partial<FakeField>>) {
     return found
   }
   const node = (id: string): KitNode => ({
-    click: async () => {},
+    click: async () => {
+      field(id).clicks += 1
+    },
     fill: async (value) => {
       field(id).value = value
     },
@@ -47,7 +55,7 @@ export function fakePanel(fields: Record<string, Partial<FakeField>>) {
     text: async () => field(id).value,
     isVisible: async () => field(id).visible,
     isEnabled: async () => field(id).enabled,
-    count: async () => 1,
+    count: async () => field(id).count,
     error: async () => field(id).error,
     options: async () => field(id).options,
   })
