@@ -15,6 +15,16 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+## [0.7.0] - 2026-12-26
+
+### Changed
+
+- The optional peers accept `@agrippa-io/platform-contracts` `^1.5.0 || ^2.0.0 || ^3.1.0 || ^4.0.0` and `@agrippa-io/realtime-client` `^1.0.0 || ^2.0.0 || ^3.0.0`, so an app on contracts 3 or 4 (zod 4) needs no npm override. Only the contracts' chat types are imported (types only), and they are unchanged in 4 (zod-4-1 fu-7).
+
+### Changed
+
+- `zod` devDependency moves from `^3.23.8` to `^4.0.0` (zod-4-1 6.1). Nothing in `src/` imports zod, so the published API is unchanged.
+
 ## [0.6.0] - 2026-12-24
 
 ### Added
