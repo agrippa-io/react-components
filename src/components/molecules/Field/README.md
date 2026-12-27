@@ -26,5 +26,5 @@ installs; the library build leaves them out of the bundle.
 Every Field takes `ui` (emitted as `data-ui`, unique within its panel, a literal) and
 `sensitive` (emitted as `data-ui-sensitive`; `FieldCreditCardNumber` defaults to `true`).
 `FieldSelect`, `FieldCheckbox` and `FieldDate` (a native date input) take the same props; `ui` lands on the MUI root.
-Wrap a screen in `<Panel ui="area.name">` (atoms/Ui) and use `uiProps('id', { sensitive })`
+Wrap a screen in `<Panel ui="area.name">` (atoms/Ui) and use `uiProps('id', { sensitive })` (add `custom: true` on a custom component that carries a ui id but is not a shared field: it renders `data-ui-custom`, and the bridge then reports only visible, enabled, focused and error text)
 where MUI is used directly.
