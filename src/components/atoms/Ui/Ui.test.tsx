@@ -17,6 +17,18 @@ describe('uiProps', () => {
   it('emits data-ui', () => {
     expect(uiProps('save')).toEqual({ 'data-ui': 'save' })
   })
+  it('emits data-ui-custom for a custom component, only with an id', () => {
+    expect(uiProps('seatPicker', { custom: true })).toEqual({
+      'data-ui': 'seatPicker',
+      'data-ui-custom': 'true',
+    })
+    expect(uiProps('seatPicker', { custom: true, sensitive: true })).toEqual({
+      'data-ui': 'seatPicker',
+      'data-ui-sensitive': 'true',
+      'data-ui-custom': 'true',
+    })
+    expect(uiProps(undefined, { custom: true })).toEqual({})
+  })
   it('emits data-ui-sensitive only with an id', () => {
     expect(uiProps('cardNumber', { sensitive: true })).toEqual({
       'data-ui': 'cardNumber',
