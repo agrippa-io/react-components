@@ -15,6 +15,13 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-28
+
+### Added
+
+- `FieldText` shows a value suggested for its field when a `SuggestionBoxProvider` is present and the field sits in a `Panel` (ui-agent-assist-1 fu-11).
+- `uiProps` takes a `custom` option that renders `data-ui-custom` (ui-agent-assist-1 fu-5).
+
 ## [0.7.0] - 2026-12-26
 
 ### Changed

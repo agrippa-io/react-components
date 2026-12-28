@@ -26,5 +26,23 @@ installs; the library build leaves them out of the bundle.
 Every Field takes `ui` (emitted as `data-ui`, unique within its panel, a literal) and
 `sensitive` (emitted as `data-ui-sensitive`; `FieldCreditCardNumber` defaults to `true`).
 `FieldSelect`, `FieldCheckbox` and `FieldDate` (a native date input) take the same props; `ui` lands on the MUI root.
-Wrap a screen in `<Panel ui="area.name">` (atoms/Ui) and use `uiProps('id', { sensitive })`
+Wrap a screen in `<Panel ui="area.name">` (atoms/Ui) and use `uiProps('id', { sensitive })` (add `custom: true` on a custom component that carries a ui id but is not a shared field: it renders `data-ui-custom`, and the bridge then reports only visible, enabled, focused and error text)
 where MUI is used directly.
+
+## Suggested values (ui-agent-assist-1, stage 09)
+
+`FieldText` shows an agent's suggested value beside the field when the app has mounted a
+`SuggestionBoxProvider` (from `@agrippa-io/react-components/ui`) and the field sits in a `Panel` and has a `ui` id.
+Accept calls the field's own `onChange`, so the form's validators run; Dismiss leaves the field untouched. A field
+marked `sensitive` never shows one.
+
+```tsx
+import { SuggestionBox } from '@agrippa-io/ui-bridge/suggestions'
+import { SuggestionBoxProvider } from '@agrippa-io/react-components/ui'
+
+<UiBridgeProvider commands={reducer}>
+  <SuggestionBoxProvider box={SuggestionBox}>{app}</SuggestionBoxProvider>
+</UiBridgeProvider>
+```
+
+The box is passed in, not imported, so this package takes no dependency on `@agrippa-io/ui-bridge`.
