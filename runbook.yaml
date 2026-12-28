@@ -1,0 +1,46 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/agrippa-io/node-service-runbooks/develop/schema/runbook.schema.json
+# Run book manifest (ops-coverage-1 4.3, D7): how to run this app. CI lints it on
+# pull requests and publishes it on main (.github/workflows/verify.yml, job
+# publish-runbook). Format: node-service-runbooks src/lib/runbookManifest/README.md
+version: 1
+key: react-components
+kind: application
+name: React components
+description: >-
+  The component library @agrippa-io/react-components, published to npm, and its Storybook: static files served by nginx on port 4503 at storybook.<base>.
+repositoryUrl: https://github.com/agrippa-io/react-components
+owner:
+  team: platform
+  slack: '#platform-oncall'
+
+technology:
+  runtime: { name: nginx, version: '1.27' }
+  frameworks:
+    - { name: react, version: '18' }
+    - { name: vite }
+    - { name: storybook }
+
+dependsOn:
+  - target: npm
+    kind: external
+    criticality: degraded
+    failureMode: >-
+      Publishing stops: a staged version is not approved, or the registry refuses the credential.
+    failurePolicy:
+      behaviour: fail-fast
+      userImpact: Apps cannot get a new version of the library; the ones they have keep working.
+    procedure: publish-failed
+
+workflows:
+  - id: library-triage
+    name: Somebody reports that Storybook or the library is broken
+    description: From the outside in. Stop at the first one that matches.
+    steps:
+      - { procedure: bad-release, note: 'Did it start with a release?' }
+      - { procedure: storybook-down, note: 'Storybook is blank or a story fails.' }
+      - { procedure: publish-failed, note: 'A version is not on npm.' }
+
+procedures:
+  - { id: storybook-down, title: 'Storybook is blank or a story does not render', path: docs/runbooks/storybook-down.md, kind: triage }
+  - { id: publish-failed, title: 'Publishing fails or a version is not installable', path: docs/runbooks/publish-failed.md, kind: triage }
+  - { id: bad-release, title: 'Bad release and rollback', path: docs/runbooks/bad-release.md, kind: triage }

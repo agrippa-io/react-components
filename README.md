@@ -419,3 +419,7 @@ they never collide with CI's. See [`docs-publish-local.mjs`](https://github.com/
 ## Local CI
 
 `npm run ci:local` runs the gates of `.github/workflows/verify.yml` on your machine (lint, type-check, tests with the coverage gate, build). Run it through `ci-local run` / `ci-local push` (`agrippa-io/github-actions`, `ci-local/`), which runs it in a clean worktree and posts the `ci-ok` commit status (epic `ci-cost-1`).
+
+## Runbooks
+
+What to do when this app breaks: [`docs/runbooks`](docs/runbooks/README.md), registered in [`runbook.yaml`](runbook.yaml) and published to the Run Books catalog by CI.
