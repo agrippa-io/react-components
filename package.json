@@ -144,6 +144,7 @@
     "start": "yarn start:storybook",
     "start:storybook": "./node_modules/.bin/storybook dev -p 4503",
     "test": "./node_modules/.bin/vitest run --coverage",
+    "test:coverage": "./node_modules/.bin/vitest run --project unit --coverage",
     "test:watch": "./node_modules/.bin/vitest",
     "test:storybook": "./node_modules/.bin/vitest run --project storybook",
     "test:ui": "./node_modules/.bin/vitest --ui",

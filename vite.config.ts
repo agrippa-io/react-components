@@ -109,6 +109,25 @@ export default defineConfig({
     }),
   ], // Uses the 'vite-plugin-dts' plugin for generating TypeScript declaration files (d.ts).
   test: {
+    // The coverage gate (`yarn test:coverage`) measures the library source the
+    // unit project exercises, at 100 on all four (the node-devkit preset).
+    // Stories, fixtures, argTypes, type-only files and barrels hold no logic of
+    // their own: stories run under the storybook project instead.
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}'],
+      exclude: [
+        'src/**/*.test.{ts,tsx}',
+        'src/**/*.story.{ts,tsx}',
+        'src/**/*.stories.{ts,tsx}',
+        'src/**/storybook/**',
+        'src/**/@types/**',
+        'src/**/*.d.ts',
+        'src/**/types.ts',
+        'src/**/index.ts',
+      ],
+      thresholds: { lines: 100, branches: 100, functions: 100, statements: 100 },
+    },
     // Two parallel projects share this config:
     //   - "unit" runs the existing src/**/*.test.ts(x) suite under jsdom
     //     (51 tests across 10 files). No change from the previous behavior.

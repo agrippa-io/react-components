@@ -1,6 +1,6 @@
 import React from 'react'
 
-import isEmpty from 'lodash'
+import isEmpty from 'lodash/isEmpty'
 import { Table, TableBody, TableCell, TableHead, TableRow } from '@mui/material'
 
 export interface TableFieldRowProps {
