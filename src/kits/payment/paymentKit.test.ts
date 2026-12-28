@@ -40,4 +40,9 @@ describe('paymentKit', () => {
     await kit.actions.clearCard(ids)
     expect(state.card.value).toBe('')
   })
+
+  it('checks only the fields it is given', async () => {
+    const { kit } = setup()
+    await kit.checks.cardIsValid({ number: 'card', expiry: 'exp' })
+  })
 })

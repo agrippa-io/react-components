@@ -531,6 +531,63 @@ describe('createChatController', () => {
     expect(controller.getSnapshot().olderError).toBeNull()
   })
 
+  it('drops a catch-up that answers or fails after stop', async () => {
+    for (const fail of [false, true]) {
+      const { server, realtime, controller } = setup(range(1, 5))
+      controller.start()
+      await flush()
+      server.holdLists = true
+      server.store()
+      realtime.created(server.store())
+      await flush()
+      expect(server.queries.at(-1)).toMatchObject({ since: 5 })
+      controller.stop()
+      if (fail) server.listFailures.push(new Error('late'))
+      server.release()
+      await flush()
+      expect(controller.getSnapshot().syncError).toBeNull()
+    }
+  })
+
+  it('drops a failed older page and a failed send that land after stop', async () => {
+    const { server, controller } = setup(range(1, 25))
+    controller.start()
+    await flush()
+    server.holdLists = true
+    const older = controller.loadOlder()
+    controller.stop()
+    server.listFailures.push(new Error('late'))
+    server.release()
+    await older
+    expect(controller.getSnapshot().olderError).toBeNull()
+
+    server.holdLists = false
+    controller.start()
+    await flush()
+    server.sendFailures.push(new Error('late'))
+    controller.send('hi')
+    controller.stop()
+    await flush()
+    expect(controller.getSnapshot().items.every((i) => i.status !== 'failed')).toBe(true)
+  })
+
+  it('lets go of a subscription that is refused after stop', async () => {
+    const { realtime, controller } = setup(range(1, 5))
+    realtime.refuse = new Error('forbidden')
+    controller.start()
+    controller.stop()
+    await flush()
+    expect(controller.getSnapshot().liveError).toBeNull()
+  })
+
+  it('catches up from nothing for an empty conversation', async () => {
+    const { server, controller } = setup([])
+    controller.start()
+    await flush()
+    await controller.resync()
+    expect(server.queries.at(-1)).toMatchObject({ since: 0 })
+  })
+
   it('works without realtime: history and own sends only', async () => {
     const { controller, seqs } = setup(range(1, 3), { realtime: null })
     controller.start()

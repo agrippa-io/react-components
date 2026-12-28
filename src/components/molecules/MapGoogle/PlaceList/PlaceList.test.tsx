@@ -59,6 +59,7 @@ describe('PlaceList', () => {
 
     expect(screen.getByText('Corner Cafe')).toBeInTheDocument()
     expect(screen.getByText('Bar')).toBeInTheDocument()
+    fireEvent.click(screen.getByText('Bar'))
   })
 
   it('uses the given item component and click handler', () => {

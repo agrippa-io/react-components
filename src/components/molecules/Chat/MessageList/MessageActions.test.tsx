@@ -201,6 +201,65 @@ describe('MessageList actions', () => {
   })
 })
 
+describe('MessageList actions racing the list', () => {
+  const deleted = conversation.map((m) =>
+    m.seq === 2 ? { ...m, body: '', deletedAt: '2026-12-06T11:00:00Z' } : m,
+  )
+
+  it.each([
+    ['saved', (d: { resolve: () => void; reject: (e: unknown) => void }) => d.resolve()],
+    [
+      'not saved',
+      (d: { resolve: () => void; reject: (e: unknown) => void }) => d.reject(new Error('late')),
+    ],
+  ])('ignores an edit that is %s after its message was deleted', async (_name, settle) => {
+    let handle!: { resolve: () => void; reject: (e: unknown) => void }
+    const onEdit = vi.fn(
+      () =>
+        new Promise<void>((resolve, reject) => {
+          handle = { resolve, reject }
+        }),
+    )
+    const { rerender } = render(<MessageList {...base} onEdit={onEdit} />)
+    openMenu(MINE)
+    choose('Edit')
+    fireEvent.change(editBox(), { target: { value: 'Changed' } })
+    fireEvent.keyDown(editBox(), { key: 'Enter' })
+    await waitFor(() => expect(onEdit).toHaveBeenCalled())
+
+    rerender(<MessageList {...base} messages={deleted} onEdit={onEdit} />)
+    expect(screen.queryByRole('textbox', { name: 'Edit message' })).not.toBeInTheDocument()
+    settle(handle)
+
+    await waitFor(() =>
+      expect(screen.queryByRole('textbox', { name: 'Edit message' })).not.toBeInTheDocument(),
+    )
+  })
+
+  it('does nothing when saving after the edit handler is gone', () => {
+    const onEdit = vi.fn()
+    const { rerender } = render(<MessageList {...base} onEdit={onEdit} />)
+    openMenu(MINE)
+    choose('Edit')
+    fireEvent.change(editBox(), { target: { value: 'Changed' } })
+    rerender(<MessageList {...base} onEdit={undefined} />)
+
+    fireEvent.keyDown(editBox(), { key: 'Enter' })
+
+    expect(onEdit).not.toHaveBeenCalled()
+  })
+
+  it('cancels the report dialog', async () => {
+    render(<MessageList {...base} onReport={vi.fn()} />)
+    openMenu(GRACES)
+    choose('Report')
+
+    fireEvent.click(screen.getByRole('button', { name: 'Cancel' }))
+
+    await waitFor(() => expect(screen.queryByRole('dialog')).not.toBeInTheDocument())
+  })
+})
+
 describe('MessageEditor', () => {
   it('shows a counter near the limit', () => {
     render(
