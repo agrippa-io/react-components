@@ -80,6 +80,19 @@ describe('chatTimeline', () => {
     expect(t.messages[0].deletedAt).not.toBeNull()
   })
 
+  it('applies two edits to different messages in one batch, and reads an unparseable time as zero', () => {
+    let t = upsertMessages(createTimeline(CONVERSATION), [message(1), message(2)])
+    const edits = [
+      message(1, { body: 'one', editedAt: '2026-12-06T13:00:00.000Z' }),
+      message(2, { body: 'two', editedAt: '2026-12-06T13:00:00.000Z' }),
+    ]
+    t = upsertMessages(t, edits)
+    expect(t.messages.map((m) => m.body)).toEqual(['one', 'two'])
+
+    const garbled = message(1, { body: 'garbled', editedAt: 'not a date' })
+    expect(upsertMessages(t, [garbled]).messages[0].body).toBe('one')
+  })
+
   it('confirms a pending send by author and client message id', () => {
     let t = addPending(createTimeline(CONVERSATION), pending('mine'))
     t = upsertMessages(t, [message(1, { clientMessageId: 'mine', authorId: 'someone-else' })])

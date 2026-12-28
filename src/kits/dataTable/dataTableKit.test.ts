@@ -21,6 +21,12 @@ describe('dataTableKit', () => {
     expect(state['users.cell.0.name'].clicks).toBe(1)
   })
 
+  it('fails when the table is not visible', async () => {
+    const { kit, state } = setup()
+    state.users.visible = false
+    await expect(kit.checks.isVisible('users')).rejects.toThrow('is not visible')
+  })
+
   it('checks rows and cells', async () => {
     const { kit } = setup()
     await kit.checks.isVisible('users')

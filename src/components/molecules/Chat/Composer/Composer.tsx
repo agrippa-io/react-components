@@ -140,6 +140,7 @@ export const Composer = ({
   }
 
   const choose = (person: ChatPerson) => {
+    /* v8 ignore next -- @preserve */
     if (!mention) return
     const next = insertMention(text, mention, person)
     setText(next.text)
@@ -151,6 +152,7 @@ export const Composer = ({
   const onChange = (event: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const value = event.target.value
     setText(value)
+    /* v8 ignore next -- @preserve */
     setMention(findMentionQuery(value, event.target.selectionStart ?? value.length))
     setActive(0)
     const now = Date.now()

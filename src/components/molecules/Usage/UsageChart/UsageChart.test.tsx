@@ -126,4 +126,17 @@ describe('UsageChart', () => {
     render(<UsageChart series={[]} loading title="Tokens" />)
     expect(screen.getByLabelText('Tokens: loading')).toHaveAttribute('aria-busy', 'true')
   })
+
+  it('shows the empty message when there are no series', () => {
+    render(<UsageChart series={[]} />)
+
+    expect(screen.getByText('No usage in this range')).toBeInTheDocument()
+  })
+
+  it('counts a series that is missing a bucket as zero in the tooltip', () => {
+    const short: UsageChartSeries = { key: 'b', points: [{ start: days[0], value: '5' }] }
+    const { container } = render(<UsageChart series={[s('a', [1, 2, 3]), short]} />)
+
+    expect(container.innerHTML).toContain('b: 0')
+  })
 })
