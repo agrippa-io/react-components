@@ -49,8 +49,8 @@ The sections below describe each part in detail.
 | Dependency | Kind | Used for | Env var |
 | --- | --- | --- | --- |
 | Google Maps API | external | the map and places stories (browser key restricted to the Storybook origin) | `STORYBOOK_GOOGLE_MAPS_API_KEY` |
-| material-ui | library | the base components every component extends | |
-| mjml | library | email template rendering (Node only; not in the browser subpaths) | |
+| material-ui | library | the base components every component extends |  |
+| mjml | library | email template rendering (Node only; not in the browser subpaths) |  |
 
 ## Technology stack
 
