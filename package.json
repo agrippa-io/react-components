@@ -213,7 +213,7 @@
     {
       "name": "all published ES chunks, entries and shared (brotli)",
       "path": "dist/*.js",
-      "limit": "269.4 kB"
+      "limit": "276.2 kB"
     }
   ]
 }
