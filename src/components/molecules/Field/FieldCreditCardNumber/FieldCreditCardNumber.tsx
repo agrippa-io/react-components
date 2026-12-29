@@ -51,8 +51,7 @@ export const FieldCreditCardNumber = ({
         <Box sx={{ display: 'flex', alignItems: 'start' }}>
           <TextField
             {...textFieldProps}
-            {...uiProps(ui, { sensitive })}
-            inputProps={textFieldProps?.inputProps}
+            inputProps={{ ...textFieldProps?.inputProps, ...uiProps(ui, { sensitive }) }}
             id={name}
             name={name}
             value={value}

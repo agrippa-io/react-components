@@ -104,7 +104,7 @@ describe('FieldSelect, FieldCheckbox, FieldDate', () => {
     ).toBeNull()
     fireEvent.click(container.querySelector('[data-ui="agree"] input') as Element)
     expect(JSON.parse(getByTestId('v').textContent as string).c).toBe(true)
-    const date = container.querySelector('[data-ui="when"] input') as HTMLInputElement
+    const date = container.querySelector('input[data-ui="when"]') as HTMLInputElement
     expect(date.type).toBe('date')
     fireEvent.change(date, { target: { value: '2026-03-04' } })
     expect(JSON.parse(getByTestId('v').textContent as string).d).toBe('2026-03-04')
