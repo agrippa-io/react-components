@@ -1,5 +1,7 @@
 # @agrippa-io/react-components
 
+## Overview
+
 A React component library that extends Material UI, developed and previewed
 through Storybook, and published as a private package to npm under the
 `@agrippa-io` scope.
@@ -7,6 +9,48 @@ through Storybook, and published as a private package to npm under the
 > **Releases & CI/CD:** see [RELEASE.md](./RELEASE.md) for the branch model
 > (gitflow), GitHub Actions workflows, npm dist-tag strategy, dev tooling
 > stack, and the operator runbook for cutting a release.
+
+## Use cases
+
+- **Build an app screen from shared parts.** An app developer installs `@agrippa-io/react-components` and imports atoms, molecules, organisms and page templates (profile, checkout, usage tiles, chat) that already follow the platform theme.
+- **Browse and try components.** A designer or developer opens the Storybook (port 4503) to see every component's stories, docs and controls, in light and dark.
+- **Check a change visually and by interaction.** A contributor edits a component and runs its stories headless in Chromium; stories with a `play()` function assert the interactions.
+- **Render emails.** A service imports the MJML-based templates (for example the sign-up welcome) from the package root to build HTML.
+- **Use pieces without the whole package.** Browser and React Native apps import the `/usage`, `/chat/ui`, `/chat` and theme subpaths, which carry no Node-only code.
+
+## User guide
+
+The deployed surface is the Storybook; the package itself is used from code.
+
+1. Run `yarn install`, then `yarn start`. Storybook opens at http://localhost:4503.
+2. The **sidebar** lists components by atomic level (atoms, molecules, organisms, templates). Open one to see its stories.
+3. The **canvas** shows the component. The **Controls** panel changes props live; the **Docs** tab shows the description and prop table (where autodocs are on); the **Interactions** panel replays a story's `play()` steps.
+4. Use the toolbar to switch the theme between light and dark and to resize the viewport.
+5. For the map stories (`MapGoogle`, `GooglePlacesAutocomplete`, `PlaceList`), put a restricted key in `.env` as `STORYBOOK_GOOGLE_MAPS_API_KEY` (see Google Maps API key); without it the stories render but Google calls fail.
+6. To use a component in an app: `npm install @agrippa-io/react-components`, then `import { Button } from '@agrippa-io/react-components'`, or a subpath such as `@agrippa-io/react-components/usage` in a browser bundle.
+
+## Architecture
+
+One repo, two outputs from one source tree under `src/`: the library (`vite build` produces ES and CJS bundles, types and the subpath entries in `dist/`) and the Storybook (`storybook build` produces `storybook-static/`, served by nginx in the image). Components are organized as atoms, molecules, organisms and templates over Material UI; headless hooks (`useChat`) and non-component logic (form helpers, the Google Maps service) sit beside them. The library has no server and no storage; a published version is the contract for every consuming app.
+
+```mermaid
+flowchart LR
+  Src[src: atoms, molecules, organisms, templates, hooks] --> Lib[dist: package + subpaths]
+  Src --> SB[Storybook :4503]
+  Lib -->|npm @agrippa-io/react-components| Apps[react-dev-portal and other apps]
+  SB --> Dev[developers and designers]
+  SB -.->|map stories| Maps[Google Maps API]
+```
+
+The sections below describe each part in detail.
+
+## Dependencies
+
+| Dependency | Kind | Used for | Env var |
+| --- | --- | --- | --- |
+| Google Maps API | external | the map and places stories (browser key restricted to the Storybook origin) | `STORYBOOK_GOOGLE_MAPS_API_KEY` |
+| material-ui | library | the base components every component extends | |
+| mjml | library | email template rendering (Node only; not in the browser subpaths) | |
 
 ## Technology stack
 

@@ -1,0 +1,7 @@
+{
+  "dependencies": [
+    { "name": "Google Maps API", "kind": "external", "purpose": "the map and places stories (browser key restricted to the Storybook origin)", "env": "STORYBOOK_GOOGLE_MAPS_API_KEY" },
+    { "name": "material-ui", "kind": "library", "purpose": "the base components every component extends", "env": "" },
+    { "name": "mjml", "kind": "library", "purpose": "email template rendering (Node only; not in the browser subpaths)", "env": "" }
+  ]
+}
