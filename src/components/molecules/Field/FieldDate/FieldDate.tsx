@@ -28,7 +28,7 @@ export const FieldDate = ({
     render={({ field: { name, value, onBlur, onChange, ref }, fieldState: { error, invalid } }) => (
       <TextField
         {...textFieldProps}
-        {...uiProps(ui, { sensitive })}
+        inputProps={{ ...textFieldProps?.inputProps, ...uiProps(ui, { sensitive }) }}
         type="date"
         InputLabelProps={{ shrink: true, ...textFieldProps.InputLabelProps }}
         id={name}
