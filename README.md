@@ -38,6 +38,10 @@ git config --global commit.gpgsign true
 The release pipeline (canary on PR, dev on `develop`, staging RC on
 `release/*`, latest on `main`) is documented in [RELEASE.md](./RELEASE.md).
 
+## Bundle budget (ops-coverage-1)
+
+A library has no page to measure, so there is no telemetry here; the budget is on the published `dist/` only. `size-limit` (`size-limit` in `package.json`) caps `dist/index.es.js` (the whole library) and the total of `dist/*.js` (every entry and shared chunk), brotli, at today's size plus 10%. `ci:local` runs `yarn size` after `yarn build`; a PR that grows the published JS past it fails. Raise a limit only with a reason in the PR.
+
 ## Google Maps API key
 
 The `MapGoogle`, `GooglePlacesAutocomplete` and `PlaceList` stories call the

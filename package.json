@@ -149,7 +149,8 @@
     "test:storybook": "./node_modules/.bin/vitest run --project storybook",
     "test:ui": "./node_modules/.bin/vitest --ui",
     "upgrade:storybook": "npx storybook upgrade",
-    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn build:storybook"
+    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn size && yarn build:storybook",
+    "size": "size-limit"
   },
   "resolutions": {
     "@types/minimatch": "5.1.2",
@@ -159,6 +160,7 @@
   "devDependencies": {
     "@agrippa-io/platform-contracts": "^1.5.0",
     "@agrippa-io/realtime-client": "^2.0.0",
+    "@size-limit/file": "^14.3.0",
     "@storybook/addon-links": "^10.3.6",
     "@storybook/addon-mcp": "^0.6.0",
     "@storybook/addon-vitest": "^10.3.6",
@@ -193,6 +195,7 @@
     "lint-staged": "^15.2.0",
     "playwright": "^1.65.1",
     "prettier": "^3.1.1",
+    "size-limit": "^14.3.0",
     "storybook": "^10.3.6",
     "ts-node": "^10.9.2",
     "vite": "^5.0.8",
@@ -200,5 +203,17 @@
     "vitest": "^3.0.0",
     "zod": "^4.0.0"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "size-limit": [
+    {
+      "name": "index.es.js, the whole library (brotli)",
+      "path": "dist/index.es.js",
+      "limit": "123 kB"
+    },
+    {
+      "name": "all published ES chunks, entries and shared (brotli)",
+      "path": "dist/*.js",
+      "limit": "276.2 kB"
+    }
+  ]
 }
