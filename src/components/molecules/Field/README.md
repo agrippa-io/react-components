@@ -31,6 +31,8 @@ where MUI is used directly.
 
 ## Suggested values (ui-agent-assist-1, stage 09)
 
+`FieldText` puts `data-ui` (and `data-ui-sensitive`) on the `<input>` itself, not the MUI root, so `ui.propose_value` can target it.
+
 `FieldText` shows an agent's suggested value beside the field when the app has mounted a
 `SuggestionBoxProvider` (from `@agrippa-io/react-components/ui`) and the field sits in a `Panel` and has a `ui` id.
 Accept calls the field's own `onChange`, so the form's validators run; Dismiss leaves the field untouched. A field

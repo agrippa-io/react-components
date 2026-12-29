@@ -35,8 +35,7 @@ export const FieldText = ({
         <>
           <TextField
             {...textFieldProps}
-            {...uiProps(ui, { sensitive })}
-            inputProps={textFieldProps?.inputProps}
+            inputProps={{ ...textFieldProps?.inputProps, ...uiProps(ui, { sensitive }) }}
             id={name}
             name={name}
             value={value}
