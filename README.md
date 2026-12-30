@@ -13,7 +13,7 @@ through Storybook, and published as a private package to npm under the
 ## Use cases
 
 - **Build an app screen from shared parts.** An app developer installs `@agrippa-io/react-components` and imports atoms, molecules, organisms and page templates (profile, checkout, usage tiles, chat) that already follow the platform theme.
-- **Browse and try components.** A designer or developer opens the Storybook (port 4503) to see every component's stories, docs and controls, in light and dark.
+- **Browse and try components.** A designer or developer opens the Storybook (port 4503) to see every component's stories and controls.
 - **Check a change visually and by interaction.** A contributor edits a component and runs its stories headless in Chromium; stories with a `play()` function assert the interactions.
 - **Render emails.** A service imports the MJML-based templates (for example the sign-up welcome) from the package root to build HTML.
 - **Use pieces without the whole package.** Browser and React Native apps import the `/usage`, `/chat/ui`, `/chat` and theme subpaths, which carry no Node-only code.
@@ -23,9 +23,9 @@ through Storybook, and published as a private package to npm under the
 The deployed surface is the Storybook; the package itself is used from code.
 
 1. Run `yarn install`, then `yarn start`. Storybook opens at http://localhost:4503.
-2. The **sidebar** lists components by atomic level (atoms, molecules, organisms, templates). Open one to see its stories.
-3. The **canvas** shows the component. The **Controls** panel changes props live; the **Docs** tab shows the description and prop table (where autodocs are on); the **Interactions** panel replays a story's `play()` steps.
-4. Use the toolbar to switch the theme between light and dark and to resize the viewport.
+2. The **sidebar** has two sections: **Components**, by atomic level (atoms, molecules, templates; the organisms have no stories yet), and **Hooks**. Open one to see its stories.
+3. The **canvas** shows the component. The **Controls** panel changes props live; the **Actions** panel lists the handler calls; the **Interactions** panel replays a story's `play()` steps. There is no Docs tab: the docs addon is not installed.
+4. Use the toolbar to change the preview background and the viewport size, and to turn on the grid, measure and outline tools. It has no light/dark theme switch.
 5. For the map stories (`MapGoogle`, `GooglePlacesAutocomplete`, `PlaceList`), put a restricted key in `.env` as `STORYBOOK_GOOGLE_MAPS_API_KEY` (see Google Maps API key); without it the stories render but Google calls fail.
 6. To use a component in an app: `npm install @agrippa-io/react-components`, then `import { Button } from '@agrippa-io/react-components'`, or a subpath such as `@agrippa-io/react-components/usage` in a browser bundle.
 
