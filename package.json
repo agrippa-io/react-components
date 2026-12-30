@@ -143,7 +143,7 @@
     "prepare": "./node_modules/.bin/husky install",
     "start": "yarn start:storybook",
     "start:storybook": "./node_modules/.bin/storybook dev -p 4503",
-    "test": "./node_modules/.bin/vitest run --coverage",
+    "test": "yarn test:coverage && yarn test:storybook",
     "test:coverage": "./node_modules/.bin/vitest run --project unit --coverage",
     "test:watch": "./node_modules/.bin/vitest",
     "test:storybook": "./node_modules/.bin/vitest run --project storybook",
