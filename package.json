@@ -84,6 +84,8 @@
     }
   },
   "peerDependencies": {
+    "@agrippa-io/platform-contracts": "^1.5.0 || ^2.0.0 || ^3.1.0 || ^4.0.0",
+    "@agrippa-io/realtime-client": "^1.0.0 || ^2.0.0 || ^3.0.0",
     "@emotion/react": "^11.0.0",
     "@emotion/styled": "^11.0.0",
     "@mui/material": "^5.0.0",
@@ -93,9 +95,7 @@
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-hook-form": "^7.0.0",
-    "react-redux": "^8.0.0 || ^9.0.0",
-    "@agrippa-io/platform-contracts": "^1.5.0 || ^2.0.0 || ^3.1.0 || ^4.0.0",
-    "@agrippa-io/realtime-client": "^1.0.0 || ^2.0.0 || ^3.0.0"
+    "react-redux": "^8.0.0 || ^9.0.0"
   },
   "peerDependenciesMeta": {
     "@agrippa-io/platform-contracts": {
@@ -149,7 +149,8 @@
     "test:storybook": "./node_modules/.bin/vitest run --project storybook",
     "test:ui": "./node_modules/.bin/vitest --ui",
     "upgrade:storybook": "npx storybook upgrade",
-    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn size && yarn build:storybook",
+    "docs:check": "agrippa-docs-check",
+    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && yarn -s docs:check --warn && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn size && yarn build:storybook",
     "size": "size-limit"
   },
   "resolutions": {
@@ -158,6 +159,7 @@
     "@types/react-dom": "^18.3.0"
   },
   "devDependencies": {
+    "@agrippa-io/node-devkit": "^1.12.0",
     "@agrippa-io/platform-contracts": "^1.5.0",
     "@agrippa-io/realtime-client": "^2.0.0",
     "@size-limit/file": "^14.3.0",
