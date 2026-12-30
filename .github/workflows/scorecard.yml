@@ -1,0 +1,19 @@
+name: scorecard
+
+# Score card (repo-scorecard-1, D6): scores this repo on every push to a default
+# branch and posts the card. Runs for .md-only merges too (D7): the one workflow
+# exempt from "md-only changes start no runner". Never fails a merge.
+on:
+  push:
+    branches: [main, master, develop]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  scorecard:
+    uses: agrippa-io/github-actions/.github/workflows/scorecard.yml@v1
+    with:
+      kind: app
+    secrets: inherit
