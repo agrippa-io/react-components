@@ -315,7 +315,7 @@ and `lint` gates.
 | ------------------ | ---------------------------------------------------------------- |
 | `yarn start`       | Alias for `yarn start:storybook`. Default dev surface.           |
 | `yarn build`       | `tsc -p tsconfig.prod.json && vite build` — produces `dist/`.    |
-| `yarn test`        | `vitest run --coverage` — single-pass test run with coverage.    |
+| `yarn test`        | `yarn test:coverage && yarn test:storybook`: the same two steps `ci:local` runs, so the cloud `verify` job gates only the unit project (the browser project's v8 coverage is not stable, and a merged report dropped branches at random). |
 | `yarn test:coverage` | The unit project with coverage, gated at 100 / 100 / 100 / 100 (lines, branches, functions, statements) over `src`, minus stories, fixtures, type-only files and barrels. `ci:local` runs it. A guard that cannot be reached is marked `/* v8 ignore next -- @preserve */`. |
 | `yarn test:storybook` | The Storybook interaction tests: every story runs headless in Chromium (`@storybook/addon-vitest`), and a story with a `play()` function has its interactions executed and asserted. `ci:local` runs it after the unit gate. This is the library's end-to-end suite (test-coverage-1 D4); the epic tracker's `test.integration` audit check counts the story files with a `play` function. |
 | `yarn test:watch`  | `vitest` in watch mode.                                          |
