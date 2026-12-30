@@ -35,6 +35,9 @@ jobs:
     with:
       npm-scope: '@agrippa-io'
       with-playwright: true
+      # The unit project only, as `yarn test:coverage` and ci:local do: the default
+      # runs the storybook project too, and its browser coverage breaks the 100% branch gate.
+      test-command: 'vitest run --project unit --coverage'
     secrets:
       npm-token: ${{ secrets.NPM_TOKEN }}
 
