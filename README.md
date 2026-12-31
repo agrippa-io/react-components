@@ -58,6 +58,8 @@ The toolbar has a **Theme** menu (every theme in the registry, read when the pre
 
 **All themes.** The last Theme choice, "All themes" (`globals=theme:all`), renders the story once per registered theme in a labelled grid (`<theme> · <mode>`). The **Grid** menu (`split:on`) adds a light and a dark cell per theme; with it off, each cell uses the selected Mode. The cell list is `gridCells` in `src/storybook/themeToolbar.ts`.
 
+Four pages under **Themes** show the selected theme and mode (`src/storybook/themes/`): **Palette** (MUI palette swatches), **Typography** (every variant with font, size and weight), **Tokens** (`theme.tokens`: status, chart, surface, line, font, size and any extra group) and **Components** (one of each MUI component the apps use). They read the theme with `useTheme`, so a theme added to the registry appears in them with no other change.
+
 ## Technology stack
 
 | Layer        | Tools                                                                |
