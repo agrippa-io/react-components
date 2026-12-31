@@ -38,6 +38,12 @@ describe('molecule exports', () => {
     // Notifications
     'NotificationBell',
     'NotificationList',
+    // States
+    'EmptyState',
+    'ErrorState',
+    'ForbiddenState',
+    'LoadingState',
+    'QueryState',
   ] as const
 
   it.each(names)('the molecules barrel exports %s', (name) => {
