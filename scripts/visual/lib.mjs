@@ -28,6 +28,24 @@ export const selectStories = (index) =>
     .map((e) => e.id)
     .sort()
 
+/** Capture size: 800 wide unless the story is tagged `viewport-desktop` (1280) or `viewport-narrow` (390). */
+export const VIEWPORTS = {
+  'viewport-desktop': { width: 1280, height: 800 },
+  'viewport-narrow': { width: 390, height: 800 },
+}
+export const DEFAULT_VIEWPORT = { width: 800, height: 600 }
+
+/** The viewport per story id, from the tags of Storybook's index.json. */
+export const viewportsFrom = (index) =>
+  Object.fromEntries(
+    Object.values(index.entries ?? {})
+      .filter((e) => e.type === 'story')
+      .map((e) => [
+        e.id,
+        VIEWPORTS[(e.tags ?? []).find((t) => t in VIEWPORTS)] ?? DEFAULT_VIEWPORT,
+      ]),
+  )
+
 export const baselinePath = (root, { theme, mode }, id) =>
   path.join(root, '__screenshots__', theme, mode, `${id}.png`)
 

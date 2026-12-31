@@ -1,6 +1,14 @@
 import { describe, expect, it } from 'vitest'
 import { Buffer } from 'node:buffer'
-import { actualPath, baselinePath, matrixFrom, same, selectStories, storyUrl } from './lib.mjs'
+import {
+  viewportsFrom,
+  actualPath,
+  baselinePath,
+  matrixFrom,
+  same,
+  selectStories,
+  storyUrl,
+} from './lib.mjs'
 
 const MATRIX = [
   { theme: 'agrippa', mode: 'light' },
@@ -32,6 +40,21 @@ describe('story screenshots', () => {
       },
     }
     expect(selectStories(index)).toEqual(['a', 'b'])
+  })
+
+  it('sizes the capture by viewport tag', () => {
+    const index = {
+      entries: {
+        a: { id: 'a', type: 'story', tags: ['visual', 'viewport-narrow'] },
+        b: { id: 'b', type: 'story', tags: ['visual', 'viewport-desktop'] },
+        c: { id: 'c', type: 'story', tags: ['visual'] },
+      },
+    }
+    expect(viewportsFrom(index)).toEqual({
+      a: { width: 390, height: 800 },
+      b: { width: 1280, height: 800 },
+      c: { width: 800, height: 600 },
+    })
   })
 
   it('lays baselines out per theme and mode', () => {
