@@ -2,6 +2,8 @@ import React from 'react'
 
 import { Box, keyframes, type SxProps, type Theme } from '@mui/material'
 
+import { uiProps } from '../Ui'
+
 const pulse = keyframes`
   0% { opacity: 1; transform: scale(1); }
   50% { opacity: 0.4; transform: scale(0.8); }
@@ -9,6 +11,8 @@ const pulse = keyframes`
 `
 
 export interface LiveDotProps {
+  /** The element id (`data-ui`); the default names the component. */
+  ui?: string
   /** Colour from the theme palette. */
   tone?: 'success' | 'warning' | 'error' | 'info' | 'primary'
   /** Pulses while live; a still dot when false. */
@@ -27,6 +31,7 @@ export const LiveDot = ({
   live = true,
   size = 8,
   label = 'Live',
+  ui,
   sx,
   className,
 }: LiveDotProps) => (
@@ -34,7 +39,7 @@ export const LiveDot = ({
     component="span"
     role="img"
     aria-label={label}
-    data-ui="live-dot"
+    {...uiProps(ui ?? 'live-dot')}
     data-status={live ? 'live' : 'idle'}
     className={className}
     sx={[

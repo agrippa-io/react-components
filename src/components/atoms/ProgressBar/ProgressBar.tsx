@@ -2,7 +2,11 @@ import React from 'react'
 
 import { LinearProgress, type LinearProgressProps } from '@mui/material'
 
+import { uiProps } from '../Ui'
+
 export interface ProgressBarProps {
+  /** The element id (`data-ui`); the default names the component. */
+  ui?: string
   /** 0-100 when known; leave out for an indeterminate bar. */
   value?: number
   /** Accessible name of the bar. */
@@ -23,11 +27,12 @@ export const ProgressBar = ({
   valueText,
   height,
   color,
+  ui,
   sx,
   className,
 }: ProgressBarProps) => (
   <LinearProgress
-    data-ui="progress-bar"
+    {...uiProps(ui ?? 'progress-bar')}
     className={className}
     variant={value === undefined ? 'indeterminate' : 'determinate'}
     value={value}

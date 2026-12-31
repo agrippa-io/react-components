@@ -13,6 +13,9 @@ describe('kits barrel', () => {
         kits.addressKit,
         kits.dataTableKit,
         kits.confirmDialogKit,
+        kits.pillKit,
+        kits.linkKit,
+        kits.badgeKit,
       ].map((k) => k.name),
     ).toEqual([
       'text',
@@ -24,6 +27,9 @@ describe('kits barrel', () => {
       'address',
       'dataTable',
       'confirmDialog',
+      'pill',
+      'link',
+      'badge',
     ])
   })
 })

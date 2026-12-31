@@ -2,7 +2,11 @@ import React from 'react'
 
 import { Box, LinearProgress } from '@mui/material'
 
+import { uiProps } from '../Ui'
+
 export interface MainContentProgressBarProps {
+  /** The element id (`data-ui`); the default names the component. */
+  ui?: string
   /** 0-100 when known, otherwise indeterminate. */
   value?: number
   /** Accessible name. */
@@ -13,9 +17,10 @@ export interface MainContentProgressBarProps {
 export const MainContentProgressBar = ({
   value,
   label = 'Loading page',
+  ui,
 }: MainContentProgressBarProps) => (
   <Box
-    data-ui="main-content-progress-bar"
+    {...uiProps(ui ?? 'main-content-progress-bar')}
     sx={{ position: 'absolute', top: 0, left: 0, right: 0, height: 2 }}
   >
     <LinearProgress
