@@ -68,4 +68,28 @@ describe('AppShellTemplate', () => {
     expect(screen.getByText('none')).toBeTruthy()
     expect(document.querySelector('aside')).toBeNull()
   })
+
+  it('reads the widths from tokens.layout when no prop is given', () => {
+    setWide(true)
+    const theme = Object.assign(createTheme(), {
+      tokens: { layout: { sideNavWidth: 280, topBarHeight: 65 } },
+    })
+    const { unmount } = rtlRender(
+      <ThemeProvider theme={theme}>
+        <AppShellTemplate sideNav={<nav>nav</nav>}>x</AppShellTemplate>
+      </ThemeProvider>,
+    )
+    expect(getComputedStyle(document.querySelector('aside') as Element).width).toBe('280px')
+    unmount()
+    setWide(false)
+    rtlRender(
+      <ThemeProvider theme={theme}>
+        <AppShellTemplate renderTopBar={(m) => <header>{m}</header>} sideNav={<nav>nav</nav>}>
+          x
+        </AppShellTemplate>
+      </ThemeProvider>,
+    )
+    fireEvent.click(screen.getByLabelText('Open navigation'))
+    expect(screen.getByText('nav')).toBeTruthy()
+  })
 })
