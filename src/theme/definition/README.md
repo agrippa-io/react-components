@@ -8,7 +8,7 @@ plus `tokens` for what MUI has no key for.
 | -------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | `ThemeDefinition`, `themeDefinitionSchema`                           | The type and its zod schema                                                                                       |
 | `ThemeModeDefinition`, `themeModeDefinitionSchema`                   | One mode                                                                                                          |
-| `ThemeTokens`, `themeTokensSchema`, `StatusTone`, `statusToneSchema` | `status` tones, `chart` colours, `surface` and `line` colours, `font` stacks, `size`s; extra named tokens allowed |
+| `ThemeTokens`, `themeTokensSchema`, `StatusTone`, `statusToneSchema` | `status` tones, `chart` colours, `surface` and `line` colours, `font` stacks, `size`s, `layout` (shell widths and bar height in px); extra named tokens allowed |
 | `JsonValue`, `jsonValueSchema`                                       | What a definition may hold: no functions                                                                          |
 | `parseThemeDefinition(input)`                                        | Validate and return typed; throws a `ZodError`                                                                    |
 
