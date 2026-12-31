@@ -4,6 +4,30 @@ import '@fontsource/roboto/500.css'
 import '@fontsource/roboto/700.css'
 import '@fontsource/material-icons'
 
+import React from 'react'
+import Box from '@mui/material/Box'
+import CssBaseline from '@mui/material/CssBaseline'
+import { DesignSystemProvider } from '../src/provider'
+import { darkTheme, lightTheme } from '../src/theme'
+
+// The clock stories and screenshots share (D10): a fixed instant from the provider.
+export const STORY_NOW = new Date('2026-01-15T12:00:00.000Z')
+
+// One theme today; slice 03 registers more and 4.5 grows the screenshot matrix.
+const themes = { default: { light: lightTheme, dark: darkTheme } }
+
+const withDesignSystem = (Story, context) => {
+  const { theme = 'default', mode = 'light' } = context.globals
+  const resolved = (themes[theme] ?? themes.default)[mode] ?? lightTheme
+  const h = React.createElement
+  return h(
+    DesignSystemProvider,
+    { theme: resolved, now: () => STORY_NOW },
+    h(CssBaseline),
+    h(Box, { sx: { p: 2, bgcolor: 'background.default', color: 'text.primary' } }, h(Story)),
+  )
+}
+
 /** @type {import('@storybook/react-vite').Preview} */
 const preview = {
   parameters: {
@@ -19,10 +43,27 @@ const preview = {
     },
   },
 
+  decorators: [withDesignSystem],
+
+  globalTypes: {
+    theme: {
+      description: 'Theme',
+      toolbar: { title: 'Theme', items: ['default'], dynamicTitle: true },
+    },
+    mode: {
+      description: 'Colour mode',
+      toolbar: { title: 'Mode', items: ['light', 'dark'], dynamicTitle: true },
+    },
+  },
+  initialGlobals: { theme: 'default', mode: 'light' },
+
   // Global tags — `autodocs` here generates docs for every story, preserving
   // the original `docs.autodocs: true` behavior (deprecated in SB 8, removed
   // in SB 9). Per-story opt-out via `tags: ['!autodocs']` on a meta.
-  tags: ['autodocs'],
+  // `visual` puts every story in the screenshots (yarn test:visual). One that
+  // cannot be made stable (a map, a live chart) opts out with tags: ['!visual'] and
+  // a comment saying why.
+  tags: ['autodocs', 'visual'],
 }
 
 export default preview
