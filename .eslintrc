@@ -30,6 +30,75 @@
     "react-hooks/exhaustive-deps": "off",
     "@typescript-eslint/no-explicit-any": "off"
   },
+  "overrides": [
+    {
+      // design-system-1 2.3: the design system folders stay presentational
+      // (no router, store, data fetching or API client; see docs/design-system-lint.md)
+      "files": [
+        "src/components/**/*.{ts,tsx}",
+        "src/portal/**/*.{ts,tsx}",
+        "src/tracker/**/*.{ts,tsx}"
+      ],
+      "rules": {
+        "no-restricted-imports": ["error", {
+          "patterns": [
+            { "group": ["react-router", "react-router-*", "react-router/*"], "message": "No router in the design system: take a link from DesignSystemProvider (AppLink)." },
+            { "group": ["redux", "react-redux", "@reduxjs/*"], "message": "No Redux in the design system: take data as props." },
+            { "group": ["@tanstack/react-query", "@tanstack/react-query-*", "react-query"], "message": "No React Query in the design system: take data as props." },
+            { "group": ["axios", "ky", "swr", "@apollo/*", "graphql-request"], "message": "No API client in the design system: take data as props." },
+            { "group": ["src/api", "src/api/**", "**/api", "**/api/**"], "message": "No src/api in the design system: take data as props." }
+          ]
+        }]
+      }
+    },
+    {
+      "files": ["src/components/atoms/**/*.{ts,tsx}"],
+      "excludedFiles": ["**/*.story.tsx", "**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": ["error", {
+          "patterns": [
+            { "group": ["**/molecules", "**/molecules/**", "**/organisms", "**/organisms/**", "**/templates", "**/templates/**", "**/portal", "**/portal/**", "**/tracker", "**/tracker/**"], "message": "An atom imports no molecule, organism or template, and no product folder." }
+          ]
+        }]
+      }
+    },
+    {
+      "files": ["src/components/molecules/**/*.{ts,tsx}"],
+      "excludedFiles": ["**/*.story.tsx", "**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": ["error", {
+          "patterns": [
+            { "group": ["**/organisms", "**/organisms/**", "**/templates", "**/templates/**", "**/portal", "**/portal/**", "**/tracker", "**/tracker/**"], "message": "A molecule imports no organism or template, and no product folder." }
+          ]
+        }]
+      }
+    },
+    {
+      "files": ["src/components/organisms/**/*.{ts,tsx}"],
+      "excludedFiles": ["**/*.story.tsx", "**/*.stories.tsx", "**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": ["error", {
+          "patterns": [
+            { "group": ["**/templates", "**/templates/**", "**/portal", "**/portal/**", "**/tracker", "**/tracker/**"], "message": "An organism imports no template, and no product folder." }
+          ]
+        }]
+      }
+    },
+    {
+      "files": [
+        "src/components/templates/**/*.{ts,tsx}", "src/components/*.{ts,tsx}", "src/hooks/**/*.{ts,tsx}", "src/theme/**/*.{ts,tsx}",
+        "src/utils/**/*.{ts,tsx}", "src/kits/**/*.{ts,tsx}", "src/services/**/*.{ts,tsx}"
+      ],
+      "excludedFiles": ["**/*.test.ts", "**/*.test.tsx"],
+      "rules": {
+        "@typescript-eslint/no-restricted-imports": ["error", {
+          "patterns": [
+            { "group": ["**/portal", "**/portal/**", "**/tracker", "**/tracker/**", "src/portal", "src/portal/**", "src/tracker", "src/tracker/**"], "message": "A product folder (portal, tracker) is not imported by a generic one." }
+          ]
+        }]
+      }
+    }
+  ],
   "ignorePatterns": [
     "dist",
     "storybook-static",
