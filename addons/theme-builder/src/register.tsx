@@ -1,21 +1,31 @@
 import React from 'react'
 import { types } from 'storybook/manager-api'
 import { ADDON_ID, PANEL_ID, PANEL_TITLE, TOOL_ID } from './constants'
+import { connectOwner } from './channel'
+import type { ChannelLike } from './channel'
 import { Panel } from './Panel'
+import { createStore } from './store'
 import { Tool, type PanelApi } from './Tool'
 
 interface Registry {
   register: (id: string, callback: (api: PanelApi) => void) => void
   add: (id: string, addon: Record<string, unknown>) => void
+  /** The browser channel to the preview. */
+  channel: ChannelLike
+  /** Ids of the themes a draft can build on (the draft itself excluded). */
+  bases: () => string[]
 }
 
 /** Registers the Theme panel and the toolbar tool that opens it. */
 export const registerThemeBuilder = (registry: Registry) => {
   registry.register(ADDON_ID, (api) => {
+    const bases = registry.bases()
+    const store = createStore(bases[0], connectOwner(registry.channel))
     registry.add(PANEL_ID, {
       type: types.PANEL,
       title: PANEL_TITLE,
-      render: ({ active }: { active?: boolean }) => (active ? <Panel /> : null),
+      render: ({ active }: { active?: boolean }) =>
+        active ? <Panel store={store} bases={bases} /> : null,
     })
     registry.add(TOOL_ID, {
       type: types.TOOL,
