@@ -39,3 +39,15 @@ lookup, extending the options, the link override, and AA contrast.
 ## Definitions
 
 A theme as JSON, `ThemeDefinition` (design-system-1 D6): see [`definition/`](definition/README.md).
+
+## Building a theme from a definition
+
+`createDesignTheme(definition, 'light' | 'dark', { resolve? })` (design-system-1
+3.2) builds the MUI theme of a definition: it merges what `extends` names under
+the definition (objects merge key by key, arrays are replaced; `resolve(id)`
+finds the parent, and an unknown parent or a cycle throws), sets
+`palette.mode`, and exposes the resolved tokens as `theme.tokens`. `theme.report`
+is the same object (D7: the Epic Tracker's name for it, kept so its files need no
+change). Module augmentation types both on `Theme`. `resolveDesignMode` returns
+the merged mode without building a theme. See [`create/`](create/create.test.ts)
+for the cases.
