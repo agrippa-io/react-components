@@ -77,4 +77,24 @@ describe('SideNav', () => {
     )
     expect(screen.getByText('A')).toBeTruthy()
   })
+
+  it('keeps a section closed when defaultOpen is false, even with the active link inside', () => {
+    render(
+      <SideNav
+        sections={[{ key: 's', title: 'S', defaultOpen: false, links: [{ key: 'a', label: 'A' }] }]}
+        activeKey="a"
+      />,
+    )
+    expect(screen.queryByText('A')).toBeNull()
+  })
+
+  it('accepts sx', () => {
+    render(<SideNav sections={[]} sx={{ opacity: 0.5 }} />)
+    expect(screen.getByRole('navigation')).toHaveStyle({ opacity: '0.5' })
+  })
+
+  it('accepts an sx array', () => {
+    render(<SideNav sections={[]} sx={[{ opacity: 0.4 }]} />)
+    expect(screen.getByRole('navigation')).toHaveStyle({ opacity: '0.4' })
+  })
 })
