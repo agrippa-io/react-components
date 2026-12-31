@@ -151,7 +151,7 @@ export default defineConfig({
           globals: true,
           environment: 'jsdom',
           setupFiles: './setupTests.ts',
-          include: ['src/**/*.test.{ts,tsx}'],
+          include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
           exclude: ['node_modules', 'storybook-static', 'src/**/*.story.{ts,tsx}'],
         },
       },
