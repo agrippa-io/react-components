@@ -24,12 +24,6 @@ export const darkThemeOptions: ThemeOptions = optionsOf('dark')
 /** Shape, typography and component defaults shared by both modes (no palette). */
 export const sharedThemeOptions: ThemeOptions = { ...lightThemeOptions, palette: undefined }
 
-export const lightThemeOptions: ThemeOptions =
-  resolveDesignMode(agrippaDefinition, 'light').mui ?? {}
-
-/** Dark palette: the same sky hues lifted for contrast on a deep navy ground. */
-export const darkThemeOptions: ThemeOptions = resolveDesignMode(agrippaDefinition, 'dark').mui ?? {}
-
 export const lightTheme: Theme = createDesignTheme(agrippaDefinition, 'light')
 export const darkTheme: Theme = createDesignTheme(agrippaDefinition, 'dark')
 
