@@ -20,7 +20,7 @@ vi.mock('storybook/internal/components', () => ({
 
 const setup = () => {
   const added: Record<string, Record<string, any>> = {}
-  const api = { togglePanel: vi.fn(), setSelectedPanel: vi.fn() }
+  const api = { togglePanel: vi.fn(), setSelectedPanel: vi.fn(), selectStory: vi.fn() }
   const ids: string[] = []
   registerThemeBuilder({
     register: (id, cb) => {
@@ -64,5 +64,12 @@ describe('registerThemeBuilder', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Open the Theme panel' }))
     expect(api.togglePanel).toHaveBeenCalledWith(true)
     expect(api.setSelectedPanel).toHaveBeenCalledWith(PANEL_ID)
+  })
+
+  it('opens a sheet story from the panel shortcut', () => {
+    const { added, api } = setup()
+    render(added[PANEL_ID].render({ active: true }))
+    fireEvent.click(screen.getByRole('button', { name: 'Page' }))
+    expect(api.selectStory).toHaveBeenCalledWith('themes-sheet-page--default')
   })
 })
