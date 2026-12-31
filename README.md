@@ -52,6 +52,10 @@ The sections below describe each part in detail.
 | material-ui | library | the base components every component extends |  |
 | mjml | library | email template rendering (Node only; not in the browser subpaths) |  |
 
+### Theme and mode in Storybook
+
+The toolbar has a **Theme** menu (every theme in the registry, read when the preview loads, so a registered draft appears with no other change) and a **Mode** menu (light, dark, system). A decorator in `.storybook/preview.js` wraps each story in `DesignSystemProvider` and `DesignThemeProvider`. The choice is kept in the URL (`?globals=theme:epic-tracker;mode:dark`, which wins) and in local storage (the last choice, for the next visit). The logic is in `src/storybook/themeToolbar.ts`.
+
 ## Technology stack
 
 | Layer        | Tools                                                                |
