@@ -3,7 +3,11 @@ import { Box, type SxProps, type Theme } from '@mui/material'
 
 import { toneColors } from '../TonePill'
 
+import { uiProps } from '../Ui'
+
 export interface CountBadgeProps {
+  /** The element id (`data-ui`); the default names the component. */
+  ui?: string
   count: number
   /** Shown as `max+` above it. */
   max?: number
@@ -20,6 +24,7 @@ export const CountBadge = ({
   max = 99,
   showZero = false,
   tone = 'neutral',
+  ui,
   sx,
   className,
 }: CountBadgeProps) => {
@@ -27,7 +32,7 @@ export const CountBadge = ({
   return (
     <Box
       component="span"
-      data-ui="count-badge"
+      {...uiProps(ui ?? 'count-badge')}
       data-tone={tone}
       className={className}
       sx={[

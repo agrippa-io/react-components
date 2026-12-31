@@ -3,7 +3,11 @@ import { Box, type SxProps, type Theme } from '@mui/material'
 
 import { toneColors, type ToneVariant } from './tone'
 
+import { uiProps } from '../Ui'
+
 export interface TonePillProps {
+  /** The element id (`data-ui`); the default names the component. */
+  ui?: string
   /** A status tone: a key of `theme.tokens.status` (success, warning, error, info, neutral, done, wip, …). */
   tone: string
   label: React.ReactNode
@@ -22,12 +26,13 @@ export const TonePill = ({
   label,
   variant = 'tint',
   size = 'sm',
+  ui,
   sx,
   ...rest
 }: TonePillProps) => (
   <Box
     component="span"
-    data-ui="tone-pill"
+    {...uiProps(ui ?? 'tone-pill')}
     data-tone={tone}
     {...rest}
     sx={[

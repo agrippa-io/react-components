@@ -3,9 +3,13 @@ import { Box, type SxProps, type Theme } from '@mui/material'
 
 import { toneColors } from '../TonePill'
 
+import { uiProps } from '../Ui'
+
 export type SourceOrigin = 'here' | 'inherited' | 'default'
 
 export interface SourceChipProps {
+  /** The element id (`data-ui`); the default names the component. */
+  ui?: string
   /** Set at this scope, inherited from one above, or the default. */
   origin: SourceOrigin
   /** The text: "set here", "from global", "default". */
@@ -17,10 +21,10 @@ export interface SourceChipProps {
 }
 
 /** Where a value comes from: accent when set here, muted when inherited, dashed for the default. */
-export const SourceChip = ({ origin, label, title, sx, className }: SourceChipProps) => (
+export const SourceChip = ({ origin, label, title, ui, sx, className }: SourceChipProps) => (
   <Box
     component="span"
-    data-ui="source-chip"
+    {...uiProps(ui ?? 'source-chip')}
     data-testid="setting-source"
     data-origin={origin}
     title={title}

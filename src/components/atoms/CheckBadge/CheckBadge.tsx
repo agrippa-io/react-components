@@ -3,6 +3,8 @@ import { Box, type SxProps, type Theme } from '@mui/material'
 
 import { toneColors } from '../TonePill'
 
+import { uiProps } from '../Ui'
+
 export type CheckStatus = 'pass' | 'partial' | 'missing'
 
 const CHECK: Record<CheckStatus, { tone: string; glyph: string }> = {
@@ -12,6 +14,8 @@ const CHECK: Record<CheckStatus, { tone: string; glyph: string }> = {
 }
 
 export interface CheckBadgeProps {
+  /** The element id (`data-ui`); the default names the component. */
+  ui?: string
   status: CheckStatus
   /** Accessible name and hover text (the evidence). */
   label: string
@@ -20,7 +24,7 @@ export interface CheckBadgeProps {
 }
 
 /** A pass / partial / missing square for a matrix of checks. */
-export const CheckBadge = ({ status, label, sx, className }: CheckBadgeProps) => {
+export const CheckBadge = ({ status, label, ui, sx, className }: CheckBadgeProps) => {
   const { tone, glyph } = CHECK[status]
   return (
     <Box
@@ -28,7 +32,7 @@ export const CheckBadge = ({ status, label, sx, className }: CheckBadgeProps) =>
       role="img"
       aria-label={label}
       title={label}
-      data-ui="check-badge"
+      {...uiProps(ui ?? 'check-badge')}
       data-status={status}
       className={className}
       sx={[
