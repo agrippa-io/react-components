@@ -25,7 +25,9 @@ export const registerThemeBuilder = (registry: Registry) => {
       type: types.PANEL,
       title: PANEL_TITLE,
       render: ({ active }: { active?: boolean }) =>
-        active ? <Panel store={store} bases={bases} /> : null,
+        active ? (
+          <Panel store={store} bases={bases} openStory={(id) => api.selectStory?.(id)} />
+        ) : null,
     })
     registry.add(TOOL_ID, {
       type: types.TOOL,

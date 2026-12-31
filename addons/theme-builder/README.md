@@ -124,3 +124,7 @@ The Theme panel (`src/Panel.tsx`) has a bar and a tab frame:
 - **Bar:** base theme picker (the registered themes), light/dark mode switch (the mode the editors write to), undo, redo, reset (clears the patch, keeps the base; undoable) and a "N changed values" count (`diffFromBase`).
 - **Tab frame:** one tab per editor of epic decision D5 (Palette, Typography, Shape and spacing, Tokens, Components, Raw JSON), each a placeholder now. An editor is an `EditorTab` `{ id, title, render({ draft, mode, edit }) }`; `edit` takes a function from the draft model (`setValue`, `resetValue`, ...) and records it as one undo step. Slice 02 replaces the `render` of each entry in `defaultTabs`.
 - **State** lives in a store outside React (`src/store/`), created once at registration, so closing the Theme tab does not lose the draft. It publishes the draft to the preview through `connectOwner` at start and on each draft change (not on a mode change).
+
+## Sheets (step 3.2)
+
+Four stories draw a whole level on one canvas, so one edit in the Theme panel is seen on every element at once: `Themes/Sheet/Atoms` (every atom, the same content as `Atoms/All`), `Themes/Sheet/Molecules`, `Themes/Sheet/Organisms` and `Themes/Sheet/Page` (a `DashboardTemplate` filled with molecules and an organism). The stories live in `src/storybook/themes/` (`Sheet*.story.tsx`, content in `sheets.tsx`) and use fixed props and no hard-coded theme. The Theme panel has a **Sheets** row with a button for each; it calls the manager's `selectStory` with ids from `SHEETS` in `src/constants.ts`.

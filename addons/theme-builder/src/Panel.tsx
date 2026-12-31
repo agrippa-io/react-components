@@ -3,6 +3,7 @@ import { styled } from 'storybook/theming'
 import type { Draft, Mode, Path } from './draft'
 import { contrastTab } from './contrast'
 import { RawJson } from './raw'
+import { SHEETS } from './constants'
 import { summarize } from './store'
 import type { Store } from './store'
 
@@ -65,10 +66,12 @@ export interface PanelProps {
   /** Ids of the themes the draft can build on. */
   bases: string[]
   tabs?: EditorTab[]
+  /** Opens a story by id (a sheet shortcut). Without it the shortcuts are not shown. */
+  openStory?: (storyId: string) => void
 }
 
 /** The Theme panel: base theme, mode, undo, redo, reset, changed-values count and the editor tabs. */
-export const Panel = ({ store, bases, tabs = defaultTabs }: PanelProps) => {
+export const Panel = ({ store, bases, tabs = defaultTabs, openStory }: PanelProps) => {
   const state = useSyncExternalStore(store.subscribe, store.get)
   const [active, setActive] = useState(tabs[0]?.id)
   const [focus, setFocus] = useState<Path | undefined>()
@@ -119,6 +122,16 @@ export const Panel = ({ store, bases, tabs = defaultTabs }: PanelProps) => {
         >
           Reset
         </button>
+        {openStory && (
+          <div role="group" aria-label="Sheets">
+            Sheets:{' '}
+            {SHEETS.map((sheet) => (
+              <button key={sheet.id} type="button" onClick={() => openStory(sheet.storyId)}>
+                {sheet.name}
+              </button>
+            ))}
+          </div>
+        )}
         <span data-testid="theme-builder-count">
           {changed} changed {changed === 1 ? 'value' : 'values'}
         </span>
