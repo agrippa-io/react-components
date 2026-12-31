@@ -116,3 +116,11 @@ What is in place, confirmed with `yarn build:storybook` (the built manager conta
 - `preview.ts` exports an empty `decorators` list; the channel (1.4) and the decorator (1.5) fill it.
 - The channel protocol (events, `connectOwner`, `connectFollower`) is in `src/channel/` (step 1.4).
 - Tests live beside the sources (`addons/theme-builder/src/*.test.tsx`), run in the `unit` Vitest project and count in the 100 % coverage gate. Entry files (`manager.tsx`, `preview.ts`, `preset.js`) hold no logic and sit outside the gate, (`preset.js` has its own test).
+
+## Panel shell (step 1.6)
+
+The Theme panel (`src/Panel.tsx`) has a bar and a tab frame:
+
+- **Bar:** base theme picker (the registered themes), light/dark mode switch (the mode the editors write to), undo, redo, reset (clears the patch, keeps the base; undoable) and a "N changed values" count (`diffFromBase`).
+- **Tab frame:** one tab per editor of epic decision D5 (Palette, Typography, Shape and spacing, Tokens, Components, Raw JSON), each a placeholder now. An editor is an `EditorTab` `{ id, title, render({ draft, mode, edit }) }`; `edit` takes a function from the draft model (`setValue`, `resetValue`, ...) and records it as one undo step. Slice 02 replaces the `render` of each entry in `defaultTabs`.
+- **State** lives in a store outside React (`src/store/`), created once at registration, so closing the Theme tab does not lose the draft. It publishes the draft to the preview through `connectOwner` at start and on each draft change (not on a mode change).

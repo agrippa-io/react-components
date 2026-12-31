@@ -8,8 +8,8 @@ vi.mock('storybook/manager-api', () => ({ types: { PANEL: 'panel', TOOL: 'tool' 
 vi.mock('storybook/theming', () => {
   const theme = { color: { defaultText: '#111' }, typography: { size: { s2: 13 } } }
   const styled = {
-    div: (style: (arg: { theme: typeof theme }) => object) => (props: object) => (
-      <div style={style({ theme })} {...props} />
+    div: (style: any) => (props: object) => (
+      <div style={typeof style === 'function' ? style({ theme }) : style} {...props} />
     ),
   }
   return { styled }
@@ -30,6 +30,8 @@ const setup = () => {
     add: (id, addon) => {
       added[id] = addon
     },
+    channel: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
+    bases: () => ['agrippa', 'dev-portal'],
   })
   return { added, api, ids }
 }
