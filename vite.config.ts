@@ -132,8 +132,10 @@ export default defineConfig({
     // their own: stories run under the storybook project instead.
     coverage: {
       provider: 'v8',
-      include: ['src/**/*.{ts,tsx}'],
+      include: ['src/**/*.{ts,tsx}', 'addons/**/*.ts'],
       exclude: [
+        'addons/**/*.test.ts',
+        'addons/**/index.ts',
         'src/**/*.test.{ts,tsx}',
         'src/**/*.story.{ts,tsx}',
         'src/**/*.stories.{ts,tsx}',
@@ -160,7 +162,7 @@ export default defineConfig({
           globals: true,
           environment: 'jsdom',
           setupFiles: './setupTests.ts',
-          include: ['src/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
+          include: ['src/**/*.test.{ts,tsx}', 'addons/**/*.test.ts', 'scripts/**/*.test.mjs'],
           exclude: ['node_modules', 'storybook-static', 'src/**/*.story.{ts,tsx}'],
         },
       },
