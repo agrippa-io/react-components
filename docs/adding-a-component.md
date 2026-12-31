@@ -19,7 +19,7 @@ If it could sit on two levels, take the lower one only when it passes that level
 src/components/<level>/<Name>/
   <Name>.tsx          the component
   <Name>.test.tsx     unit test (100% coverage gate)
-  <Name>.stories.tsx  stories
+  <Name>.story.tsx    stories (Storybook only finds *.story.*)
   <Name>.ui.ts        kit, when the component has one
   index.ts            barrel; consumers import the folder
   README.md           one paragraph, the props, the ids it carries
@@ -70,3 +70,9 @@ yarn ci:local          # everything CI runs; push with `ci-local push`
 - [ ] Organisms show every state of section 5
 - [ ] Ids and kit unchanged or moved
 - [ ] Unit test, story and README present; `ci:local` passes
+
+## Shortcuts for stories and scaffolding
+
+- `yarn new:component <atoms|molecules|organisms|templates> <Name> [--product generic|portal|tracker]` writes the folder from step 2 (component, test, story with its D9 title, barrel, README) and exports it from the level's `index.ts`. An organism's story file starts with `Loading`, `Empty`, `Error` and `Denied` stories.
+- `storyTitle(level, name, product)` from `src/storybook` builds the title, and `stateStories<typeof X>({ loading, empty, error, denied })` makes the state stories from the props for each state.
+- `src/fixtures` has `defineFixture`, `fixtureId`, `minutesAgo` and the fixed `FIXTURE_NOW`; build story data with them so it never changes between runs.

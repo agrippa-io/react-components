@@ -207,7 +207,8 @@
     "upgrade:storybook": "npx storybook upgrade",
     "docs:check": "agrippa-docs-check",
     "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && yarn -s docs:check --warn && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn size && yarn build:storybook",
-    "size": "size-limit"
+    "size": "size-limit",
+    "new:component": "node scripts/new-component.mjs"
   },
   "resolutions": {
     "@types/minimatch": "5.1.2",
