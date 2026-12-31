@@ -60,7 +60,7 @@ The sections below describe each part in detail.
 | State        | Redux Toolkit, react-redux                                           |
 | Tests        | Vitest 3 (unit + story smoke tests via `@storybook/addon-vitest` running in real Chromium via Playwright) + React Testing Library |
 | Library build| Vite (`vite build` produces `dist/index.es.js` + `dist/index.cjs.js` + types) |
-| Dev surface  | Storybook 9 with the **Vite builder** (`@storybook/react-vite` + `vite-plugin-svgr`) |
+| Dev surface  | Storybook 10 with the **Vite builder** (`@storybook/react-vite` + `vite-plugin-svgr`) |
 | Lint/format  | ESLint (flat-extending config) + Prettier (`yarn lint`, `yarn format`)|
 | Hooks        | Husky pre-commit (lint-staged) + pre-push (format + lint)            |
 | Node         | Pinned to `24.x` via `.nvmrc` (use `nvm use` before installing)      |
@@ -364,7 +364,7 @@ publish, so you do not need to commit the build output.
   ([docs](https://documentation.mjml.io/),
   [try-it-live](https://mjml.io/try-it-live),
   [`@faire/mjml-react`](https://github.com/Faire/mjml-react))
-- [Storybook 9](https://storybook.js.org/docs/get-started) — dev/preview surface
+- [Storybook 10](https://storybook.js.org/docs/get-started) — dev/preview surface
 - [Vitest](https://vitest.dev/) — test runner
 - [Vite](https://vitejs.dev/) — library build tool
 # node-service-gateway

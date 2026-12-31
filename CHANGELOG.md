@@ -204,10 +204,9 @@ Includes what shipped in 0.1.0, which had no section of its own.
 - **`@mui/x-data-grid@^5`** is two majors behind current (`^7`). Bump is a
   separate "MUI upgrade" project — the v5 → v7 path includes API changes in
   column definitions, row models, and the slot system.
-- **`.storybook/addons/ControlNested/` and `.storybook/decorators/DecorateThemeProvider.tsx`**
-  are dead code (never registered) but kept on purpose. `DecorateThemeProvider`
-  still imports from `@agrippa-io/storybook-mui-5`, which is why that package
-  remains in devDependencies.
+- **`@agrippa-io/storybook-mui-5`** is still in devDependencies although nothing imports it
+  since `DecorateThemeProvider` and the `ControlNested` stub were removed; drop it with the next
+  lockfile change.
 - **Yarn `resolutions` pinning `@types/react@18`** is a band-aid for
   transitive `@types/*` packages that depend on `@types/react@19`. Review
   every ~6 months as those packages release fixes.
