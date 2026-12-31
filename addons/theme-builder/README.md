@@ -12,11 +12,11 @@ This file starts as the findings of the spike (step 1.1) on Storybook **10.3.6**
 
 A preset directory is listed in `main.js` `addons` by path. Storybook reads these files from the addon root:
 
-| File | Runs in | Purpose |
-|---|---|---|
-| `preset.js` | Node (server) | `managerEntries`, `previewAnnotations`, `experimental_serverChannel`, `viteFinal` |
-| `manager.js` | Browser, manager | `addons.register(...)` and `addons.add(...)` |
-| `preview.js` | Browser, preview iframe | exports `decorators`, `initialGlobals`, `globalTypes` (project annotations) |
+| File         | Runs in                 | Purpose                                                                           |
+| ------------ | ----------------------- | --------------------------------------------------------------------------------- |
+| `preset.js`  | Node (server)           | `managerEntries`, `previewAnnotations`, `experimental_serverChannel`, `viteFinal` |
+| `manager.js` | Browser, manager        | `addons.register(...)` and `addons.add(...)`                                      |
+| `preview.js` | Browser, preview iframe | exports `decorators`, `initialGlobals`, `globalTypes` (project annotations)       |
 
 The published addons (`addon-links`) use `package.json` `exports` `./manager` and `./preview` plus a root `preset.js`. For a local addon a plain path works: `addons: ['../addons/theme-builder']` resolves `preset.js` there. The preset must be plain ESM or CJS JavaScript (Storybook loads it without a TypeScript step), so the manager and preview entries are **built or written as JS**; how the TS sources reach them (a small esbuild step, or entries that Vite compiles through `previewAnnotations` and `managerEntries`) is the one open choice for 1.2. **Recommended:** `preset.js` returns `managerEntries: [require.resolve('./manager')]` and `previewAnnotations: [require.resolve('./preview')]` pointing at `.ts` files, since Vite compiles the preview entry and the manager bundler (esbuild) compiles manager entries. **To confirm** in 1.2.
 
@@ -53,10 +53,10 @@ addons.register('agrippa/theme-builder', (api) => {
 
 One `Channel` object per side, created by Storybook; both are reached the same way:
 
-| Side | Get it | Emit | Listen |
-|---|---|---|---|
+| Side    | Get it                                          | Emit                           | Listen                          |
+| ------- | ----------------------------------------------- | ------------------------------ | ------------------------------- |
 | Manager | `addons.getChannel()` (`storybook/manager-api`) | `channel.emit(event, payload)` | `channel.on(event, fn)` / `off` |
-| Preview | `addons.getChannel()` (`storybook/preview-api`) | same | same |
+| Preview | `addons.getChannel()` (`storybook/preview-api`) | same                           | same                            |
 
 - The manager and the preview iframe talk over a **PostMessage transport** (both modes, dev and static). `emit` is fire-and-forget; payloads are serialised with `telejson`, so send plain JSON (no functions, no class instances).
 - Addon events are plain strings; prefix them (`agrippa/theme-builder/…`). The names are a step 1.4 decision (D4).
@@ -102,10 +102,10 @@ flowchart LR
 
 ## Dependencies
 
-| Dependency | Kind | Used for | Env var |
-|---|---|---|---|
-| `storybook` (`manager-api`, `preview-api`, `internal/core-events`, `internal/components`, `theming`) | npm, peer | Registration, channel, globals, UI | none |
-| `@agrippa-io/react-components` theme (`createDesignTheme`, registry) | in repo | Building the theme from a draft | none |
+| Dependency                                                                                           | Kind      | Used for                           | Env var |
+| ---------------------------------------------------------------------------------------------------- | --------- | ---------------------------------- | ------- |
+| `storybook` (`manager-api`, `preview-api`, `internal/core-events`, `internal/components`, `theming`) | npm, peer | Registration, channel, globals, UI | none    |
+| `@agrippa-io/react-components` theme (`createDesignTheme`, registry)                                 | in repo   | Building the theme from a draft    | none    |
 
 ## Skeleton (step 1.2)
 
