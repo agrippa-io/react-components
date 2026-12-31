@@ -117,11 +117,7 @@ export function AppShellTemplate({
               {sideNav}
             </Box>
           ) : (
-            <Drawer
-              open={open}
-              onClose={() => setOpen(false)}
-              slotProps={{ paper: { sx: { width } } }}
-            >
+            <Drawer open={open} onClose={() => setOpen(false)} PaperProps={{ sx: { width } }}>
               <Box onClick={() => setOpen(false)}>{sideNav}</Box>
             </Drawer>
           ))}
