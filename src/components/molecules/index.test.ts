@@ -42,6 +42,13 @@ describe('molecule exports', () => {
     'TabBar',
     'SavedViewsMenu',
     'SelectMenu',
+    // Data display
+    'ScoreBar',
+    'ProgressFigure',
+    'TallyBar',
+    'LinkList',
+    'KeyValueList',
+    'StatTile',
     // Notifications
     'NotificationBell',
     'NotificationList',
