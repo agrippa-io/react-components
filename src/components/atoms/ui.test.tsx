@@ -1,5 +1,6 @@
 import React from 'react'
 import { render } from '@testing-library/react'
+import { ThemeProvider, createTheme } from '@mui/material/styles'
 import { describe, expect, it } from 'vitest'
 
 import { AppLink } from './AppLink'
@@ -22,6 +23,10 @@ import { StatusPill } from './StatusPill'
 import { SvgLink } from './SvgLink'
 import { TonePill } from './TonePill'
 import { UserAvatar } from './UserAvatar'
+
+const theme = createTheme()
+theme.tokens = { status: {}, environment: {}, line: {} } as typeof theme.tokens
+const view = (el: React.ReactElement) => render(<ThemeProvider theme={theme}>{el}</ThemeProvider>)
 
 // Atoms with a default id keep it (a kit and the UI catalog read it); `ui` replaces it.
 const withDefault: [string, string, (ui?: string) => React.ReactElement][] = [
@@ -102,19 +107,19 @@ const optional: [string, (ui?: string) => React.ReactElement][] = [
 
 describe('atom ids', () => {
   it.each(withDefault)('%s on %s keeps its default and takes `ui`', (id, _name, make) => {
-    const a = render(make())
+    const a = view(make())
     expect(a.container.querySelector(`[data-ui="${id}"]`)).not.toBeNull()
     a.unmount()
-    const b = render(make('custom'))
+    const b = view(make('custom'))
     expect(b.container.querySelector('[data-ui="custom"]')).not.toBeNull()
     expect(b.container.querySelector(`[data-ui="${id}"]`)).toBeNull()
   })
 
   it.each(optional)('%s emits `data-ui` only when given', (_name, make) => {
-    const a = render(make())
+    const a = view(make())
     expect(a.container.querySelector('[data-ui]')).toBeNull()
     a.unmount()
-    const b = render(make('custom'))
+    const b = view(make('custom'))
     expect(b.container.querySelector('[data-ui="custom"]')).not.toBeNull()
   })
 })
