@@ -4,7 +4,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Box, Stack, Typography, useTheme } from '@mui/material'
 
-
 const GROUPS = ['primary', 'secondary', 'error', 'warning', 'info', 'success'] as const
 const SHADES = ['light', 'main', 'dark', 'contrastText'] as const
 

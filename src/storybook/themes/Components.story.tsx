@@ -35,7 +35,6 @@ import {
   Typography,
 } from '@mui/material'
 
-
 const Section = ({ name, children }: { name: string; children: React.ReactNode }) => (
   <Stack spacing={1}>
     <Typography variant="overline" color="text.secondary">

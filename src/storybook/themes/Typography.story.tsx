@@ -4,7 +4,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Stack, Typography, useTheme } from '@mui/material'
 
-
 const VARIANTS = [
   'h1',
   'h2',
