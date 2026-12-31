@@ -31,4 +31,11 @@ describe('TallyBar', () => {
     render(<TallyBar label="Tests" done={0} total={0} />)
     expect(screen.getByText('none yet')).toBeTruthy()
   })
+
+  it('accepts sx as an object or an array', () => {
+    const { container, rerender } = render(<ProgressFigure label="A" value="1" sx={{ p: 1 }} />)
+    expect(container.firstChild).toBeTruthy()
+    rerender(<ProgressFigure label="A" value="1" sx={[{ p: 1 }]} />)
+    expect(container.firstChild).toBeTruthy()
+  })
 })

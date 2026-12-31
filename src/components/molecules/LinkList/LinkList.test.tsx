@@ -24,4 +24,13 @@ describe('LinkList', () => {
     const { container } = render(<LinkList links={[]} />)
     expect(container.firstChild).toBeNull()
   })
+
+  it('accepts sx as an object or an array', () => {
+    const { container, rerender } = render(
+      <LinkList links={[{ label: 'A', url: 'https://x.test' }]} sx={{ p: 1 }} />,
+    )
+    expect(container.firstChild).toBeTruthy()
+    rerender(<LinkList links={[{ label: 'A', url: 'https://x.test' }]} sx={[{ p: 1 }]} />)
+    expect(container.firstChild).toBeTruthy()
+  })
 })

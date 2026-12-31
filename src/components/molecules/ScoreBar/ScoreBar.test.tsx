@@ -27,4 +27,11 @@ describe('ScoreBar', () => {
     expect(clampScore(Number.NaN)).toBe(0)
     expect(clampScore(71.6)).toBe(72)
   })
+
+  it('accepts sx as an object or an array', () => {
+    const { container, rerender } = render(<ScoreBar label="A" score={1} sx={{ p: 1 }} />)
+    expect(container.firstChild).toBeTruthy()
+    rerender(<ScoreBar label="A" score={1} sx={[{ p: 1 }]} />)
+    expect(container.firstChild).toBeTruthy()
+  })
 })

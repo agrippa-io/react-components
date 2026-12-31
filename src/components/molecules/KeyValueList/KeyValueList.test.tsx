@@ -36,4 +36,11 @@ describe('KeyValueList', () => {
     render(<KeyValueList items={[{ label: 'A', value: undefined }]} />)
     expect(screen.getByText('—')).toBeTruthy()
   })
+
+  it('accepts sx as an object or an array', () => {
+    const { container, rerender } = render(<KeyValueList items={[]} sx={{ p: 1 }} />)
+    expect(container.firstChild).toBeTruthy()
+    rerender(<KeyValueList items={[]} sx={[{ p: 1 }]} />)
+    expect(container.firstChild).toBeTruthy()
+  })
 })

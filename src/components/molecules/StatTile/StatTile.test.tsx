@@ -15,4 +15,11 @@ describe('StatTile', () => {
     render(<StatTile label="Open" value="12" />)
     expect(screen.queryByText('on 3 instances')).toBeNull()
   })
+
+  it('accepts sx as an object or an array', () => {
+    const { container, rerender } = render(<StatTile label="A" value="1" sx={{ p: 1 }} />)
+    expect(container.firstChild).toBeTruthy()
+    rerender(<StatTile label="A" value="1" sx={[{ p: 1 }]} />)
+    expect(container.firstChild).toBeTruthy()
+  })
 })
