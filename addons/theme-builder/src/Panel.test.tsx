@@ -105,4 +105,30 @@ describe('Panel', () => {
     setup([])
     expect(screen.queryAllByRole('tab')).toHaveLength(0)
   })
+
+  it('lets a tab open another tab on a value', () => {
+    const seen: unknown[] = []
+    const tabs = [
+      {
+        id: 'a',
+        title: 'A',
+        render: (p: any) => (
+          <button type="button" onClick={() => p.go('b', ['mui', 'x'])}>
+            jump
+          </button>
+        ),
+      },
+      {
+        id: 'b',
+        title: 'B',
+        render: (p: any) => <span>{(seen.push(p.focus), 'in b')}</span>,
+      },
+    ]
+    setup(tabs)
+    fireEvent.click(button('jump'))
+    expect(screen.getByText('in b')).toBeTruthy()
+    expect(seen[seen.length - 1]).toEqual(['mui', 'x'])
+    fireEvent.click(screen.getByRole('tab', { name: 'A' }))
+    fireEvent.click(button('jump'))
+  })
 })

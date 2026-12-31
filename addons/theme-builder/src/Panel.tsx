@@ -1,6 +1,7 @@
 import React, { useState, useSyncExternalStore } from 'react'
 import { styled } from 'storybook/theming'
-import type { Draft, Mode } from './draft'
+import type { Draft, Mode, Path } from './draft'
+import { contrastTab } from './contrast'
 import { summarize } from './store'
 import type { Store } from './store'
 
@@ -10,6 +11,10 @@ export interface EditorProps {
   mode: Mode
   /** Apply one edit (built from `setValue`, `resetValue`, ...) as one undo step. */
   edit: (edit: (draft: Draft) => Draft) => void
+  /** Open another tab, optionally on a value (its draft path) the editor should show. */
+  go?: (tabId: string, path?: Path) => void
+  /** The path the last `go` named, for the editor to scroll to. */
+  focus?: Path
 }
 
 /** A tab of the panel. The editors of slice 02 fill `render`. */
@@ -33,6 +38,7 @@ export const defaultTabs: EditorTab[] = [
   tab('tokens', 'Tokens'),
   tab('components', 'Components'),
   tab('json', 'Raw JSON'),
+  contrastTab,
 ]
 
 const Frame = styled.div(({ theme }) => ({
@@ -64,6 +70,7 @@ export interface PanelProps {
 export const Panel = ({ store, bases, tabs = defaultTabs }: PanelProps) => {
   const state = useSyncExternalStore(store.subscribe, store.get)
   const [active, setActive] = useState(tabs[0]?.id)
+  const [focus, setFocus] = useState<Path | undefined>()
   const { history, mode } = state
   const { changed, canUndo, canRedo } = summarize(state)
   const current = tabs.find((t) => t.id === active) ?? tabs[0]
@@ -137,6 +144,11 @@ export const Panel = ({ store, bases, tabs = defaultTabs }: PanelProps) => {
           draft,
           mode,
           edit: (edit) => store.dispatch({ type: 'edit', edit }),
+          focus,
+          go: (id, path) => {
+            if (tabs.some((t) => t.id === id)) setActive(id)
+            setFocus(path)
+          },
         })}
       </Body>
     </Frame>
