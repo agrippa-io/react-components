@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest'
-import { createTheme, getContrastRatio, type Theme } from '@mui/material/styles'
+import { createTheme, getContrastRatio } from '@mui/material/styles'
 
 import {
   darkTheme,
@@ -81,10 +81,10 @@ describe('theme', () => {
     ['light', lightTheme],
     ['dark', darkTheme],
   ] as const)('%s: colours links with primary in CssBaseline', (_mode, t) => {
-    const overrides = t.components?.MuiCssBaseline?.styleOverrides as (t: Theme) => {
+    const overrides = t.components?.MuiCssBaseline?.styleOverrides as unknown as {
       a: { color: string }
     }
-    expect(overrides(t).a.color).toBe(t.palette.primary.main)
+    expect(overrides.a.color).toBe(t.palette.primary.main)
   })
 
   it.each([
