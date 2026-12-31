@@ -222,6 +222,16 @@ both modes. They are exported from the package and from the
 `@agrippa-io/react-components/theme` subpath, which imports MUI only. See
 [`src/theme/README.md`](./src/theme/README.md).
 
+### Entry points by level (design-system-1 2.1)
+
+`@agrippa-io/react-components/atoms`, `/molecules`, `/organisms`, `/templates`,
+`/email`, `/portal` and `/tracker` each export one folder of the tree, so a
+browser app imports a level without the root's email renderer. None of them pulls
+`mjml` (`src/entryPoints.test.ts` walks each entry's imports); `/templates` and
+`/email` use the `@faire/mjml-react` components only. `/portal` and `/tracker`
+are empty until the product components move in. The root export and the older
+subpaths are unchanged.
+
 ### Email templates (MJML)
 
 Email templates under `src/components/templates/email/**` are authored as

@@ -53,6 +53,41 @@
       "types": "./dist/components/atoms/Ui/index.d.ts",
       "import": "./dist/ui.es.js",
       "require": "./dist/ui.cjs.js"
+    },
+    "./atoms": {
+      "types": "./dist/src/components/atoms/index.d.ts",
+      "import": "./dist/atoms.es.js",
+      "require": "./dist/atoms.cjs.js"
+    },
+    "./molecules": {
+      "types": "./dist/src/components/molecules/index.d.ts",
+      "import": "./dist/molecules.es.js",
+      "require": "./dist/molecules.cjs.js"
+    },
+    "./organisms": {
+      "types": "./dist/src/components/organisms/index.d.ts",
+      "import": "./dist/organisms.es.js",
+      "require": "./dist/organisms.cjs.js"
+    },
+    "./templates": {
+      "types": "./dist/src/components/templates/index.d.ts",
+      "import": "./dist/templates.es.js",
+      "require": "./dist/templates.cjs.js"
+    },
+    "./portal": {
+      "types": "./dist/src/portal/index.d.ts",
+      "import": "./dist/portal.es.js",
+      "require": "./dist/portal.cjs.js"
+    },
+    "./tracker": {
+      "types": "./dist/src/tracker/index.d.ts",
+      "import": "./dist/tracker.es.js",
+      "require": "./dist/tracker.cjs.js"
+    },
+    "./email": {
+      "types": "./dist/src/components/templates/email/index.d.ts",
+      "import": "./dist/email.es.js",
+      "require": "./dist/email.cjs.js"
     }
   },
   "typesVersions": {
@@ -80,6 +115,27 @@
       ],
       "ui": [
         "dist/components/atoms/Ui/index.d.ts"
+      ],
+      "atoms": [
+        "dist/src/components/atoms/index.d.ts"
+      ],
+      "molecules": [
+        "dist/src/components/molecules/index.d.ts"
+      ],
+      "organisms": [
+        "dist/src/components/organisms/index.d.ts"
+      ],
+      "templates": [
+        "dist/src/components/templates/index.d.ts"
+      ],
+      "portal": [
+        "dist/src/portal/index.d.ts"
+      ],
+      "tracker": [
+        "dist/src/tracker/index.d.ts"
+      ],
+      "email": [
+        "dist/src/components/templates/email/index.d.ts"
       ]
     }
   },
