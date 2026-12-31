@@ -12,17 +12,18 @@ import { createDesignTheme, resolveDesignMode } from './create'
 export type ThemeMode = 'light' | 'dark' | 'system'
 export type ResolvedThemeMode = 'light' | 'dark'
 
-const omitPalette = (options: ThemeOptions): ThemeOptions => {
-  const { palette, ...rest } = options
-  return palette ? rest : options
-}
-
-/** Shape, typography and component defaults shared by both modes (the `agrippa` definition). */
-export const sharedThemeOptions: ThemeOptions = omitPalette(
-  resolveDesignMode(agrippaDefinition, 'light').mui ?? {},
-)
+const optionsOf = (mode: 'light' | 'dark'): ThemeOptions =>
+  resolveDesignMode(agrippaDefinition, mode).mui as ThemeOptions
 
 /** Light palette: deep sky, pale sky, cloud white, shadow grey. */
+export const lightThemeOptions: ThemeOptions = optionsOf('light')
+
+/** Dark palette: the same sky hues lifted for contrast on a deep navy ground. */
+export const darkThemeOptions: ThemeOptions = optionsOf('dark')
+
+/** Shape, typography and component defaults shared by both modes (no palette). */
+export const sharedThemeOptions: ThemeOptions = { ...lightThemeOptions, palette: undefined }
+
 export const lightThemeOptions: ThemeOptions =
   resolveDesignMode(agrippaDefinition, 'light').mui ?? {}
 
