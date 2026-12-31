@@ -98,7 +98,9 @@ describe('Panel', () => {
   it('lists the placeholder tabs of the editors by default', () => {
     setup()
     expect(screen.getAllByRole('tab')).toHaveLength(defaultTabs.length)
-    expect(screen.getByTestId('theme-builder-placeholder').textContent).toContain('palette')
+    expect(screen.getByTestId('palette-editor')).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: 'Typography' }))
+    expect(screen.getByTestId('theme-builder-placeholder').textContent).toContain('typography')
   })
 
   it('draws an empty body with no tabs', () => {
