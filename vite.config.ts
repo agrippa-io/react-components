@@ -75,6 +75,8 @@ export default defineConfig({
         // consumer installs with the package, so the bundle does not inline them.
         'google-map-react',
         'credit-card-type',
+        'zod',
+        /^zod\//,
         /^@emotion\//,
         /^@mui\//,
         /^@reduxjs\//,

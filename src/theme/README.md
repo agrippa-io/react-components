@@ -35,3 +35,7 @@ they stay readable on the dark ground; render `CssBaseline` to get it.
 
 `theme.test.ts`: mode resolution with and without `matchMedia`/`window`, theme
 lookup, extending the options, the link override, and AA contrast.
+
+## Definitions
+
+A theme as JSON, `ThemeDefinition` (design-system-1 D6): see [`definition/`](definition/README.md).
