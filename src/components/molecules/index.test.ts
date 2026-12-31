@@ -58,6 +58,10 @@ describe('molecule exports', () => {
     'ForbiddenState',
     'LoadingState',
     'QueryState',
+    // Navigation
+    'NavLink',
+    'NavSection',
+    'UserMenu',
   ] as const
 
   it.each(names)('the molecules barrel exports %s', (name) => {
