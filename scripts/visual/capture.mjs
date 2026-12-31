@@ -7,7 +7,7 @@ import path from 'node:path'
 import { chromium } from 'playwright'
 import {
   FREEZE_CSS,
-  MATRIX,
+  matrixFrom,
   actualPath,
   baselinePath,
   same,
@@ -44,6 +44,21 @@ const base = `http://127.0.0.1:${server.address().port}`
 const ids = selectStories(JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')))
 // A partial repaint after a click rounds anti-aliased corners differently now and then.
 const browser = await chromium.launch({ args: ['--disable-partial-raster'] })
+// The cells come from the preview itself, which builds its toolbar from the registry.
+const probe = await browser.newPage()
+await probe.goto(`${base}/iframe.html?id=${ids[0]}&viewMode=story`, { waitUntil: 'load' })
+await probe.waitForFunction(
+  () => window.__STORYBOOK_PREVIEW__?.storyStoreValue?.projectAnnotations,
+  undefined,
+  { timeout: 30000 },
+)
+const MATRIX = matrixFrom(
+  await probe.evaluate(
+    () => window.__STORYBOOK_PREVIEW__.storyStoreValue.projectAnnotations.globalTypes,
+  ),
+)
+await probe.close()
+if (!MATRIX.length) throw new Error('visual: the preview lists no theme or mode')
 const failures = []
 const written = new Set()
 

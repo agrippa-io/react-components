@@ -5,6 +5,8 @@ import dts from 'vite-plugin-dts'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
+import { themeIds } from './src/theme/registry'
+import { storyMatrix } from './src/storybook/storyMatrix'
 // import { peerDependencies } from "./package.json";
 
 export default defineConfig({
@@ -158,24 +160,27 @@ export default defineConfig({
           exclude: ['node_modules', 'storybook-static', 'src/**/*.story.{ts,tsx}'],
         },
       },
-      {
-        extends: true,
+      // One storybook project per registered theme and mode (design-system-1 4.5): a theme
+      // added to the registry gets its own smoke run with no other change.
+      ...storyMatrix(themeIds()).map((cell) => ({
+        extends: true as const,
+        define: { 'import.meta.env.STORY_CELL': JSON.stringify(cell) },
         plugins: [
           storybookTest({
             configDir: path.join(__dirname, '.storybook'),
           }),
         ],
         test: {
-          name: 'storybook',
+          name: `storybook:${cell.theme}:${cell.mode}`,
           browser: {
             enabled: true,
-            provider: 'playwright',
+            provider: 'playwright' as const,
             headless: true,
-            instances: [{ browser: 'chromium' }],
+            instances: [{ browser: 'chromium' as const }],
           },
           setupFiles: ['./.storybook/vitest.setup.ts'],
         },
-      },
+      })),
     ],
   },
 })

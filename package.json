@@ -214,7 +214,7 @@
     "test": "yarn test:coverage && yarn test:storybook",
     "test:coverage": "./node_modules/.bin/vitest run --project unit --coverage",
     "test:watch": "./node_modules/.bin/vitest",
-    "test:storybook": "./node_modules/.bin/vitest run --project storybook",
+    "test:storybook": "./node_modules/.bin/vitest run --project 'storybook:*'",
     "test:ui": "./node_modules/.bin/vitest --ui",
     "upgrade:storybook": "npx storybook upgrade",
     "docs:check": "agrippa-docs-check",

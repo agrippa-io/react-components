@@ -56,7 +56,7 @@ Story titles are fixed: `Atoms/<Name>`, `Molecules/<Name>`, `Organisms/<Generic|
 
 ```bash
 yarn test:coverage     # unit project, 100% lines, branches, functions, statements
-yarn test:storybook    # story smoke tests (needs Playwright Chromium)
+yarn test:storybook    # story smoke tests, once per registered theme and mode (needs Playwright Chromium)
 yarn lint              # imports and style
 yarn ci:local          # everything CI runs; push with `ci-local push`
 ```
@@ -77,11 +77,15 @@ yarn ci:local          # everything CI runs; push with `ci-local push`
 - `storyTitle(level, name, product)` from `src/storybook` builds the title, and `stateStories<typeof X>({ loading, empty, error, denied })` makes the state stories from the props for each state.
 - `src/fixtures` has `defineFixture`, `fixtureId`, `minutesAgo` and the fixed `FIXTURE_NOW`; build story data with them so it never changes between runs.
 
+## Story tests per theme and mode (4.5)
+
+`yarn test:storybook` runs every story once for each registered theme in light and dark: `vite.config.ts` makes one Vitest project `storybook:<theme>:<mode>` per cell from the theme registry (`storyMatrix`, `src/storybook`), and `.storybook/vitest.setup.ts` sets that cell as the story's theme and mode. A theme added with `registerTheme` is covered with no other change. The screenshots below take their cells from the toolbar of the built preview, which reads the same registry.
+
 ## Story screenshots (D10)
 
 Every story is captured per theme and mode and compared with the committed baselines in `__screenshots__/<theme>/<mode>/<story-id>.png`. The capture runs in the Playwright container pinned to the installed `playwright` version, so a laptop and CI render the same pixels; no differing pixel is allowed. Animations and transitions are off, and the clock is the provider's fixed `STORY_NOW` (`.storybook/preview.js`).
 
-- `yarn test:visual` builds Storybook and compares. A change shows as `test-results/visual/<theme>/<mode>/<id>.png` next to the failure message.
+- `yarn test:visual` builds Storybook and compares. A theme with no baselines yet fails with `no baseline`: run the update and commit them. A change shows as `test-results/visual/<theme>/<mode>/<id>.png` next to the failure message.
 - `yarn test:visual:update` rewrites the baselines (and removes those of deleted stories). Commit the PNGs you meant to change, and look at each before you do.
 - A story that cannot be made stable (a map, a live chart) opts out with `tags: ['!visual']` and a comment saying why.
 - Docker not running: the step is skipped with a message and `ci-local` posts no `ci-ok`, as for the other Docker checks.

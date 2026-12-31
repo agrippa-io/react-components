@@ -1,8 +1,27 @@
 import { describe, expect, it } from 'vitest'
 import { Buffer } from 'node:buffer'
-import { actualPath, baselinePath, MATRIX, same, selectStories, storyUrl } from './lib.mjs'
+import { actualPath, baselinePath, matrixFrom, same, selectStories, storyUrl } from './lib.mjs'
+
+const MATRIX = [
+  { theme: 'agrippa', mode: 'light' },
+  { theme: 'agrippa', mode: 'dark' },
+]
 
 describe('story screenshots', () => {
+  it('builds the matrix from the toolbar: every theme, light and dark, not system', () => {
+    const globalTypes = {
+      theme: { toolbar: { items: [{ value: 'a' }, { value: 'b' }] } },
+      mode: { toolbar: { items: [{ value: 'light' }, { value: 'dark' }, { value: 'system' }] } },
+    }
+    expect(matrixFrom(globalTypes)).toEqual([
+      { theme: 'a', mode: 'light' },
+      { theme: 'a', mode: 'dark' },
+      { theme: 'b', mode: 'light' },
+      { theme: 'b', mode: 'dark' },
+    ])
+    expect(matrixFrom(undefined)).toEqual([])
+  })
+
   it('captures stories tagged visual, and skips !visual and docs and docs entries', () => {
     const index = {
       entries: {
@@ -16,15 +35,15 @@ describe('story screenshots', () => {
   })
 
   it('lays baselines out per theme and mode', () => {
-    expect(baselinePath('/r', MATRIX[1], 'x--y')).toBe('/r/__screenshots__/default/dark/x--y.png')
+    expect(baselinePath('/r', MATRIX[1], 'x--y')).toBe('/r/__screenshots__/agrippa/dark/x--y.png')
     expect(actualPath('/r', MATRIX[0], 'x--y')).toBe(
-      '/r/test-results/visual/default/light/x--y.png',
+      '/r/test-results/visual/agrippa/light/x--y.png',
     )
   })
 
   it('selects the theme and mode through globals', () => {
     expect(storyUrl('http://h', 'a--b', MATRIX[1])).toBe(
-      'http://h/iframe.html?id=a--b&viewMode=story&globals=theme%3Adefault%3Bmode%3Adark',
+      'http://h/iframe.html?id=a--b&viewMode=story&globals=theme%3Aagrippa%3Bmode%3Adark',
     )
   })
 
