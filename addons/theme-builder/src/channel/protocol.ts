@@ -1,4 +1,4 @@
-import type { Draft } from 'src/draft'
+import type { Draft } from '../draft'
 
 const PREFIX = 'agrippa/theme-builder'
 

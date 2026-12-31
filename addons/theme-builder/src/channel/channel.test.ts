@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from 'vitest'
-import { createDraft } from 'src/draft'
-import { EVENTS, connectFollower, connectOwner, emptyState } from 'src/channel'
-import type { ChannelLike } from 'src/channel'
+import { createDraft } from '../draft'
+import { EVENTS, connectFollower, connectOwner, emptyState } from '.'
+import type { ChannelLike } from '.'
 
 const bus = (): ChannelLike => {
   const handlers = new Map<string, Set<(...a: any[]) => void>>()

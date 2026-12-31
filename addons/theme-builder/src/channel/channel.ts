@@ -1,10 +1,10 @@
-import { EVENTS, emptyState } from 'src/channel/protocol'
+import { EVENTS, emptyState } from './protocol'
 import type {
   ChannelLike,
   DraftChangedPayload,
   DraftSelectedPayload,
   ThemeBuilderState,
-} from 'src/channel/protocol'
+} from './protocol'
 
 const sendState = (channel: ChannelLike, state: ThemeBuilderState) => {
   channel.emit(EVENTS.DRAFT_CHANGED, { draft: state.draft } satisfies DraftChangedPayload)
