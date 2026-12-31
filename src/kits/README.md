@@ -24,7 +24,7 @@ await text.checks.hasError('email', 'Enter a valid email')
 | `autocompleteKit`  | `FieldAutocomplete`                  | `type`, `open`, `pickIndex`, `typeAndPick`, `dismiss`, `clear` | `hasValue`, `hasSuggestions`, `offersSuggestion`, `hasNoSuggestions` + common |
 | `paymentKit`       | card form (`FieldCreditCard*`)       | `fillCard`, `clearCard`                                        | `hasCardNumber`, `cardIsValid` + common                                       |
 | `addressKit`       | address block                        | `fillAddress`, `chooseCountry`                                 | `hasAddress`, `isComplete` + common                                           |
-| `dataTableKit`     | data table                           | `sortBy`, `openCell`                                           | `isVisible`, `hasRowCount`, `isEmpty`, `hasCell`                              |
+| `dataTableKit`     | data table                           | `sortBy`, `openCell`, `search`                                        | `isVisible`, `hasRowCount`, `isEmpty`, `isLoading`, `hasCell`                           |
 | `confirmDialogKit` | confirm dialog                       | `confirm`, `cancel`, `dismiss`                                 | `isOpen`, `isClosed`, `hasTitle`, `hasMessage`, `confirmIsEnabled`            |
 | `pillKit`          | `TonePill`, `StatusPill`             | none                                                           | `isVisible`, `hasLabel`                                                       |
 | `linkKit`          | `AppLink`, `ExternalLink`, `SvgLink` | `click`                                                        | `isVisible`, `hasText`                                                        |
