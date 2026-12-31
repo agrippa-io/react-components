@@ -8,6 +8,11 @@ const modes = ['light', 'dark'] as const
 const plain = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 
 describe('epic-tracker definition', () => {
+  it('sets the shell layout tokens (232 px nav, 64 px bar)', () => {
+    for (const m of modes)
+      expect(epicTracker.modes[m].tokens?.layout).toEqual({ sideNavWidth: 232, topBarHeight: 64 })
+  })
+
   it('passes its schema and round-trips through JSON', () => {
     expect(parseThemeDefinition(epicTracker)).toEqual(epicTracker)
     expect(JSON.parse(JSON.stringify(epicTracker))).toEqual(epicTracker)

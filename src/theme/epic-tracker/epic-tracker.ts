@@ -88,6 +88,8 @@ const mode = (mode: 'light' | 'dark', t: Colours): ThemeModeDefinition => ({
     line: { default: t.line },
     font,
     size: { base: (15 * 14) / 16 },
+    // AppShellTemplate: the tracker's 232 px sidebar and 64 px bar.
+    layout: { sideNavWidth: 232, topBarHeight: 64 },
     text: { primary: t.fg, muted: t.muted },
     accent: t.accent,
     // A day lost to the AI credit limit on the contribution graph: red, apart from the green scale.

@@ -8,6 +8,8 @@ import { parseThemeDefinition, type ThemeDefinition } from '../definition'
 const tone = (main: string, background: string, border: string) => ({ main, background, border })
 
 const tokens = {
+  /** AppShellTemplate: the portal's 280 px sidebar and 65 px navbar. */
+  layout: { sideNavWidth: 280, topBarHeight: 65 },
   /** EnvironmentChip: text (main), fill and outline per environment. */
   environment: {
     prod: tone('#B3271E', '#FDECEA', '#F5B7B1'),
