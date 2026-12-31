@@ -35,6 +35,13 @@ describe('molecule exports', () => {
     'ConfirmActionDialog',
     'FormDialog',
     'FormDrawer',
+    // Controls
+    'ThemeModeToggle',
+    'ExpandButton',
+    'FilterBar',
+    'TabBar',
+    'SavedViewsMenu',
+    'SelectMenu',
     // Notifications
     'NotificationBell',
     'NotificationList',
