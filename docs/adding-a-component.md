@@ -76,3 +76,12 @@ yarn ci:local          # everything CI runs; push with `ci-local push`
 - `yarn new:component <atoms|molecules|organisms|templates> <Name> [--product generic|portal|tracker]` writes the folder from step 2 (component, test, story with its D9 title, barrel, README) and exports it from the level's `index.ts`. An organism's story file starts with `Loading`, `Empty`, `Error` and `Denied` stories.
 - `storyTitle(level, name, product)` from `src/storybook` builds the title, and `stateStories<typeof X>({ loading, empty, error, denied })` makes the state stories from the props for each state.
 - `src/fixtures` has `defineFixture`, `fixtureId`, `minutesAgo` and the fixed `FIXTURE_NOW`; build story data with them so it never changes between runs.
+
+## Story screenshots (D10)
+
+Every story is captured per theme and mode and compared with the committed baselines in `__screenshots__/<theme>/<mode>/<story-id>.png`. The capture runs in the Playwright container pinned to the installed `playwright` version, so a laptop and CI render the same pixels; no differing pixel is allowed. Animations and transitions are off, and the clock is the provider's fixed `STORY_NOW` (`.storybook/preview.js`).
+
+- `yarn test:visual` builds Storybook and compares. A change shows as `test-results/visual/<theme>/<mode>/<id>.png` next to the failure message.
+- `yarn test:visual:update` rewrites the baselines (and removes those of deleted stories). Commit the PNGs you meant to change, and look at each before you do.
+- A story that cannot be made stable (a map, a live chart) opts out with `tags: ['!visual']` and a comment saying why.
+- Docker not running: the step is skipped with a message and `ci-local` posts no `ci-ok`, as for the other Docker checks.

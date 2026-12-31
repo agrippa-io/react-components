@@ -343,6 +343,11 @@ and `lint` gates.
 | `yarn start:storybook`| `storybook dev -p 4503` — dev server on port 4503.            |
 | `yarn build:storybook`| `storybook build` — produces `storybook-static/`.             |
 
+### Story screenshots
+
+- `yarn test:visual` — capture every story per theme and mode in the pinned Playwright container and compare with `__screenshots__/` (part of `ci:local`; needs Docker).
+- `yarn test:visual:update` — rewrite the baselines. See [`docs/adding-a-component.md`](docs/adding-a-component.md#story-screenshots-d10).
+
 ### Release
 
 | Script              | What it does                                                          |

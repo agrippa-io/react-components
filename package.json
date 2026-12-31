@@ -207,8 +207,10 @@
     "test:ui": "./node_modules/.bin/vitest --ui",
     "upgrade:storybook": "npx storybook upgrade",
     "docs:check": "agrippa-docs-check",
-    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && yarn -s docs:check --warn && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn size && yarn build:storybook",
+    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && yarn -s docs:check --warn && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn size && yarn build:storybook && yarn test:visual --no-build",
     "size": "size-limit",
+    "test:visual": "node scripts/test-visual.mjs",
+    "test:visual:update": "node scripts/test-visual.mjs --update",
     "new:component": "node scripts/new-component.mjs"
   },
   "resolutions": {
