@@ -57,4 +57,9 @@ describe('ConfirmDialog', () => {
     await userEvent.keyboard('{Escape}')
     expect(onClose).toHaveBeenCalledTimes(1)
   })
+
+  it('renders without a description', () => {
+    render(<ConfirmDialog {...base} description={undefined} />)
+    expect(document.querySelector('[data-ui="confirm-dialog.message"]')).toBeNull()
+  })
 })

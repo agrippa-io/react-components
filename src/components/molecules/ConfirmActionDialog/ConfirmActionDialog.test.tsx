@@ -67,4 +67,9 @@ describe('ConfirmActionDialog', () => {
     await userEvent.keyboard('{Escape}')
     expect(onClose).toHaveBeenCalledTimes(2)
   })
+
+  it('shows an error under the typed field', () => {
+    render(<ConfirmActionDialog {...base} typedConfirmation={{ value: 'X' }} error="Nope" />)
+    expect(screen.getByRole('alert')).toHaveTextContent('Nope')
+  })
 })
