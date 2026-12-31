@@ -84,7 +84,7 @@ The release pipeline (canary on PR, dev on `develop`, staging RC on
 
 ## Bundle budget (ops-coverage-1)
 
-A library has no page to measure, so there is no telemetry here; the budget is on the published `dist/` only. `size-limit` (`size-limit` in `package.json`) caps `dist/index.es.js` (the whole library) and the total of `dist/*.js` (every entry and shared chunk), brotli, at today's size plus 10%. `ci:local` runs `yarn size` after `yarn build`; a PR that grows the published JS past it fails. Raise a limit only with a reason in the PR.
+A library has no page to measure, so there is no telemetry here; the budget is on the published `dist/` only. `size-limit` (`size-limit` in `package.json`) caps `dist/index.es.js` (the whole library) and the total of `dist/*.js` (every entry and shared chunk), brotli, at today's size plus 10%. Each design-system entry point (`atoms`, `molecules`, `organisms`, `templates`, `portal`, `tracker`, `email`) has its own entry, capping its `dist/<entry>.es.js` file (a thin re-export; the weight sits in shared chunks, which the total covers). `ci:local` runs `yarn size` after `yarn build`; a PR that grows the published JS past it fails. Raise a limit only with a reason in the PR.
 
 ## Google Maps API key
 
