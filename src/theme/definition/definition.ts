@@ -54,6 +54,8 @@ export const themeTokensSchema = z.looseObject({
   font: z.record(z.string(), nonEmpty).optional(),
   /** Sizes MUI has no key for: base font size, table row height, … (number = px, string = any CSS length). */
   size: z.record(z.string(), z.union([z.number().finite(), nonEmpty])).optional(),
+  /** Shell dimensions in px: `sideNavWidth`, `topBarHeight`, … */
+  layout: z.record(z.string(), z.number().finite()).optional(),
 })
 export type ThemeTokens = z.infer<typeof themeTokensSchema>
 

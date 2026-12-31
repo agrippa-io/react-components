@@ -7,6 +7,11 @@ const resolve = (id: string) => (id === 'agrippa' ? agrippaDefinition : undefine
 const modes = ['light', 'dark'] as const
 
 describe('dev-portal definition', () => {
+  it('sets the shell layout tokens (280 px nav, 65 px bar)', () => {
+    for (const m of modes)
+      expect(devPortal.modes[m].tokens?.layout).toEqual({ sideNavWidth: 280, topBarHeight: 65 })
+  })
+
   it('extends agrippa, sets no MUI options and round-trips through JSON', () => {
     expect(devPortal.extends).toBe('agrippa')
     expect(parseThemeDefinition(devPortal)).toEqual(devPortal)
