@@ -1,4 +1,6 @@
 export * from './ReactHookFormStatePane'
+export * from './CommandPalette'
+export * from './ErrorBoundary'
 export * from './SideNav'
 export * from './DataTable'
 export * from './SimpleTable'
