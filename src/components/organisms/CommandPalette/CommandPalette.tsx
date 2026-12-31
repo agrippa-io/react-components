@@ -84,6 +84,7 @@ export function CommandPalette({
   const current = runnable[Math.min(active, runnable.length - 1)]
 
   const run = (c: CommandPaletteItem) => {
+    if (c.disabled) return
     onSelect(c)
     onClose()
   }
