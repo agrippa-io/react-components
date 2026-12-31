@@ -88,6 +88,11 @@
       "types": "./dist/src/components/templates/email/index.d.ts",
       "import": "./dist/email.es.js",
       "require": "./dist/email.cjs.js"
+    },
+    "./icons": {
+      "types": "./dist/src/components/atoms/Icons/index.d.ts",
+      "import": "./dist/icons.es.js",
+      "require": "./dist/icons.cjs.js"
     }
   },
   "typesVersions": {
@@ -136,6 +141,9 @@
       ],
       "email": [
         "dist/src/components/templates/email/index.d.ts"
+      ],
+      "icons": [
+        "dist/src/components/atoms/Icons/index.d.ts"
       ]
     }
   },

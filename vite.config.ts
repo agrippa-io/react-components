@@ -10,7 +10,7 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 export default defineConfig({
   build: {
     lib: {
-      // Fourteen entry points (the seven below plus `atoms`, `molecules`,
+      // Fifteen entry points (the seven below plus `atoms`, `molecules`,
       // `organisms`, `templates`, `portal`, `tracker` and `email`, design-system-1 2.1): the whole library; `chat`, the headless chat hook
       // (`@agrippa-io/react-components/chat`), which imports React and nothing
       // else so a React Native app can use it without the web components;
@@ -41,6 +41,7 @@ export default defineConfig({
         ui: './src/components/atoms/Ui/index.ts',
         kits: './src/kits/index.ts',
         atoms: './src/components/atoms/index.ts',
+        icons: './src/components/atoms/Icons/index.ts',
         molecules: './src/components/molecules/index.ts',
         organisms: './src/components/organisms/index.ts',
         templates: './src/components/templates/index.ts',

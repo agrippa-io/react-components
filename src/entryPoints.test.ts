@@ -9,6 +9,7 @@ const viteSource = fs.readFileSync(path.join(root, 'vite.config.ts'), 'utf8')
 // design-system-1 2.1: the entry points added for the design system.
 const NEW = {
   atoms: './src/components/atoms/index.ts',
+  icons: './src/components/atoms/Icons/index.ts',
   molecules: './src/components/molecules/index.ts',
   organisms: './src/components/organisms/index.ts',
   templates: './src/components/templates/index.ts',

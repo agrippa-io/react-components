@@ -1,3 +1,6 @@
 export * from './Icons'
 export * from './Ui'
 export * from './AppLink'
+export * from './HealthStatusIcon'
+export * from './OAuthProviderIcon'
+export * from './UserAvatar'
