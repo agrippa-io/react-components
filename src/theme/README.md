@@ -28,6 +28,8 @@ import { getTheme } from '@agrippa-io/react-components/theme'
 | `resolveThemeMode(mode, prefersDark?)` | `'system'` → the preference (default: the OS); others pass through |
 | `getTheme(mode, prefersDark?)` | The theme for a mode |
 
+The themes are built from the `agrippa` definition (`agrippaDefinition`, `src/theme/agrippa`) with `createDesignTheme`; `agrippa.test.ts` checks they deep-equal the pre-definition themes. The link colour is the mode's primary colour, written as data (a definition holds no functions).
+
 `CssBaseline` gives raw `<a>` elements (router links) the primary colour, so
 they stay readable on the dark ground; render `CssBaseline` to get it.
 
