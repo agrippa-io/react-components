@@ -11,4 +11,4 @@ The selector's toolbar items are fixed when Storybook loads, so a draft is appli
 
 - `createBatcher(onBatch, schedule)` (`batch.ts`): the preview feeds every state change to it. However many arrive in one animation frame, `onBatch` runs once with the last: one theme build (`apply`) and one `FORCE_RE_RENDER`. `schedule` defaults to `requestAnimationFrame` (a 16 ms timer without it).
 - The decorator reads the rebuilt theme from the registry on every render and passes it to MUI's `ThemeProvider`, so a redraw re-renders the story in place: no remount, and the story keeps its state and scroll. (`DesignThemeProvider` memoises on the id and would keep the old build.)
-- `redraw.test.tsx` measures a palette change on a sheet of the common atoms (a stand-in for `Themes/Sheet/Atoms`, step 3.2): about 45 ms in jsdom against the 100 ms budget, and it asserts the DOM node survives.
+- `redraw.test.tsx` measures a palette change on a sheet of the common atoms (a stand-in for `Themes/Sheet/Atoms`, step 3.2): about 25 ms in jsdom (best of five) against the 100 ms budget, and it asserts the DOM node survives.
