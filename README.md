@@ -56,6 +56,8 @@ The sections below describe each part in detail.
 
 The toolbar has a **Theme** menu (every theme in the registry, read when the preview loads, so a registered draft appears with no other change) and a **Mode** menu (light, dark, system). A decorator in `.storybook/preview.js` wraps each story in `DesignSystemProvider` and `DesignThemeProvider`. The choice is kept in the URL (`?globals=theme:epic-tracker;mode:dark`, which wins) and in local storage (the last choice, for the next visit). The logic is in `src/storybook/themeToolbar.ts`.
 
+**All themes.** The last Theme choice, "All themes" (`globals=theme:all`), renders the story once per registered theme in a labelled grid (`<theme> · <mode>`). The **Grid** menu (`split:on`) adds a light and a dark cell per theme; with it off, each cell uses the selected Mode. The cell list is `gridCells` in `src/storybook/themeToolbar.ts`.
+
 ## Technology stack
 
 | Layer        | Tools                                                                |

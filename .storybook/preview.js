@@ -13,6 +13,9 @@ import {
   modeToolbarItems,
   resolveGlobals,
   saveGlobals,
+  ALL_THEMES,
+  gridCells,
+  splitToolbarItems,
   themeToolbarItems,
 } from '../src/storybook/themeToolbar'
 
@@ -23,9 +26,60 @@ export const STORY_NOW = new Date('2026-01-15T12:00:00.000Z')
 // The registry is read at run time. The choice goes to local storage; the URL's
 // `globals=theme:...;mode:...` is Storybook's own and wins over the stored value.
 const withDesignSystem = (Story, context) => {
-  const { theme, mode } = resolveGlobals(context.globals)
-  saveGlobals({ theme, mode })
+  const globals = resolveGlobals(context.globals)
+  const { theme, mode } = globals
+  saveGlobals(globals)
   const h = React.createElement
+  if (theme === ALL_THEMES) {
+    // Side by side (4.2): the story once per theme (and per mode with the grid toggle), labelled.
+    const cells = gridCells(globals).map((cell) =>
+      h(
+        'section',
+        { key: cell.label, 'data-testid': 'theme-cell', 'aria-label': cell.label },
+        h(
+          DesignThemeProvider,
+          { theme: cell.theme, mode: cell.mode, baseline: false },
+          h(
+            Box,
+            {
+              sx: {
+                p: 2,
+                border: 1,
+                borderColor: 'divider',
+                bgcolor: 'background.default',
+                color: 'text.primary',
+              },
+            },
+            h(
+              Box,
+              {
+                component: 'h3',
+                sx: { m: 0, mb: 1, fontSize: 12, fontFamily: 'monospace', opacity: 0.7 },
+              },
+              cell.label,
+            ),
+            h(Story),
+          ),
+        ),
+      ),
+    )
+    return h(
+      DesignSystemProvider,
+      { now: () => STORY_NOW },
+      h(
+        Box,
+        {
+          sx: {
+            display: 'grid',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
+            gap: 2,
+            p: 2,
+          },
+        },
+        ...cells,
+      ),
+    )
+  }
   return h(
     DesignSystemProvider,
     { now: () => STORY_NOW },
@@ -57,11 +111,25 @@ const preview = {
   globalTypes: {
     theme: {
       description: 'Theme',
-      toolbar: { title: 'Theme', icon: 'paintbrush', items: themeToolbarItems(), dynamicTitle: true },
+      toolbar: {
+        title: 'Theme',
+        icon: 'paintbrush',
+        items: themeToolbarItems(),
+        dynamicTitle: true,
+      },
     },
     mode: {
       description: 'Colour mode',
-      toolbar: { title: 'Mode', icon: 'circlehollow', items: modeToolbarItems(), dynamicTitle: true },
+      toolbar: {
+        title: 'Mode',
+        icon: 'circlehollow',
+        items: modeToolbarItems(),
+        dynamicTitle: true,
+      },
+    },
+    split: {
+      description: 'All themes grid: also split by light and dark',
+      toolbar: { title: 'Grid', icon: 'grid', items: splitToolbarItems(), dynamicTitle: true },
     },
   },
   initialGlobals: loadGlobals(),
