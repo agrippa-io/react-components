@@ -8,6 +8,7 @@ import { shapeTab } from './shape'
 import { tokensTab } from './tokens'
 import { SHEETS } from './constants'
 import { PaletteEditor } from './editors/palette'
+import { typographyTab } from './typography'
 import { summarize } from './store'
 import type { Store } from './store'
 
@@ -39,9 +40,10 @@ const tab = (id: string, title: string): EditorTab => ({ id, title, render: plac
 /** The tabs of epic decision D5, empty until slice 02 replaces each `render`. */
 export const defaultTabs: EditorTab[] = [
   { id: 'palette', title: 'Palette', render: (props) => <PaletteEditor {...props} /> },
-  tab('typography', 'Typography'),
   shapeTab,
+  typographyTab,
   tokensTab,
+  typographyTab,
   componentsTab,
   { id: 'json', title: 'Raw JSON', render: (props) => <RawJson {...props} /> },
   contrastTab,

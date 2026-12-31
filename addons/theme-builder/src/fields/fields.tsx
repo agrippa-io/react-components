@@ -129,14 +129,16 @@ export const FontStackField = (props: FieldProps & { suggestions?: string[] }) =
 }
 
 /** One of a fixed set of values. */
-export const SelectField = (props: FieldProps & { options: string[] }) => {
-  const { label, options } = props
+export const SelectField = (props: FieldProps & { options: string[]; parse?: 'number' }) => {
+  const { label, options, parse } = props
   return (
     <FieldFrame {...props}>
       <select
         aria-label={label}
-        value={text(fieldState(props).value)}
-        onChange={(e) => writeField(props, e.target.value)}
+        value={String(fieldState(props).value ?? '')}
+        onChange={(e) =>
+          writeField(props, parse === 'number' ? Number(e.target.value) : e.target.value)
+        }
       >
         {options.map((o) => (
           <option key={o} value={o}>
