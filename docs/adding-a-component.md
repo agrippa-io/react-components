@@ -88,4 +88,5 @@ Every story is captured per theme and mode and compared with the committed basel
 - `yarn test:visual` builds Storybook and compares. A theme with no baselines yet fails with `no baseline`: run the update and commit them. A change shows as `test-results/visual/<theme>/<mode>/<id>.png` next to the failure message.
 - `yarn test:visual:update` rewrites the baselines (and removes those of deleted stories). Commit the PNGs you meant to change, and look at each before you do.
 - A story that cannot be made stable (a map, a live chart) opts out with `tags: ['!visual']` and a comment saying why.
+- Size: a capture is 800 px wide by default. A story tagged `viewport-desktop` is captured at 1280 px and `viewport-narrow` at 390 px (`templates.story.tsx` has both for every template).
 - Docker not running: the step is skipped with a message and `ci-local` posts no `ci-ok`, as for the other Docker checks.

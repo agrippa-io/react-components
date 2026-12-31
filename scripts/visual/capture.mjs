@@ -13,6 +13,7 @@ import {
   same,
   selectStories,
   storyUrl,
+  viewportsFrom,
 } from './lib.mjs'
 
 const root = process.cwd()
@@ -41,7 +42,9 @@ const server = http.createServer((req, res) => {
 await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const base = `http://127.0.0.1:${server.address().port}`
 
-const ids = selectStories(JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')))
+const index = JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8'))
+const ids = selectStories(index)
+const viewports = viewportsFrom(index)
 // A partial repaint after a click rounds anti-aliased corners differently now and then.
 const browser = await chromium.launch({ args: ['--disable-partial-raster'] })
 // The cells come from the preview itself, which builds its toolbar from the registry.
@@ -119,6 +122,7 @@ const worker = async () => {
     const file = baselinePath(root, cell, id)
     written.add(file)
     try {
+      await page.setViewportSize(viewports[id])
       const shot = await capture(page, id, cell)
       if (update) {
         fs.mkdirSync(path.dirname(file), { recursive: true })
