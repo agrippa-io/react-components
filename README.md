@@ -158,6 +158,8 @@ All implementation lives under `src/`:
 
 ### Atomic Design
 
+To add a component, follow [`docs/adding-a-component.md`](docs/adding-a-component.md); agents also read [`AGENTS.md`](AGENTS.md).
+
 Components are organized by [Atomic Design](https://atomicdesign.bradfrost.com/chapter-2/):
 
 - `atoms` — lowest-level UI elements (`Link`, `Button`, `Typography`).
