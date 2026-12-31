@@ -31,6 +31,13 @@ describe('FilterBar', () => {
     expect(document.querySelector('[data-ui="fb"]')).not.toBeNull()
   })
 
+  it('removes a filter from its chip', () => {
+    const onChange = vi.fn()
+    render(<FilterBar filters={filters} values={{ q: 'abc' }} onChange={onChange} />)
+    fireEvent.click(document.querySelector('.MuiChip-deleteIcon') as Element)
+    expect(onChange).toHaveBeenCalledWith('q', '')
+  })
+
   it('shows no chips or Clear when nothing is set', () => {
     render(<FilterBar filters={filters} values={{}} onChange={vi.fn()} onClear={vi.fn()} />)
     expect(screen.queryByRole('button', { name: 'Clear' })).toBeNull()

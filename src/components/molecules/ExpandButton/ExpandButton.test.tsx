@@ -19,4 +19,9 @@ describe('ExpandButton', () => {
     )
     expect(document.querySelector('[data-ui="x"]')).not.toBeNull()
   })
+
+  it('names itself Collapse when expanded', () => {
+    render(<ExpandButton expanded onToggle={vi.fn()} />)
+    expect(screen.getByRole('button', { name: 'Collapse' })).toBeTruthy()
+  })
 })
