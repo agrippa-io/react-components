@@ -35,7 +35,7 @@ export function ErrorFallback({
   className,
 }: ErrorFallbackProps) {
   return (
-    <Box {...uiProps(ui ?? 'error-fallback')} role="alert" className={className} sx={sx}>
+    <Box {...uiProps(ui ?? 'error-fallback')} className={className} sx={sx}>
       <ErrorState
         title={title}
         message={message ?? 'This part of the page failed to display. Please try again.'}
