@@ -78,6 +78,10 @@ export default defineConfig({
         // consumer installs with the package, so the bundle does not inline them.
         'google-map-react',
         'credit-card-type',
+        // design-system-1 6.5: text molecules; loaded lazily by the consumer's bundler.
+        'mermaid',
+        'react-markdown',
+        'remark-gfm',
         'zod',
         /^zod\//,
         /^@emotion\//,
