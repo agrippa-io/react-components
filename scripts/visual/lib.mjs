@@ -2,11 +2,21 @@
 // Playwright and Docker so they are unit tested.
 import path from 'node:path'
 
-/** The theme x mode matrix. Slice 03 adds themes; 4.5 grows the matrix. */
-export const MATRIX = [
-  { theme: 'default', mode: 'light' },
-  { theme: 'default', mode: 'dark' },
-]
+/**
+ * The theme x mode matrix (design-system-1 4.5), read from the toolbar's globalTypes
+ * of the built preview, which lists the registry's themes: a theme added to the
+ * registry is captured with no other change. `system` is left out (it is light or dark).
+ */
+/** The toolbar's side-by-side choice (4.2): not a theme, so it has no cell of its own. */
+const ALL_THEMES = 'all'
+
+export const matrixFrom = (globalTypes) => {
+  const items = (key) => (globalTypes?.[key]?.toolbar?.items ?? []).map((i) => i.value ?? i)
+  const modes = items('mode').filter((m) => m !== 'system')
+  return items('theme')
+    .filter((theme) => theme !== ALL_THEMES)
+    .flatMap((theme) => modes.map((mode) => ({ theme, mode })))
+}
 
 /** A default tag from preview.js; a story that cannot be stable (a map, a live chart) has `!visual`. */
 export const VISUAL_TAG = 'visual'

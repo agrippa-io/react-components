@@ -353,7 +353,8 @@ and `lint` gates.
 
 ### Story screenshots
 
-- `yarn test:visual` — capture every story per theme and mode in the pinned Playwright container and compare with `__screenshots__/` (part of `ci:local`; needs Docker).
+- `yarn test:storybook` — story smoke tests, once per registered theme and mode (a theme added to the registry is covered with no other change).
+- `yarn test:visual` — capture every story per registered theme and mode in the pinned Playwright container and compare with `__screenshots__/` (part of `ci:local`; needs Docker).
 - `yarn test:visual:update` — rewrite the baselines. See [`docs/adding-a-component.md`](docs/adding-a-component.md#story-screenshots-d10).
 
 ### Release

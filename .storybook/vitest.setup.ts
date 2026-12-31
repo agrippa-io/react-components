@@ -11,6 +11,12 @@ import { setProjectAnnotations } from '@storybook/react-vite'
 // in the Storybook canvas.
 import * as previewAnnotations from './preview'
 
-const project = setProjectAnnotations([previewAnnotations])
+// Each storybook project is one registered theme and mode (vite.config.ts, 4.5):
+// its cell overrides the toolbar's initial globals, so the story runs under it.
+const cell = import.meta.env.STORY_CELL as { theme: string; mode: string } | undefined
+const project = setProjectAnnotations([
+  previewAnnotations,
+  ...(cell ? [{ initialGlobals: { theme: cell.theme, mode: cell.mode } }] : []),
+])
 
 beforeAll(project.beforeAll)
