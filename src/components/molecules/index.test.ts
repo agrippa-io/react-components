@@ -30,6 +30,11 @@ describe('molecule exports', () => {
     // PageHeader
     'PageHeader',
     'Breadcrumbs',
+    // Dialogs and drawers
+    'ConfirmDialog',
+    'ConfirmActionDialog',
+    'FormDialog',
+    'FormDrawer',
     // Notifications
     'NotificationBell',
     'NotificationList',
