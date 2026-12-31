@@ -77,3 +77,31 @@ describe('UserMenu', () => {
     expect(onSelect).toHaveBeenCalled()
   })
 })
+
+describe('optional parts', () => {
+  it('NavLink takes an sx array, nesting and no icon', () => {
+    const { container } = render(<NavLink label="N" nested sx={[{ mt: 1 }]} />)
+    expect(container.querySelector('[data-ui="nav-link"]')).toBeTruthy()
+  })
+
+  it('NavSection shows its icon', () => {
+    render(
+      <NavSection title="T" icon={<i data-testid="si" />}>
+        <NavLink label="c" />
+      </NavSection>,
+    )
+    expect(screen.getByTestId('si')).toBeTruthy()
+  })
+
+  it('UserMenu items show their icon', () => {
+    render(
+      <UserMenu
+        items={[
+          { key: 'a', label: 'Account', icon: <i data-testid="mi" />, onSelect: () => undefined },
+        ]}
+      />,
+    )
+    fireEvent.click(screen.getByLabelText('account menu'))
+    expect(screen.getByTestId('mi')).toBeTruthy()
+  })
+})
