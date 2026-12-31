@@ -30,6 +30,6 @@ export const storyUrl = (base, id, { theme, mode }) =>
 /** Compare two captures: no differing pixel is allowed, so the PNG bytes must match. */
 export const same = (a, b) => a.length === b.length && a.equals(b)
 
-/** Pins every animation, transition and caret so a capture does not depend on timing. */
+/** Pins every animation, transition and caret, and hides click ripples, so a capture does not depend on timing. */
 export const FREEZE_CSS =
-  '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}'
+  '*,*::before,*::after{animation:none!important;transition:none!important;caret-color:transparent!important;scroll-behavior:auto!important}.MuiTouchRipple-root{display:none!important}'

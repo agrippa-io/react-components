@@ -42,17 +42,50 @@ await new Promise((r) => server.listen(0, '127.0.0.1', r))
 const base = `http://127.0.0.1:${server.address().port}`
 
 const ids = selectStories(JSON.parse(fs.readFileSync(path.join(dir, 'index.json'), 'utf8')))
-const browser = await chromium.launch()
+// A partial repaint after a click rounds anti-aliased corners differently now and then.
+const browser = await chromium.launch({ args: ['--disable-partial-raster'] })
 const failures = []
 const written = new Set()
+
+const shoot = (page) => page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' })
 
 const capture = async (page, id, cell) => {
   await page.goto(storyUrl(base, id, cell), { waitUntil: 'load' })
   await page.waitForSelector('body.sb-show-main', { timeout: 30000 })
+  // A story's play function changes the page: capture it only once that has ended.
+  const phase = await page
+    .waitForFunction(
+      () => {
+        const p = window.__STORYBOOK_PREVIEW__?.currentRender?.phase
+        return ['completed', 'finished', 'errored', 'aborted'].includes(p) ? p : null
+      },
+      undefined,
+      { timeout: 30000 },
+    )
+    .then((h) => h.jsonValue())
+  if (phase === 'errored' || phase === 'aborted') throw new Error(`the story ${phase}`)
   await page.evaluate(() => document.fonts.ready)
   await page.addStyleTag({ content: FREEZE_CSS })
-  await page.waitForTimeout(100)
-  return page.screenshot({ fullPage: true, animations: 'disabled', caret: 'hide' })
+  // An email preview fills its iframe after an async compile: a frame counts once it has content.
+  await page.waitForFunction(
+    () =>
+      [...document.images].every((i) => i.complete) &&
+      [...document.querySelectorAll('iframe')].every(
+        (f) =>
+          f.contentDocument?.readyState === 'complete' && f.contentDocument.body?.childElementCount,
+      ),
+    undefined,
+    { timeout: 30000 },
+  )
+  // A late redraw must not reach a baseline: keep a capture only when the one before it is the same.
+  let last = await shoot(page)
+  for (let i = 0; i < 10; i++) {
+    await page.waitForTimeout(100)
+    const shot = await shoot(page)
+    if (same(last, shot)) return shot
+    last = shot
+  }
+  throw new Error("never settles: fix the story or tag it '!visual' with the reason")
 }
 
 const jobs = MATRIX.flatMap((cell) => ids.map((id) => ({ cell, id })))
