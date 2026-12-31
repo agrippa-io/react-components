@@ -33,7 +33,8 @@ const config = {
   addons: [
     '@storybook/addon-links',
     '@storybook/addon-vitest',
-    '@storybook/addon-mcp'
+    '@storybook/addon-mcp',
+    '../addons/theme-builder',
   ],
 
   // Autodocs is now driven by `tags: ['autodocs']` declared globally in
