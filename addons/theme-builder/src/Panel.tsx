@@ -1,0 +1,144 @@
+import React, { useState, useSyncExternalStore } from 'react'
+import { styled } from 'storybook/theming'
+import type { Draft, Mode } from './draft'
+import { summarize } from './store'
+import type { Store } from './store'
+
+/** What an editor tab receives: the draft being edited and a way to change it. */
+export interface EditorProps {
+  draft: Draft
+  mode: Mode
+  /** Apply one edit (built from `setValue`, `resetValue`, ...) as one undo step. */
+  edit: (edit: (draft: Draft) => Draft) => void
+}
+
+/** A tab of the panel. The editors of slice 02 fill `render`. */
+export interface EditorTab {
+  id: string
+  title: string
+  render: (props: EditorProps) => React.ReactNode
+}
+
+const placeholder = (title: string) => () => (
+  <div data-testid="theme-builder-placeholder">The {title.toLowerCase()} editor opens here.</div>
+)
+
+const tab = (id: string, title: string): EditorTab => ({ id, title, render: placeholder(title) })
+
+/** The tabs of epic decision D5, empty until slice 02 replaces each `render`. */
+export const defaultTabs: EditorTab[] = [
+  tab('palette', 'Palette'),
+  tab('typography', 'Typography'),
+  tab('shape', 'Shape and spacing'),
+  tab('tokens', 'Tokens'),
+  tab('components', 'Components'),
+  tab('json', 'Raw JSON'),
+]
+
+const Frame = styled.div(({ theme }) => ({
+  display: 'flex',
+  flexDirection: 'column',
+  height: '100%',
+  color: theme.color.defaultText,
+  fontSize: theme.typography.size.s2,
+}))
+
+const Bar = styled.div({
+  display: 'flex',
+  alignItems: 'center',
+  flexWrap: 'wrap',
+  gap: 8,
+  padding: '8px 16px',
+})
+
+const Body = styled.div({ flex: 1, overflow: 'auto', padding: 16 })
+
+export interface PanelProps {
+  store: Store
+  /** Ids of the themes the draft can build on. */
+  bases: string[]
+  tabs?: EditorTab[]
+}
+
+/** The Theme panel: base theme, mode, undo, redo, reset, changed-values count and the editor tabs. */
+export const Panel = ({ store, bases, tabs = defaultTabs }: PanelProps) => {
+  const state = useSyncExternalStore(store.subscribe, store.get)
+  const [active, setActive] = useState(tabs[0]?.id)
+  const { history, mode } = state
+  const { changed, canUndo, canRedo } = summarize(state)
+  const current = tabs.find((t) => t.id === active) ?? tabs[0]
+  const draft = history.present
+
+  return (
+    <Frame data-testid="theme-builder-panel">
+      <Bar>
+        <label>
+          Base theme{' '}
+          <select
+            aria-label="Base theme"
+            value={draft.base}
+            onChange={(e) => store.dispatch({ type: 'base', base: e.target.value })}
+          >
+            {bases.map((id) => (
+              <option key={id} value={id}>
+                {id}
+              </option>
+            ))}
+          </select>
+        </label>
+        <div role="group" aria-label="Mode">
+          {(['light', 'dark'] as const).map((m) => (
+            <button
+              key={m}
+              type="button"
+              aria-pressed={mode === m}
+              onClick={() => store.dispatch({ type: 'mode', mode: m })}
+            >
+              {m}
+            </button>
+          ))}
+        </div>
+        <button type="button" disabled={!canUndo} onClick={() => store.dispatch({ type: 'undo' })}>
+          Undo
+        </button>
+        <button type="button" disabled={!canRedo} onClick={() => store.dispatch({ type: 'redo' })}>
+          Redo
+        </button>
+        <button
+          type="button"
+          disabled={changed === 0}
+          onClick={() => store.dispatch({ type: 'reset' })}
+        >
+          Reset
+        </button>
+        <span data-testid="theme-builder-count">
+          {changed} changed {changed === 1 ? 'value' : 'values'}
+        </span>
+      </Bar>
+      <div
+        role="tablist"
+        aria-label="Editors"
+        style={{ display: 'flex', gap: 4, padding: '0 16px' }}
+      >
+        {tabs.map((t) => (
+          <button
+            key={t.id}
+            type="button"
+            role="tab"
+            aria-selected={t.id === current?.id}
+            onClick={() => setActive(t.id)}
+          >
+            {t.title}
+          </button>
+        ))}
+      </div>
+      <Body role="tabpanel">
+        {current?.render({
+          draft,
+          mode,
+          edit: (edit) => store.dispatch({ type: 'edit', edit }),
+        })}
+      </Body>
+    </Frame>
+  )
+}

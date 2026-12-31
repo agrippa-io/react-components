@@ -44,7 +44,7 @@ jobs:
   # format check -> tests with coverage (Playwright browsers installed) ->
   # build -> Storybook build -> gitleaks.
   verify:
-    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') }}
+    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') && !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
     uses: agrippa-io/github-actions/.github/workflows/verify.yml@v1.34.0
     with:
       npm-scope: '@agrippa-io'
@@ -149,3 +149,20 @@ jobs:
     uses: agrippa-io/github-actions/.github/workflows/cost-inventory.yml@v1.26.0
     secrets:
       cost-planner-token: ${{ secrets.COST_PLANNER_TRIGGER_TOKEN }}
+
+  # Publish this repo's run book (runbook.yaml + docs/runbooks) to the Run Book
+  # service (D2: CI pushes). Pull requests: lint only. Pushes to main: lint, then
+  # publish. With no vars.RUNBOOKS_API_URL or credentials it skips with a notice
+  # and succeeds. Runs after the ci-ok gate; not part of it.
+  publish-runbook:
+    if: ${{ !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
+    needs: ci-ok
+    runs-on: ${{ vars.RUNNER || 'ubuntu-latest' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: agrippa-io/github-actions/runbooks/actions/publish-runbook@v1.26.0
+        with:
+          api-url: ${{ vars.RUNBOOKS_API_URL }}
+          token-url: ${{ vars.RUNBOOKS_TOKEN_URL }}
+          client-id: ${{ vars.RUNBOOKS_PUBLISH_CLIENT_ID }}
+          client-secret: ${{ secrets.RUNBOOKS_PUBLISH_CLIENT_SECRET }}

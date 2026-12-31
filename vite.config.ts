@@ -5,12 +5,15 @@ import dts from 'vite-plugin-dts'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
+import { themeIds } from './src/theme/registry'
+import { storyMatrix } from './src/storybook/storyMatrix'
 // import { peerDependencies } from "./package.json";
 
 export default defineConfig({
   build: {
     lib: {
-      // Seven entry points: the whole library; `chat`, the headless chat hook
+      // Fifteen entry points (the seven below plus `atoms`, `molecules`,
+      // `organisms`, `templates`, `portal`, `tracker` and `email`, design-system-1 2.1): the whole library; `chat`, the headless chat hook
       // (`@agrippa-io/react-components/chat`), which imports React and nothing
       // else so a React Native app can use it without the web components;
       // `chat-ui` (`@agrippa-io/react-components/chat/ui`), the chat UI kit
@@ -39,6 +42,14 @@ export default defineConfig({
         notifications: './src/components/molecules/Notifications/index.ts',
         ui: './src/components/atoms/Ui/index.ts',
         kits: './src/kits/index.ts',
+        atoms: './src/components/atoms/index.ts',
+        icons: './src/components/atoms/Icons/index.ts',
+        molecules: './src/components/molecules/index.ts',
+        organisms: './src/components/organisms/index.ts',
+        templates: './src/components/templates/index.ts',
+        portal: './src/portal/index.ts',
+        tracker: './src/tracker/index.ts',
+        email: './src/components/templates/email/index.ts',
       },
       name: '@agrippa-io/react-components', // Sets the name of the generated library.
       fileName: (format, entryName) => `${entryName}.${format}.js`, // index.es.js, chat.cjs.js, ...
@@ -67,6 +78,12 @@ export default defineConfig({
         // consumer installs with the package, so the bundle does not inline them.
         'google-map-react',
         'credit-card-type',
+        // design-system-1 6.5: text molecules; loaded lazily by the consumer's bundler.
+        'mermaid',
+        'react-markdown',
+        'remark-gfm',
+        'zod',
+        /^zod\//,
         /^@emotion\//,
         /^@mui\//,
         /^@reduxjs\//,
@@ -109,6 +126,29 @@ export default defineConfig({
     }),
   ], // Uses the 'vite-plugin-dts' plugin for generating TypeScript declaration files (d.ts).
   test: {
+    // The coverage gate (`yarn test:coverage`) measures the library source the
+    // unit project exercises, at 100 on all four (the node-devkit preset).
+    // Stories, fixtures, argTypes, type-only files and barrels hold no logic of
+    // their own: stories run under the storybook project instead.
+    coverage: {
+      provider: 'v8',
+      include: ['src/**/*.{ts,tsx}', 'addons/**/*.{ts,tsx}'],
+      exclude: [
+        'addons/**/*.test.{ts,tsx}',
+        'addons/**/index.ts',
+        'addons/*/manager.tsx',
+        'addons/*/preview.ts',
+        'src/**/*.test.{ts,tsx}',
+        'src/**/*.story.{ts,tsx}',
+        'src/**/*.stories.{ts,tsx}',
+        'src/**/storybook/**',
+        'src/**/@types/**',
+        'src/**/*.d.ts',
+        'src/**/types.ts',
+        'src/**/index.ts',
+      ],
+      thresholds: { lines: 100, branches: 100, functions: 100, statements: 100 },
+    },
     // Two parallel projects share this config:
     //   - "unit" runs the existing src/**/*.test.ts(x) suite under jsdom
     //     (51 tests across 10 files). No change from the previous behavior.
@@ -124,28 +164,31 @@ export default defineConfig({
           globals: true,
           environment: 'jsdom',
           setupFiles: './setupTests.ts',
-          include: ['src/**/*.test.{ts,tsx}'],
+          include: ['src/**/*.test.{ts,tsx}', 'addons/**/*.test.{ts,tsx}', 'scripts/**/*.test.mjs'],
           exclude: ['node_modules', 'storybook-static', 'src/**/*.story.{ts,tsx}'],
         },
       },
-      {
-        extends: true,
+      // One storybook project per registered theme and mode (design-system-1 4.5): a theme
+      // added to the registry gets its own smoke run with no other change.
+      ...storyMatrix(themeIds()).map((cell) => ({
+        extends: true as const,
+        define: { 'import.meta.env.STORY_CELL': JSON.stringify(cell) },
         plugins: [
           storybookTest({
             configDir: path.join(__dirname, '.storybook'),
           }),
         ],
         test: {
-          name: 'storybook',
+          name: `storybook:${cell.theme}:${cell.mode}`,
           browser: {
             enabled: true,
-            provider: 'playwright',
+            provider: 'playwright' as const,
             headless: true,
-            instances: [{ browser: 'chromium' }],
+            instances: [{ browser: 'chromium' as const }],
           },
           setupFiles: ['./.storybook/vitest.setup.ts'],
         },
-      },
+      })),
     ],
   },
 })

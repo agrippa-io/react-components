@@ -63,7 +63,10 @@ export const FieldCreditCardExpiration = ({
               {() => (
                 <TextField
                   {...mergedTextFieldProps}
-                  {...uiProps(ui, { sensitive })}
+                  inputProps={{
+                    ...mergedTextFieldProps?.inputProps,
+                    ...uiProps(ui, { sensitive }),
+                  }}
                   error={invalid}
                   aria-describedby={`${name}-helper-text`}
                   helperText={helperTextActive}

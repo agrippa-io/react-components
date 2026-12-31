@@ -54,4 +54,10 @@ describe('UsageDonut', () => {
     render(<UsageDonut percent={65} />)
     expect(screen.getByRole('img')).toHaveAttribute('data-level', 'moderate')
   })
+
+  it('takes a style array in sx', () => {
+    render(<UsageDonut percent={10} label="Usage" sx={[{ margin: 1 }]} />)
+
+    expect(screen.getByRole('img', { name: 'Usage: 10% used' })).toBeInTheDocument()
+  })
 })

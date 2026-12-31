@@ -240,6 +240,8 @@ export const createChatController = (options: ChatControllerOptions): ChatContro
     syncError = null
     emit()
     const newestAtStart = newestSeq(timeline) ?? 0
+    // A loaded timeline always has a verified floor, so the `?? 0` is a guard.
+    /* v8 ignore next -- @preserve */
     let since = contiguousThrough(timeline) ?? 0
     try {
       for (;;) {

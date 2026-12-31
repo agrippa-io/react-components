@@ -90,6 +90,12 @@ describe('Composer', () => {
     expect(screen.queryByRole('listbox')).not.toBeInTheDocument()
   })
 
+  it('lists a person once when mentioned twice', async () => {
+    const { user, onSend, input } = setup()
+    await user.type(input, '@gr{Tab}and @gr{Tab}ok{Enter}')
+    expect(onSend).toHaveBeenCalledWith(expect.objectContaining({ mentions: ['u-grace'] }))
+  })
+
   it('drops a mention whose name was removed', async () => {
     const { user, onSend, input } = setup()
     await user.type(input, '@gr{Enter}')

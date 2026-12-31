@@ -25,11 +25,13 @@ installs; the library build leaves them out of the bundle.
 
 Every Field takes `ui` (emitted as `data-ui`, unique within its panel, a literal) and
 `sensitive` (emitted as `data-ui-sensitive`; `FieldCreditCardNumber` defaults to `true`).
-`FieldSelect`, `FieldCheckbox` and `FieldDate` (a native date input) take the same props; `ui` lands on the MUI root.
+`FieldSelect`, `FieldCheckbox` and `FieldDate` (a native date input) take the same props; `ui` lands on the MUI root for Select and Checkbox; Date puts it on the input.
 Wrap a screen in `<Panel ui="area.name">` (atoms/Ui) and use `uiProps('id', { sensitive })` (add `custom: true` on a custom component that carries a ui id but is not a shared field: it renders `data-ui-custom`, and the bridge then reports only visible, enabled, focused and error text)
 where MUI is used directly.
 
 ## Suggested values (ui-agent-assist-1, stage 09)
+
+`FieldText`, `FieldDate`, `FieldCreditCardNumber` and `FieldCreditCardExpiration` put `data-ui` (and `data-ui-sensitive`) on the `<input>` itself, not the MUI root, so `ui.propose_value` can target it.
 
 `FieldText` shows an agent's suggested value beside the field when the app has mounted a
 `SuggestionBoxProvider` (from `@agrippa-io/react-components/ui`) and the field sits in a `Panel` and has a `ui` id.

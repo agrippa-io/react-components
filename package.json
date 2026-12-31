@@ -1,6 +1,6 @@
 {
   "name": "@agrippa-io/react-components",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "type": "module",
   "files": [
     "/dist"
@@ -53,6 +53,46 @@
       "types": "./dist/components/atoms/Ui/index.d.ts",
       "import": "./dist/ui.es.js",
       "require": "./dist/ui.cjs.js"
+    },
+    "./atoms": {
+      "types": "./dist/src/components/atoms/index.d.ts",
+      "import": "./dist/atoms.es.js",
+      "require": "./dist/atoms.cjs.js"
+    },
+    "./molecules": {
+      "types": "./dist/src/components/molecules/index.d.ts",
+      "import": "./dist/molecules.es.js",
+      "require": "./dist/molecules.cjs.js"
+    },
+    "./organisms": {
+      "types": "./dist/src/components/organisms/index.d.ts",
+      "import": "./dist/organisms.es.js",
+      "require": "./dist/organisms.cjs.js"
+    },
+    "./templates": {
+      "types": "./dist/src/components/templates/index.d.ts",
+      "import": "./dist/templates.es.js",
+      "require": "./dist/templates.cjs.js"
+    },
+    "./portal": {
+      "types": "./dist/src/portal/index.d.ts",
+      "import": "./dist/portal.es.js",
+      "require": "./dist/portal.cjs.js"
+    },
+    "./tracker": {
+      "types": "./dist/src/tracker/index.d.ts",
+      "import": "./dist/tracker.es.js",
+      "require": "./dist/tracker.cjs.js"
+    },
+    "./email": {
+      "types": "./dist/src/components/templates/email/index.d.ts",
+      "import": "./dist/email.es.js",
+      "require": "./dist/email.cjs.js"
+    },
+    "./icons": {
+      "types": "./dist/src/components/atoms/Icons/index.d.ts",
+      "import": "./dist/icons.es.js",
+      "require": "./dist/icons.cjs.js"
     }
   },
   "typesVersions": {
@@ -80,10 +120,36 @@
       ],
       "ui": [
         "dist/components/atoms/Ui/index.d.ts"
+      ],
+      "atoms": [
+        "dist/src/components/atoms/index.d.ts"
+      ],
+      "molecules": [
+        "dist/src/components/molecules/index.d.ts"
+      ],
+      "organisms": [
+        "dist/src/components/organisms/index.d.ts"
+      ],
+      "templates": [
+        "dist/src/components/templates/index.d.ts"
+      ],
+      "portal": [
+        "dist/src/portal/index.d.ts"
+      ],
+      "tracker": [
+        "dist/src/tracker/index.d.ts"
+      ],
+      "email": [
+        "dist/src/components/templates/email/index.d.ts"
+      ],
+      "icons": [
+        "dist/src/components/atoms/Icons/index.d.ts"
       ]
     }
   },
   "peerDependencies": {
+    "@agrippa-io/platform-contracts": "^1.5.0 || ^2.0.0 || ^3.1.0 || ^4.0.0",
+    "@agrippa-io/realtime-client": "^1.0.0 || ^2.0.0 || ^3.0.0",
     "@emotion/react": "^11.0.0",
     "@emotion/styled": "^11.0.0",
     "@mui/material": "^5.0.0",
@@ -93,9 +159,7 @@
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
     "react-hook-form": "^7.0.0",
-    "react-redux": "^8.0.0 || ^9.0.0",
-    "@agrippa-io/platform-contracts": "^1.5.0 || ^2.0.0 || ^3.1.0 || ^4.0.0",
-    "@agrippa-io/realtime-client": "^1.0.0 || ^2.0.0 || ^3.0.0"
+    "react-redux": "^8.0.0 || ^9.0.0"
   },
   "peerDependenciesMeta": {
     "@agrippa-io/platform-contracts": {
@@ -109,6 +173,9 @@
     "@emotion/react": "^11.10.5",
     "@emotion/styled": "^11.10.5",
     "@faire/mjml-react": "^3.5.4",
+    "@fontsource/ibm-plex-mono": "^5",
+    "@fontsource/ibm-plex-sans": "^5",
+    "@fontsource/ibm-plex-sans-condensed": "^5",
     "@fontsource/material-icons": "^4.5.4",
     "@fontsource/roboto": "^4.5.8",
     "@googlemaps/google-maps-services-js": "^3.3.16",
@@ -121,15 +188,19 @@
     "google-map-react": "^2.2.0",
     "ip-num": "^1.5.1",
     "is-plain-object": "^5.0.0",
+    "mermaid": "^11.15.0",
     "mjml": "^4.15.3",
     "mjml-browser": "^5.2.1",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
     "react-hook-form": "^7.43.1",
     "react-input-mask": "^2.0.4",
+    "react-markdown": "^10.1.0",
     "react-redux": "^8.0.1",
+    "remark-gfm": "^4.0.1",
     "typescript": "^5.8.0",
-    "vite-plugin-svgr": "^4.2.0"
+    "vite-plugin-svgr": "^4.2.0",
+    "zod": "^4.0.0"
   },
   "scripts": {
     "build": "./node_modules/.bin/tsc -p ./tsconfig.prod.json && ./node_modules/.bin/vite build",
@@ -143,12 +214,18 @@
     "prepare": "./node_modules/.bin/husky install",
     "start": "yarn start:storybook",
     "start:storybook": "./node_modules/.bin/storybook dev -p 4503",
-    "test": "./node_modules/.bin/vitest run --coverage",
+    "test": "yarn test:coverage && yarn test:storybook",
+    "test:coverage": "./node_modules/.bin/vitest run --project unit --coverage",
     "test:watch": "./node_modules/.bin/vitest",
-    "test:storybook": "./node_modules/.bin/vitest run --project storybook",
+    "test:storybook": "./node_modules/.bin/vitest run --project 'storybook:*'",
     "test:ui": "./node_modules/.bin/vitest --ui",
     "upgrade:storybook": "npx storybook upgrade",
-    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && npx playwright install chromium && yarn vitest run --coverage && yarn build && yarn build:storybook"
+    "docs:check": "agrippa-docs-check",
+    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && yarn -s docs:check --warn && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn size && yarn build:storybook && yarn test:visual --no-build",
+    "size": "size-limit",
+    "test:visual": "node scripts/test-visual.mjs",
+    "test:visual:update": "node scripts/test-visual.mjs --update",
+    "new:component": "node scripts/new-component.mjs"
   },
   "resolutions": {
     "@types/minimatch": "5.1.2",
@@ -156,8 +233,10 @@
     "@types/react-dom": "^18.3.0"
   },
   "devDependencies": {
+    "@agrippa-io/node-devkit": "^1.12.0",
     "@agrippa-io/platform-contracts": "^1.5.0",
     "@agrippa-io/realtime-client": "^2.0.0",
+    "@size-limit/file": "^14.3.0",
     "@storybook/addon-links": "^10.3.6",
     "@storybook/addon-mcp": "^0.6.0",
     "@storybook/addon-vitest": "^10.3.6",
@@ -192,12 +271,59 @@
     "lint-staged": "^15.2.0",
     "playwright": "^1.65.1",
     "prettier": "^3.1.1",
+    "size-limit": "^14.3.0",
     "storybook": "^10.3.6",
     "ts-node": "^10.9.2",
     "vite": "^5.0.8",
     "vite-plugin-dts": "^3.6.4",
-    "vitest": "^3.0.0",
-    "zod": "^4.0.0"
+    "vitest": "^3.0.0"
   },
-  "sideEffects": false
+  "sideEffects": false,
+  "size-limit": [
+    {
+      "name": "index.es.js, the whole library (brotli)",
+      "path": "dist/index.es.js",
+      "limit": "123 kB"
+    },
+    {
+      "name": "all published ES chunks, entries and shared (brotli)",
+      "path": "dist/*.js",
+      "limit": "276.2 kB"
+    },
+    {
+      "name": "atoms.es.js, the /atoms entry file (brotli)",
+      "path": "dist/atoms.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "molecules.es.js, the /molecules entry file (brotli)",
+      "path": "dist/molecules.es.js",
+      "limit": "2 kB"
+    },
+    {
+      "name": "organisms.es.js, the /organisms entry file (brotli)",
+      "path": "dist/organisms.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "templates.es.js, the /templates entry file (brotli)",
+      "path": "dist/templates.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "portal.es.js, the /portal entry file (brotli)",
+      "path": "dist/portal.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "tracker.es.js, the /tracker entry file (brotli)",
+      "path": "dist/tracker.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "email.es.js, the /email entry file (brotli)",
+      "path": "dist/email.es.js",
+      "limit": "1 kB"
+    }
+  ]
 }

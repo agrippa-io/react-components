@@ -1,5 +1,7 @@
 # @agrippa-io/react-components
 
+## Overview
+
 A React component library that extends Material UI, developed and previewed
 through Storybook, and published as a private package to npm under the
 `@agrippa-io` scope.
@@ -7,6 +9,57 @@ through Storybook, and published as a private package to npm under the
 > **Releases & CI/CD:** see [RELEASE.md](./RELEASE.md) for the branch model
 > (gitflow), GitHub Actions workflows, npm dist-tag strategy, dev tooling
 > stack, and the operator runbook for cutting a release.
+
+## Use cases
+
+- **Build an app screen from shared parts.** An app developer installs `@agrippa-io/react-components` and imports atoms, molecules, organisms and page templates (profile, checkout, usage tiles, chat) that already follow the platform theme.
+- **Browse and try components.** A designer or developer opens the Storybook (port 4503) to see every component's stories and controls.
+- **Check a change visually and by interaction.** A contributor edits a component and runs its stories headless in Chromium; stories with a `play()` function assert the interactions.
+- **Render emails.** A service imports the MJML-based templates (for example the sign-up welcome) from the package root to build HTML.
+- **Use pieces without the whole package.** Browser and React Native apps import a level (`/atoms`, `/molecules`, `/organisms`, `/templates`, `/portal`, `/tracker`) or the `/usage`, `/chat/ui`, `/chat` and `/theme` subpaths, which carry no Node-only code.
+- **Theme an app.** An app picks one of the registered themes (`agrippa`, `epic-tracker`, `dev-portal`) or registers its own definition; see [`docs/themes.md`](docs/themes.md).
+
+## User guide
+
+The deployed surface is the Storybook; the package itself is used from code.
+
+1. Run `yarn install`, then `yarn start`. Storybook opens at http://localhost:4503.
+2. The **sidebar** has **Components**, by atomic level (atoms, molecules, organisms, templates), **Themes** (palette, typography, tokens, components) and **Hooks**. Open one to see its stories.
+3. The **canvas** shows the component. The **Controls** panel changes props live; the **Actions** panel lists the handler calls; the **Interactions** panel replays a story's `play()` steps. There is no Docs tab: the docs addon is not installed.
+4. Use the toolbar to change the preview background and the viewport size, and to turn on the grid, measure and outline tools. The **Theme** and **Mode** menus switch the registered theme and light/dark/system; **All themes** shows a story once per theme (see Theme and mode in Storybook).
+5. For the map stories (`MapGoogle`, `GooglePlacesAutocomplete`, `PlaceList`), put a restricted key in `.env` as `STORYBOOK_GOOGLE_MAPS_API_KEY` (see Google Maps API key); without it the stories render but Google calls fail.
+6. To use a component in an app: `npm install @agrippa-io/react-components`, then `import { Button } from '@agrippa-io/react-components'`, or a subpath such as `@agrippa-io/react-components/usage` in a browser bundle.
+
+## Architecture
+
+One repo, two outputs from one source tree under `src/`: the library (`vite build` produces ES and CJS bundles, types and the subpath entries in `dist/`) and the Storybook (`storybook build` produces `storybook-static/`, served by nginx in the image). Components are organized as atoms, molecules, organisms and templates over Material UI; headless hooks (`useChat`) and non-component logic (form helpers, the Google Maps service) sit beside them. The library has no server and no storage; a published version is the contract for every consuming app.
+
+```mermaid
+flowchart LR
+  Src[src: atoms, molecules, organisms, templates, hooks] --> Lib[dist: package + subpaths]
+  Src --> SB[Storybook :4503]
+  Lib -->|npm @agrippa-io/react-components| Apps[react-dev-portal and other apps]
+  SB --> Dev[developers and designers]
+  SB -.->|map stories| Maps[Google Maps API]
+```
+
+The sections below describe each part in detail.
+
+## Dependencies
+
+| Dependency | Kind | Used for | Env var |
+| --- | --- | --- | --- |
+| Google Maps API | external | the map and places stories (browser key restricted to the Storybook origin) | `STORYBOOK_GOOGLE_MAPS_API_KEY` |
+| material-ui | library | the base components every component extends |  |
+| mjml | library | email template rendering (Node only; not in the browser subpaths) |  |
+
+### Theme and mode in Storybook
+
+The toolbar has a **Theme** menu (every theme in the registry, read when the preview loads, so a registered draft appears with no other change) and a **Mode** menu (light, dark, system). A decorator in `.storybook/preview.js` wraps each story in `DesignSystemProvider` and `DesignThemeProvider`. The choice is kept in the URL (`?globals=theme:epic-tracker;mode:dark`, which wins) and in local storage (the last choice, for the next visit). The logic is in `src/storybook/themeToolbar.ts`.
+
+**All themes.** The last Theme choice, "All themes" (`globals=theme:all`), renders the story once per registered theme in a labelled grid (`<theme> · <mode>`). The **Grid** menu (`split:on`) adds a light and a dark cell per theme; with it off, each cell uses the selected Mode. The cell list is `gridCells` in `src/storybook/themeToolbar.ts`.
+
+Four pages under **Themes** show the selected theme and mode (`src/storybook/themes/`): **Palette** (MUI palette swatches), **Typography** (every variant with font, size and weight), **Tokens** (`theme.tokens`: status, chart, surface, line, font, size and any extra group) and **Components** (one of each MUI component the apps use). They read the theme with `useTheme`, so a theme added to the registry appears in them with no other change.
 
 ## Technology stack
 
@@ -16,7 +69,7 @@ through Storybook, and published as a private package to npm under the
 | State        | Redux Toolkit, react-redux                                           |
 | Tests        | Vitest 3 (unit + story smoke tests via `@storybook/addon-vitest` running in real Chromium via Playwright) + React Testing Library |
 | Library build| Vite (`vite build` produces `dist/index.es.js` + `dist/index.cjs.js` + types) |
-| Dev surface  | Storybook 9 with the **Vite builder** (`@storybook/react-vite` + `vite-plugin-svgr`) |
+| Dev surface  | Storybook 10 with the **Vite builder** (`@storybook/react-vite` + `vite-plugin-svgr`) |
 | Lint/format  | ESLint (flat-extending config) + Prettier (`yarn lint`, `yarn format`)|
 | Hooks        | Husky pre-commit (lint-staged) + pre-push (format + lint)            |
 | Node         | Pinned to `24.x` via `.nvmrc` (use `nvm use` before installing)      |
@@ -37,6 +90,10 @@ git config --global commit.gpgsign true
 
 The release pipeline (canary on PR, dev on `develop`, staging RC on
 `release/*`, latest on `main`) is documented in [RELEASE.md](./RELEASE.md).
+
+## Bundle budget (ops-coverage-1)
+
+A library has no page to measure, so there is no telemetry here; the budget is on the published `dist/` only. `size-limit` (`size-limit` in `package.json`) caps `dist/index.es.js` (the whole library) and the total of `dist/*.js` (every entry and shared chunk), brotli, at today's size plus 10%. Each design-system entry point (`atoms`, `molecules`, `organisms`, `templates`, `portal`, `tracker`, `email`) has its own entry, capping its `dist/<entry>.es.js` file (a thin re-export; the weight sits in shared chunks, which the total covers). `ci:local` runs `yarn size` after `yarn build`; a PR that grows the published JS past it fails. Raise a limit only with a reason in the PR.
 
 ## Google Maps API key
 
@@ -110,6 +167,8 @@ All implementation lives under `src/`:
 
 ### Atomic Design
 
+To add a component, follow [`docs/adding-a-component.md`](docs/adding-a-component.md); agents also read [`AGENTS.md`](AGENTS.md).
+
 Components are organized by [Atomic Design](https://atomicdesign.bradfrost.com/chapter-2/):
 
 - `atoms` — lowest-level UI elements (`Link`, `Button`, `Typography`).
@@ -166,11 +225,21 @@ Native apps use it without the web components. See
 
 ### Theme
 
-`theme` holds the shared light and dark MUI themes (`lightTheme`,
+How a theme is defined and added: [`docs/themes.md`](docs/themes.md). `theme` holds the shared light and dark MUI themes (`lightTheme`,
 `darkTheme`, `getTheme(mode)` with `'system'` following the OS), AA-checked in
 both modes. They are exported from the package and from the
 `@agrippa-io/react-components/theme` subpath, which imports MUI only. See
 [`src/theme/README.md`](./src/theme/README.md).
+
+### Entry points by level (design-system-1 2.1)
+
+`@agrippa-io/react-components/atoms`, `/molecules`, `/organisms`, `/templates`,
+`/email`, `/portal` and `/tracker` each export one folder of the tree, so a
+browser app imports a level without the root's email renderer. None of them pulls
+`mjml` (`src/entryPoints.test.ts` walks each entry's imports); `/templates` and
+`/email` use the `@faire/mjml-react` components only. `/portal` and `/tracker`
+are the places for the dev portal's and the Epic Tracker's own components (empty until they move in). The root export and the older
+subpaths are unchanged.
 
 ### Email templates (MJML)
 
@@ -267,7 +336,9 @@ and `lint` gates.
 | ------------------ | ---------------------------------------------------------------- |
 | `yarn start`       | Alias for `yarn start:storybook`. Default dev surface.           |
 | `yarn build`       | `tsc -p tsconfig.prod.json && vite build` — produces `dist/`.    |
-| `yarn test`        | `vitest run --coverage` — single-pass test run with coverage.    |
+| `yarn test`        | `yarn test:coverage && yarn test:storybook`: the same two steps `ci:local` runs, so the cloud `verify` job gates only the unit project (the browser project's v8 coverage is not stable, and a merged report dropped branches at random). |
+| `yarn test:coverage` | The unit project with coverage, gated at 100 / 100 / 100 / 100 (lines, branches, functions, statements) over `src`, minus stories, fixtures, type-only files and barrels. `ci:local` runs it. A guard that cannot be reached is marked `/* v8 ignore next -- @preserve */`. |
+| `yarn test:storybook` | The Storybook interaction tests: every story runs headless in Chromium (`@storybook/addon-vitest`), and a story with a `play()` function has its interactions executed and asserted. `ci:local` runs it after the unit gate. This is the library's end-to-end suite (test-coverage-1 D4); the epic tracker's `test.integration` audit check counts the story files with a `play` function. |
 | `yarn test:watch`  | `vitest` in watch mode.                                          |
 | `yarn test:ui`     | Vitest's browser UI for inspecting tests interactively.          |
 | `yarn lint`        | `eslint . --ext .ts,.tsx --fix` — lint with auto-fix.            |
@@ -280,6 +351,12 @@ and `lint` gates.
 | --------------------- | ------------------------------------------------------------- |
 | `yarn start:storybook`| `storybook dev -p 4503` — dev server on port 4503.            |
 | `yarn build:storybook`| `storybook build` — produces `storybook-static/`.             |
+
+### Story screenshots
+
+- `yarn test:storybook` — story smoke tests, once per registered theme and mode (a theme added to the registry is covered with no other change).
+- `yarn test:visual` — capture every story per registered theme and mode in the pinned Playwright container and compare with `__screenshots__/` (part of `ci:local`; needs Docker).
+- `yarn test:visual:update` — rewrite the baselines. See [`docs/adding-a-component.md`](docs/adding-a-component.md#story-screenshots-d10).
 
 ### Release
 
@@ -312,7 +389,7 @@ publish, so you do not need to commit the build output.
   ([docs](https://documentation.mjml.io/),
   [try-it-live](https://mjml.io/try-it-live),
   [`@faire/mjml-react`](https://github.com/Faire/mjml-react))
-- [Storybook 9](https://storybook.js.org/docs/get-started) — dev/preview surface
+- [Storybook 10](https://storybook.js.org/docs/get-started) — dev/preview surface
 - [Vitest](https://vitest.dev/) — test runner
 - [Vite](https://vitejs.dev/) — library build tool
 # node-service-gateway
@@ -417,3 +494,7 @@ they never collide with CI's. See [`docs-publish-local.mjs`](https://github.com/
 ## Local CI
 
 `npm run ci:local` runs the gates of `.github/workflows/verify.yml` on your machine (lint, type-check, tests with the coverage gate, build). Run it through `ci-local run` / `ci-local push` (`agrippa-io/github-actions`, `ci-local/`), which runs it in a clean worktree and posts the `ci-ok` commit status (epic `ci-cost-1`).
+
+## Runbooks
+
+What to do when this app breaks: [`docs/runbooks`](docs/runbooks/README.md), registered in [`runbook.yaml`](runbook.yaml) and published to the Run Books catalog by CI.

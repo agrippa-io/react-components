@@ -27,9 +27,41 @@ describe('molecule exports', () => {
     'MessageList',
     'MessageEditor',
     'Composer',
+    // PageHeader
+    'PageHeader',
+    'Breadcrumbs',
+    // Dialogs and drawers
+    'ConfirmDialog',
+    'ConfirmActionDialog',
+    'FormDialog',
+    'FormDrawer',
+    // Controls
+    'ThemeModeToggle',
+    'ExpandButton',
+    'FilterBar',
+    'TabBar',
+    'SavedViewsMenu',
+    'SelectMenu',
+    // Data display
+    'ScoreBar',
+    'ProgressFigure',
+    'TallyBar',
+    'LinkList',
+    'KeyValueList',
+    'StatTile',
     // Notifications
     'NotificationBell',
     'NotificationList',
+    // States
+    'EmptyState',
+    'ErrorState',
+    'ForbiddenState',
+    'LoadingState',
+    'QueryState',
+    // Navigation
+    'NavLink',
+    'NavSection',
+    'UserMenu',
   ] as const
 
   it.each(names)('the molecules barrel exports %s', (name) => {

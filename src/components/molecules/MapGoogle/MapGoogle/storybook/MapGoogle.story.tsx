@@ -11,6 +11,8 @@ const meta: Meta<typeof MapGoogle> = {
   title: 'Components / molecules / MapGoogle / MapGoogle',
   component: MapGoogle,
   argTypes: MapGoogleArgTypes,
+  // Loads Google's script and tiles at run time: no stable screenshot.
+  tags: ['!visual'],
   args: {
     config: MapGoogleConfig,
   },
