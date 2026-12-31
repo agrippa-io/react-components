@@ -10,7 +10,7 @@ const MATRIX = [
 describe('story screenshots', () => {
   it('builds the matrix from the toolbar: every theme, light and dark, not system', () => {
     const globalTypes = {
-      theme: { toolbar: { items: [{ value: 'a' }, { value: 'b' }] } },
+      theme: { toolbar: { items: [{ value: 'all' }, { value: 'a' }, { value: 'b' }] } },
       mode: { toolbar: { items: [{ value: 'light' }, { value: 'dark' }, { value: 'system' }] } },
     }
     expect(matrixFrom(globalTypes)).toEqual([

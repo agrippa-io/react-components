@@ -7,10 +7,15 @@ import path from 'node:path'
  * of the built preview, which lists the registry's themes: a theme added to the
  * registry is captured with no other change. `system` is left out (it is light or dark).
  */
+/** The toolbar's side-by-side choice (4.2): not a theme, so it has no cell of its own. */
+const ALL_THEMES = 'all'
+
 export const matrixFrom = (globalTypes) => {
   const items = (key) => (globalTypes?.[key]?.toolbar?.items ?? []).map((i) => i.value ?? i)
   const modes = items('mode').filter((m) => m !== 'system')
-  return items('theme').flatMap((theme) => modes.map((mode) => ({ theme, mode })))
+  return items('theme')
+    .filter((theme) => theme !== ALL_THEMES)
+    .flatMap((theme) => modes.map((mode) => ({ theme, mode })))
 }
 
 /** A default tag from preview.js; a story that cannot be stable (a map, a live chart) has `!visual`. */
