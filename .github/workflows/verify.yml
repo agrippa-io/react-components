@@ -44,7 +44,7 @@ jobs:
   # format check -> tests with coverage (Playwright browsers installed) ->
   # build -> Storybook build -> gitleaks.
   verify:
-    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') }}
+    if: ${{ github.event.pull_request.draft != true && !(github.event_name == 'push' && github.ref == 'refs/heads/develop') && !(vars.CI_MODE == 'local' && github.event_name == 'pull_request') }}
     uses: agrippa-io/github-actions/.github/workflows/verify.yml@v1.34.0
     with:
       npm-scope: '@agrippa-io'
