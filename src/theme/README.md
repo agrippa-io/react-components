@@ -18,20 +18,44 @@ import { getTheme } from '@agrippa-io/react-components/theme'
 </ThemeProvider>
 ```
 
-| Export | What |
-|---|---|
-| `lightTheme`, `darkTheme` | The two built themes |
-| `theme` | `lightTheme`, for callers that want one default |
-| `sharedThemeOptions`, `lightThemeOptions`, `darkThemeOptions` | The `ThemeOptions` behind them, to `createTheme({ ...darkThemeOptions, … })` a variant |
-| `ThemeMode`, `ResolvedThemeMode` | `'light' \| 'dark' \| 'system'` and `'light' \| 'dark'` |
-| `systemPrefersDark()` | The OS preference; dark unless `prefers-color-scheme: light` matches (so server renders get dark) |
-| `resolveThemeMode(mode, prefersDark?)` | `'system'` → the preference (default: the OS); others pass through |
-| `getTheme(mode, prefersDark?)` | The theme for a mode |
+| Export                                                        | What                                                                                              |
+| ------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| `lightTheme`, `darkTheme`                                     | The two built themes                                                                              |
+| `theme`                                                       | `lightTheme`, for callers that want one default                                                   |
+| `sharedThemeOptions`, `lightThemeOptions`, `darkThemeOptions` | The `ThemeOptions` behind them, to `createTheme({ ...darkThemeOptions, … })` a variant            |
+| `ThemeMode`, `ResolvedThemeMode`                              | `'light' \| 'dark' \| 'system'` and `'light' \| 'dark'`                                           |
+| `systemPrefersDark()`                                         | The OS preference; dark unless `prefers-color-scheme: light` matches (so server renders get dark) |
+| `resolveThemeMode(mode, prefersDark?)`                        | `'system'` → the preference (default: the OS); others pass through                                |
+| `getTheme(mode, prefersDark?)`                                | The theme for a mode                                                                              |
 
 The themes are built from the `agrippa` definition (`agrippaDefinition`, `src/theme/agrippa`) with `createDesignTheme`; `agrippa.test.ts` checks they deep-equal the pre-definition themes. The link colour is the mode's primary colour, written as data (a definition holds no functions).
 
 `CssBaseline` gives raw `<a>` elements (router links) the primary colour, so
 they stay readable on the dark ground; render `CssBaseline` to get it.
+
+## Registry, provider and fonts (design-system-1 3.6)
+
+The `/theme` entry point (the themes entry point of the epic) also exports the
+registry and the provider. Importing it loads the self-hosted fonts through
+`@fontsource` (D12): Roboto, IBM Plex Sans, Sans Condensed and Mono. Import the
+package's `style.css` in an app that does not bundle the CSS itself.
+
+```tsx
+import { DesignThemeProvider, getDesignTheme, registerTheme } from '@agrippa-io/react-components/theme'
+
+registerTheme(myDefinition) // extends one of the built-ins, if you like
+
+<DesignThemeProvider theme="epic-tracker" mode="system"><App /></DesignThemeProvider>
+const theme = getDesignTheme('dev-portal', 'dark') // a MUI theme with theme.tokens
+```
+
+| Export | What |
+|---|---|
+| `registerTheme(definition)` | Adds or replaces a theme by id; built themes are rebuilt on next use |
+| `getDesignTheme(id, mode)` | The MUI theme for a registered id and `light` / `dark`; cached; throws on an unknown id |
+| `getThemeDefinition(id)`, `listThemes()`, `themeIds()`, `themes` | Read the registry (built in: `agrippa`, `epic-tracker`, `dev-portal`) |
+| `DesignThemeProvider` | `theme` (id, default `agrippa`), `mode` (`light`, `dark`, `system`, default `system`, follows the OS live), `baseline` (CssBaseline, default on) |
+| `designFonts` | The font families loaded |
 
 ## Tests
 

@@ -644,6 +644,21 @@
   dependencies:
     lodash.kebabcase "^4.1.1"
 
+"@fontsource/ibm-plex-mono@^5":
+  version "5.3.2"
+  resolved "https://registry.yarnpkg.com/@fontsource/ibm-plex-mono/-/ibm-plex-mono-5.3.2.tgz#8558644f03f9a37bde990c45bf61f73097e22747"
+  integrity sha512-FTiS2Eikv25AeMo5qslJhEAV4VWzREQE37VzgXCd3ekccNCGaegEhJdj+rPTvAIxNbshImF1GzOcLFQR9d6T/w==
+
+"@fontsource/ibm-plex-sans-condensed@^5":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/ibm-plex-sans-condensed/-/ibm-plex-sans-condensed-5.3.1.tgz#cd5c1ff67cb1f4b626cc17078ed3f0b4315bdf1f"
+  integrity sha512-l/vFET9CuIZoKRcFivJPWr1iqnWlj+aKrArsdPFkNgNBSOnjlaPvBRAv5A+z639ePA32Fnhf6/tScqO4rfo6tA==
+
+"@fontsource/ibm-plex-sans@^5":
+  version "5.3.1"
+  resolved "https://registry.yarnpkg.com/@fontsource/ibm-plex-sans/-/ibm-plex-sans-5.3.1.tgz#3d30642da46f30620a112d927dabe4b8ea31efb7"
+  integrity sha512-hoPG0UApEs3Ih291ylTaf0nRsX8XJOC6xixDJrjyycEUtsNaEG7u4d2YSljBtxfeMtyBJYITGZXq2ssa1J4nQA==
+
 "@fontsource/material-icons@^4.5.4":
   version "4.5.4"
   resolved "https://registry.yarnpkg.com/@fontsource/material-icons/-/material-icons-4.5.4.tgz#bfedde9352c36dbbacb6b49d190a1ce1e5917756"
