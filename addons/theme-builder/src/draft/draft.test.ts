@@ -97,6 +97,11 @@ describe('draft', () => {
     expect(setLinked(base(), ['mui', 'spacing'], true).patch).toEqual({ light: {}, dark: {} })
   })
 
+  it('linking from light copies to dark', () => {
+    const d = setLinked(setValue(base(), 'light', ['mui', 'spacing'], 6), ['mui', 'spacing'], true)
+    expect(getValue(d, 'dark', ['mui', 'spacing'])).toBe(6)
+  })
+
   it('diffFromBase lists each changed leaf per mode', () => {
     expect(diffFromBase(base())).toEqual([])
     let d = setValue(base(), 'light', P, '#f00')
