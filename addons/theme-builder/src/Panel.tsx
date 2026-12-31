@@ -2,6 +2,7 @@ import React, { useState, useSyncExternalStore } from 'react'
 import { styled } from 'storybook/theming'
 import type { Draft, Mode, Path } from './draft'
 import { contrastTab } from './contrast'
+import { RawJson } from './raw'
 import { summarize } from './store'
 import type { Store } from './store'
 
@@ -37,7 +38,7 @@ export const defaultTabs: EditorTab[] = [
   tab('shape', 'Shape and spacing'),
   tab('tokens', 'Tokens'),
   tab('components', 'Components'),
-  tab('json', 'Raw JSON'),
+  { id: 'json', title: 'Raw JSON', render: (props) => <RawJson {...props} /> },
   contrastTab,
 ]
 
