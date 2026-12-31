@@ -10,7 +10,8 @@ import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
 export default defineConfig({
   build: {
     lib: {
-      // Seven entry points: the whole library; `chat`, the headless chat hook
+      // Fourteen entry points (the seven below plus `atoms`, `molecules`,
+      // `organisms`, `templates`, `portal`, `tracker` and `email`, design-system-1 2.1): the whole library; `chat`, the headless chat hook
       // (`@agrippa-io/react-components/chat`), which imports React and nothing
       // else so a React Native app can use it without the web components;
       // `chat-ui` (`@agrippa-io/react-components/chat/ui`), the chat UI kit
@@ -39,6 +40,13 @@ export default defineConfig({
         notifications: './src/components/molecules/Notifications/index.ts',
         ui: './src/components/atoms/Ui/index.ts',
         kits: './src/kits/index.ts',
+        atoms: './src/components/atoms/index.ts',
+        molecules: './src/components/molecules/index.ts',
+        organisms: './src/components/organisms/index.ts',
+        templates: './src/components/templates/index.ts',
+        portal: './src/portal/index.ts',
+        tracker: './src/tracker/index.ts',
+        email: './src/components/templates/email/index.ts',
       },
       name: '@agrippa-io/react-components', // Sets the name of the generated library.
       fileName: (format, entryName) => `${entryName}.${format}.js`, // index.es.js, chat.cjs.js, ...
