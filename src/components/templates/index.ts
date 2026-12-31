@@ -1,1 +1,5 @@
 export * from './email'
+export * from './ListPageTemplate'
+export * from './DetailPageTemplate'
+export * from './DashboardTemplate'
+export * from './TabbedPageTemplate'
