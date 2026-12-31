@@ -1,0 +1,36 @@
+import { describe, expect, it } from 'vitest'
+import { Buffer } from 'node:buffer'
+import { actualPath, baselinePath, MATRIX, same, selectStories, storyUrl } from './lib.mjs'
+
+describe('story screenshots', () => {
+  it('captures stories tagged visual, and skips !visual and docs and docs entries', () => {
+    const index = {
+      entries: {
+        b: { id: 'b', type: 'story', tags: ['dev', 'visual'] },
+        a: { id: 'a', type: 'story', tags: ['visual'] },
+        map: { id: 'map', type: 'story', tags: ['dev'] },
+        d: { id: 'd', type: 'docs', tags: ['visual'] },
+      },
+    }
+    expect(selectStories(index)).toEqual(['a', 'b'])
+  })
+
+  it('lays baselines out per theme and mode', () => {
+    expect(baselinePath('/r', MATRIX[1], 'x--y')).toBe('/r/__screenshots__/default/dark/x--y.png')
+    expect(actualPath('/r', MATRIX[0], 'x--y')).toBe(
+      '/r/test-results/visual/default/light/x--y.png',
+    )
+  })
+
+  it('selects the theme and mode through globals', () => {
+    expect(storyUrl('http://h', 'a--b', MATRIX[1])).toBe(
+      'http://h/iframe.html?id=a--b&viewMode=story&globals=theme%3Adefault%3Bmode%3Adark',
+    )
+  })
+
+  it('allows no difference', () => {
+    expect(same(Buffer.from([1, 2]), Buffer.from([1, 2]))).toBe(true)
+    expect(same(Buffer.from([1, 2]), Buffer.from([1, 3]))).toBe(false)
+    expect(same(Buffer.from([1]), Buffer.from([1, 2]))).toBe(false)
+  })
+})

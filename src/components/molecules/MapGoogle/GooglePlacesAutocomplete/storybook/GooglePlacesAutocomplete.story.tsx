@@ -13,6 +13,8 @@ const meta: Meta<typeof GooglePlacesAutocomplete> = {
   title: 'Components / molecules / MapGoogle / GooglePlacesAutocomplete',
   component: GooglePlacesAutocomplete,
   argTypes: GooglePlacesAutocompleteArgTypes,
+  // Loads Google's script and tiles at run time: no stable screenshot.
+  tags: ['!visual'],
   args: {
     config: {
       apiKey: MapGoogleConfig.apiKey,
