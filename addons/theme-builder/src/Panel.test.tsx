@@ -131,4 +131,17 @@ describe('Panel', () => {
     fireEvent.click(screen.getByRole('tab', { name: 'A' }))
     fireEvent.click(button('jump'))
   })
+
+  it('opens the raw JSON editor and applies an edit to the draft', () => {
+    const { store } = setup()
+    fireEvent.click(screen.getByRole('tab', { name: 'Raw JSON' }))
+    const next = {
+      id: 'draft',
+      name: 'Renamed',
+      extends: 'agrippa',
+      modes: { light: {}, dark: {} },
+    }
+    fireEvent.change(screen.getByLabelText('Raw JSON'), { target: { value: JSON.stringify(next) } })
+    expect(store.get().history.present.name).toBe('Renamed')
+  })
 })
