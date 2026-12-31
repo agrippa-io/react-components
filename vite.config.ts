@@ -136,6 +136,8 @@ export default defineConfig({
       exclude: [
         'addons/**/*.test.{ts,tsx}',
         'addons/**/index.ts',
+        'addons/*/manager.tsx',
+        'addons/*/preview.ts',
         'src/**/*.test.{ts,tsx}',
         'src/**/*.story.{ts,tsx}',
         'src/**/*.stories.{ts,tsx}',
