@@ -53,7 +53,7 @@ export function FormDrawer({
       anchor={anchor}
       open={open}
       onClose={close}
-      slotProps={{ paper: { sx: { width: { xs: '100%', sm: width } } } }}
+      PaperProps={{ sx: { width: { xs: '100%', sm: width } } }}
       {...uiProps(ui)}
     >
       <Box
