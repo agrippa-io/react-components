@@ -27,6 +27,9 @@ describe('molecule exports', () => {
     'MessageList',
     'MessageEditor',
     'Composer',
+    // PageHeader
+    'PageHeader',
+    'Breadcrumbs',
     // Notifications
     'NotificationBell',
     'NotificationList',
