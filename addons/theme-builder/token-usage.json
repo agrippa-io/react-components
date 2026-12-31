@@ -1,0 +1,122 @@
+{
+  "usage": {
+    "palette.action.disabled": [
+      "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx"
+    ],
+    "palette.action.hover": [
+      "src/components/atoms/InlineCode/InlineCode.tsx",
+      "src/components/molecules/Chat/MessageList/MessageItem.tsx",
+      "src/components/molecules/MarkdownView/MarkdownView.tsx",
+      "src/components/molecules/ScoreBar/ScoreBar.tsx"
+    ],
+    "palette.action.selected": [
+      "src/components/organisms/DataTable/DataTable.tsx"
+    ],
+    "palette.background.default": [
+      "src/components/molecules/CopyableCode/CopyableCode.tsx",
+      "src/components/molecules/DiffView/DiffView.tsx",
+      "src/components/molecules/MarkdownView/MarkdownView.tsx",
+      "src/components/molecules/Mermaid/Mermaid.tsx",
+      "src/components/templates/AppShellTemplate/AppShellTemplate.tsx",
+      "src/components/templates/AuthTemplate/AuthTemplate.tsx"
+    ],
+    "palette.background.paper": [
+      "src/components/molecules/Chat/ConversationList/ConversationList.tsx"
+    ],
+    "palette.divider": [
+      "src/components/molecules/CopyableCode/CopyableCode.tsx",
+      "src/components/molecules/DiffView/DiffView.tsx",
+      "src/components/molecules/MarkdownView/MarkdownView.tsx",
+      "src/components/molecules/Mermaid/Mermaid.tsx",
+      "src/components/molecules/Usage/UsageChart/UsageChart.tsx",
+      "src/components/organisms/TopBar/TopBar.tsx",
+      "src/components/templates/AppShellTemplate/AppShellTemplate.tsx",
+      "src/components/templates/TabbedPageTemplate/TabbedPageTemplate.tsx"
+    ],
+    "palette.error": [
+      "src/components/molecules/Chat/Composer/Composer.tsx",
+      "src/components/molecules/Chat/MessageList/MessageActions.tsx",
+      "src/components/molecules/Chat/MessageList/MessageItem.tsx",
+      "src/components/molecules/Chat/MessageList/MessageList.tsx",
+      "src/components/molecules/Notifications/NotificationBell/NotificationBell.tsx",
+      "src/components/molecules/SavedViewsMenu/SavedViewsMenu.tsx",
+      "src/components/molecules/Usage/UsageTile/UsageTile.tsx"
+    ],
+    "palette.error.light": [
+      "src/components/molecules/Chat/Composer/Composer.tsx"
+    ],
+    "palette.error.main": [
+      "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx",
+      "src/components/molecules/Chat/MessageList/MessageActions.tsx",
+      "src/components/molecules/Chat/MessageList/MessageList.tsx",
+      "src/components/molecules/Mermaid/Mermaid.tsx",
+      "src/components/molecules/Usage/QuotaBar/QuotaBar.tsx"
+    ],
+    "palette.primary.contrastText": [
+      "src/components/molecules/Chat/ConversationList/ConversationList.tsx",
+      "src/components/molecules/Chat/MessageList/MessageItem.tsx"
+    ],
+    "palette.primary.main": [
+      "src/components/atoms/UserAvatar/UserAvatar.tsx",
+      "src/components/molecules/Chat/ConversationList/ConversationList.tsx",
+      "src/components/molecules/Chat/MessageList/MessageItem.tsx",
+      "src/components/molecules/CopyableCode/CopyableCode.tsx",
+      "src/components/molecules/MarkdownView/MarkdownView.tsx"
+    ],
+    "palette.success.main": [
+      "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx"
+    ],
+    "palette.text.disabled": [
+      "src/components/molecules/EmptyState/EmptyState.tsx"
+    ],
+    "palette.text.primary": [
+      "src/components/molecules/CopyableCode/CopyableCode.tsx",
+      "src/components/molecules/MarkdownView/MarkdownView.tsx"
+    ],
+    "palette.text.secondary": [
+      "src/components/atoms/DeniedNote/DeniedNote.tsx",
+      "src/components/atoms/Eyebrow/Eyebrow.tsx",
+      "src/components/atoms/TonePill/tone.ts",
+      "src/components/molecules/Breadcrumbs/Breadcrumbs.tsx",
+      "src/components/molecules/Card/Card.tsx",
+      "src/components/molecules/Chat/ConversationList/ConversationList.tsx",
+      "src/components/molecules/Chat/MessageList/MessageItem.tsx",
+      "src/components/molecules/Chat/MessageList/MessageList.tsx",
+      "src/components/molecules/EmptyState/EmptyState.tsx",
+      "src/components/molecules/ExternalToolCard/ExternalToolCard.tsx",
+      "src/components/molecules/JsonViewer/JsonViewer.tsx",
+      "src/components/molecules/KeyValueList/KeyValueList.tsx",
+      "src/components/molecules/LoadingState/LoadingState.tsx",
+      "src/components/molecules/MarkdownView/MarkdownView.tsx",
+      "src/components/molecules/Mermaid/Mermaid.tsx",
+      "src/components/molecules/Notifications/NotificationList/NotificationList.tsx",
+      "src/components/molecules/PageHeader/PageHeader.tsx",
+      "src/components/molecules/ProgressFigure/ProgressFigure.tsx",
+      "src/components/molecules/SectionPanel/SectionPanel.tsx",
+      "src/components/molecules/StatTile/StatTile.tsx",
+      "src/components/molecules/Usage/QuotaBar/QuotaBar.tsx",
+      "src/components/molecules/Usage/UsageChart/UsageChart.tsx",
+      "src/components/molecules/Usage/UsageTile/UsageTile.tsx",
+      "src/components/organisms/CommandPalette/CommandPalette.tsx",
+      "src/components/templates/AuthTemplate/AuthTemplate.tsx"
+    ],
+    "palette.warning.main": [
+      "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx"
+    ],
+    "tokens.environment": [
+      "src/components/atoms/EnvironmentChip/EnvironmentChip.tsx"
+    ],
+    "tokens.health": [
+      "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx"
+    ],
+    "tokens.status": [
+      "src/components/atoms/TonePill/TonePill.tsx",
+      "src/components/atoms/TonePill/tone.ts"
+    ]
+  },
+  "dynamic": [
+    "src/components/atoms/EnvironmentChip/EnvironmentChip.tsx",
+    "src/components/atoms/TonePill/tone.ts",
+    "src/components/molecules/Usage/UsageDonut/UsageDonut.tsx"
+  ]
+}

@@ -1,6 +1,7 @@
 import React from 'react'
 import { getValue, isLinked, pathKey, resetValue, setLinked, setValue } from '../draft'
 import type { Draft, Mode, Path } from '../draft'
+import { UsedBy } from '../usage'
 import type { JsonValue } from '../../../../src/theme/definition'
 
 /** What every field of the kit receives. */
@@ -62,6 +63,7 @@ export const FieldFrame = (props: FieldProps & { children: React.ReactNode }) =>
           </button>
         </>
       )}
+      <UsedBy path={path} />
       {!noLink && (
         <label>
           <input

@@ -128,3 +128,7 @@ The Theme panel (`src/Panel.tsx`) has a bar and a tab frame:
 ## Sheets (step 3.2)
 
 Four stories draw a whole level on one canvas, so one edit in the Theme panel is seen on every element at once: `Themes/Sheet/Atoms` (every atom, the same content as `Atoms/All`), `Themes/Sheet/Molecules`, `Themes/Sheet/Organisms` and `Themes/Sheet/Page` (a `DashboardTemplate` filled with molecules and an organism). The stories live in `src/storybook/themes/` (`Sheet*.story.tsx`, content in `sheets.tsx`) and use fixed props and no hard-coded theme. The Theme panel has a **Sheets** row with a button for each; it calls the manager's `selectStory` with ids from `SHEETS` in `src/constants.ts`.
+
+## Token usage map (step 3.5, D11)
+
+`yarn token-usage` scans `src/` for the theme keys each file reads and writes `addons/theme-builder/token-usage.json`; each field of the panel shows "Used by (n)" for its value. See [`src/usage/README.md`](src/usage/README.md). A unit test fails when the committed file is stale.
