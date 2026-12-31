@@ -162,6 +162,7 @@
     }
   },
   "dependencies": {
+    "zod": "^4.0.0",
     "@emotion/react": "^11.10.5",
     "@emotion/styled": "^11.10.5",
     "@faire/mjml-react": "^3.5.4",
@@ -259,8 +260,7 @@
     "ts-node": "^10.9.2",
     "vite": "^5.0.8",
     "vite-plugin-dts": "^3.6.4",
-    "vitest": "^3.0.0",
-    "zod": "^4.0.0"
+    "vitest": "^3.0.0"
   },
   "sideEffects": false,
   "size-limit": [
