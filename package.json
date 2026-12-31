@@ -273,6 +273,41 @@
       "name": "all published ES chunks, entries and shared (brotli)",
       "path": "dist/*.js",
       "limit": "276.2 kB"
+    },
+    {
+      "name": "atoms.es.js, the /atoms entry file (brotli)",
+      "path": "dist/atoms.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "molecules.es.js, the /molecules entry file (brotli)",
+      "path": "dist/molecules.es.js",
+      "limit": "2 kB"
+    },
+    {
+      "name": "organisms.es.js, the /organisms entry file (brotli)",
+      "path": "dist/organisms.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "templates.es.js, the /templates entry file (brotli)",
+      "path": "dist/templates.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "portal.es.js, the /portal entry file (brotli)",
+      "path": "dist/portal.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "tracker.es.js, the /tracker entry file (brotli)",
+      "path": "dist/tracker.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "email.es.js, the /email entry file (brotli)",
+      "path": "dist/email.es.js",
+      "limit": "1 kB"
     }
   ]
 }
