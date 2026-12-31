@@ -4,7 +4,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Box, Stack, Typography, useTheme } from '@mui/material'
 
-import { themeStoryTitle } from '../storyTitle'
 
 const GROUPS = ['primary', 'secondary', 'error', 'warning', 'info', 'success'] as const
 const SHADES = ['light', 'main', 'dark', 'contrastText'] as const
@@ -74,7 +73,7 @@ const Palette = () => {
 }
 
 const meta: Meta<typeof Palette> = {
-  title: themeStoryTitle('Palette'),
+  title: 'Themes/Palette',
   component: Palette,
 }
 export default meta

@@ -35,7 +35,6 @@ import {
   Typography,
 } from '@mui/material'
 
-import { themeStoryTitle } from '../storyTitle'
 
 const Section = ({ name, children }: { name: string; children: React.ReactNode }) => (
   <Stack spacing={1}>
@@ -155,7 +154,7 @@ const Components = () => (
 )
 
 const meta: Meta<typeof Components> = {
-  title: themeStoryTitle('Components'),
+  title: 'Themes/Components',
   component: Components,
 }
 export default meta

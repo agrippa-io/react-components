@@ -4,7 +4,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 
 import { Stack, Typography, useTheme } from '@mui/material'
 
-import { themeStoryTitle } from '../storyTitle'
 
 const VARIANTS = [
   'h1',
@@ -47,7 +46,7 @@ const TypographyPage = () => {
 }
 
 const meta: Meta<typeof TypographyPage> = {
-  title: themeStoryTitle('Typography'),
+  title: 'Themes/Typography',
   component: TypographyPage,
 }
 export default meta

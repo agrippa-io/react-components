@@ -5,7 +5,6 @@ import type { Meta, StoryObj } from '@storybook/react-vite'
 import { Box, Stack, Typography, useTheme } from '@mui/material'
 
 import type { ThemeTokens } from '../../theme'
-import { themeStoryTitle } from '../storyTitle'
 
 const Group = ({ title, children }: { title: string; children: React.ReactNode }) => (
   <Stack spacing={1}>
@@ -114,7 +113,7 @@ const Tokens = () => {
 }
 
 const meta: Meta<typeof Tokens> = {
-  title: themeStoryTitle('Tokens'),
+  title: 'Themes/Tokens',
   component: Tokens,
 }
 export default meta
