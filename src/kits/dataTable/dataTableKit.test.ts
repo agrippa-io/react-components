@@ -7,6 +7,8 @@ describe('dataTableKit', () => {
       users: {},
       'users.row': { count: rows },
       'users.empty': { visible: rows === 0 },
+      'users.search': {},
+      'users.loading': { count: 2 },
       'users.header.name': {},
       'users.cell.0.name': { value: ' Ada ' },
     })
@@ -19,6 +21,15 @@ describe('dataTableKit', () => {
     await kit.actions.openCell('users', 0, 'name')
     expect(state['users.header.name'].clicks).toBe(1)
     expect(state['users.cell.0.name'].clicks).toBe(1)
+  })
+
+  it('searches and recognises loading rows', async () => {
+    const { kit, state } = setup()
+    await kit.actions.search('users', 'ada')
+    expect(state['users.search'].value).toBe('ada')
+    await kit.checks.isLoading('users')
+    state['users.loading'].count = 0
+    await expect(kit.checks.isLoading('users')).rejects.toThrow('no loading rows')
   })
 
   it('fails when the table is not visible', async () => {
