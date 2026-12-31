@@ -69,6 +69,18 @@ describe('AppShellTemplate', () => {
     expect(document.querySelector('aside')).toBeNull()
   })
 
+  it('closes the drawer on Escape', () => {
+    setWide(false)
+    render(
+      <AppShellTemplate renderTopBar={(m) => <header>{m}</header>} sideNav={<nav>nav</nav>}>
+        x
+      </AppShellTemplate>,
+    )
+    fireEvent.click(screen.getByLabelText('Open navigation'))
+    fireEvent.keyDown(screen.getByRole('presentation'), { key: 'Escape' })
+    expect(screen.getByLabelText('Open navigation').getAttribute('aria-expanded')).toBe('false')
+  })
+
   it('reads the widths from tokens.layout when no prop is given', () => {
     setWide(true)
     const theme = Object.assign(createTheme(), {

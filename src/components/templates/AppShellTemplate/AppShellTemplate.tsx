@@ -1,5 +1,13 @@
 import React, { useState, type ReactNode } from 'react'
-import { Box, Drawer, IconButton, useMediaQuery, type SxProps, type Theme } from '@mui/material'
+import {
+  Box,
+  Drawer,
+  IconButton,
+  useMediaQuery,
+  useTheme,
+  type SxProps,
+  type Theme,
+} from '@mui/material'
 
 import { uiProps } from '../../atoms/Ui'
 
@@ -26,10 +34,6 @@ export interface AppShellTemplateProps {
   menuLabel?: string
   sx?: SxProps<Theme>
 }
-
-type Layout = { sideNavWidth?: number; topBarHeight?: number }
-const layoutOf = (theme: Theme): Layout =>
-  (theme as unknown as { tokens?: { layout?: Layout } }).tokens?.layout ?? {}
 
 function MenuIcon() {
   return (
@@ -67,6 +71,10 @@ export function AppShellTemplate({
   sx,
 }: AppShellTemplateProps) {
   const wide = useMediaQuery((t: Theme) => t.breakpoints.up('md'), { noSsr: true })
+  const layout = (useTheme() as unknown as { tokens?: { layout?: Record<string, number> } }).tokens
+    ?.layout
+  const width = sideNavWidth ?? layout?.sideNavWidth ?? 232
+  const barHeight = topBarHeight ?? layout?.topBarHeight ?? 64
   const [open, setOpen] = useState(false)
   const menuButton =
     !wide && sideNav ? (
@@ -80,8 +88,6 @@ export function AppShellTemplate({
         <MenuIcon />
       </IconButton>
     ) : null
-  const width = (t: Theme) => sideNavWidth ?? layoutOf(t).sideNavWidth ?? 232
-  const barHeight = (t: Theme) => topBarHeight ?? layoutOf(t).topBarHeight ?? 64
   return (
     <Box
       {...uiProps(ui ?? 'app-shell')}
@@ -96,17 +102,17 @@ export function AppShellTemplate({
           (wide ? (
             <Box
               component="aside"
-              sx={(t) => ({
-                width: width(t),
+              sx={{
+                width,
                 flexShrink: 0,
                 position: 'sticky',
-                top: barHeight(t),
+                top: barHeight,
                 alignSelf: 'flex-start',
-                height: `calc(100vh - ${barHeight(t)}px)`,
+                height: `calc(100vh - ${barHeight}px)`,
                 overflowY: 'auto',
                 borderRight: 1,
                 borderColor: 'divider',
-              })}
+              }}
             >
               {sideNav}
             </Box>
@@ -114,7 +120,7 @@ export function AppShellTemplate({
             <Drawer
               open={open}
               onClose={() => setOpen(false)}
-              slotProps={{ paper: { sx: (t: Theme) => ({ width: width(t) }) } }}
+              slotProps={{ paper: { sx: { width } } }}
             >
               <Box onClick={() => setOpen(false)}>{sideNav}</Box>
             </Drawer>
