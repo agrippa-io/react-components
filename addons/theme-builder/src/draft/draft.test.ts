@@ -41,6 +41,12 @@ describe('draft', () => {
     expect(getValue(d, 'light', ['tokens', 'chart'])).toEqual(['#00f'])
   })
 
+  it('resetting a leaf inside an array element keeps the element and the array', () => {
+    let d = setValue(base(), 'light', ['mui', 'list'], [{ a: 1, b: 2 }])
+    d = resetValue(d, 'light', ['mui', 'list', 0, 'a'])
+    expect(getValue(d, 'light', ['mui', 'list'])).toEqual([{ b: 2 }])
+  })
+
   it('replaces a scalar in the way of a path and an empty path sets the whole mode', () => {
     let d = setValue(base(), 'light', ['mui', 'palette'], 'x')
     d = setValue(d, 'light', P, '#f00')
