@@ -105,4 +105,43 @@ describe('Panel', () => {
     setup([])
     expect(screen.queryAllByRole('tab')).toHaveLength(0)
   })
+
+  it('lets a tab open another tab on a value', () => {
+    const seen: unknown[] = []
+    const tabs = [
+      {
+        id: 'a',
+        title: 'A',
+        render: (p: any) => (
+          <button type="button" onClick={() => p.go('b', ['mui', 'x'])}>
+            jump
+          </button>
+        ),
+      },
+      {
+        id: 'b',
+        title: 'B',
+        render: (p: any) => <span>{(seen.push(p.focus), 'in b')}</span>,
+      },
+    ]
+    setup(tabs)
+    fireEvent.click(button('jump'))
+    expect(screen.getByText('in b')).toBeTruthy()
+    expect(seen[seen.length - 1]).toEqual(['mui', 'x'])
+    fireEvent.click(screen.getByRole('tab', { name: 'A' }))
+    fireEvent.click(button('jump'))
+  })
+
+  it('opens the raw JSON editor and applies an edit to the draft', () => {
+    const { store } = setup()
+    fireEvent.click(screen.getByRole('tab', { name: 'Raw JSON' }))
+    const next = {
+      id: 'draft',
+      name: 'Renamed',
+      extends: 'agrippa',
+      modes: { light: {}, dark: {} },
+    }
+    fireEvent.change(screen.getByLabelText('Raw JSON'), { target: { value: JSON.stringify(next) } })
+    expect(store.get().history.present.name).toBe('Renamed')
+  })
 })

@@ -1,6 +1,7 @@
 import React from 'react'
 import Box from '@mui/material/Box'
-import { DesignThemeProvider } from '../../../../src/theme'
+import { ThemeProvider } from '@mui/material/styles'
+import { getDesignTheme, resolveThemeMode, systemPrefersDark } from '../../../../src/theme'
 import type { ThemeMode } from '../../../../src/theme'
 import type { Applier } from './apply'
 import type { ThemeBuilderState } from '../channel'
@@ -18,11 +19,14 @@ export const createDraftDecorator =
   (Story: React.ComponentType, context: Context) => {
     const id = applier.activeId(getState())
     if (!id) return <Story />
+    // Not DesignThemeProvider: it memoises on the id, so a rebuilt draft would not reach the
+    // story. Reading the registry on every render picks the new build up with no remount.
+    const mode = resolveThemeMode(context.globals?.mode ?? 'light', systemPrefersDark())
     return (
-      <DesignThemeProvider theme={id} mode={context.globals?.mode ?? 'light'} baseline={false}>
+      <ThemeProvider theme={getDesignTheme(id, mode)}>
         <Box sx={{ bgcolor: 'background.default', color: 'text.primary' }}>
           <Story />
         </Box>
-      </DesignThemeProvider>
+      </ThemeProvider>
     )
   }

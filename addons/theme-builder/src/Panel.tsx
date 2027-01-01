@@ -1,6 +1,9 @@
 import React, { useState, useSyncExternalStore } from 'react'
 import { styled } from 'storybook/theming'
-import type { Draft, Mode } from './draft'
+import type { Draft, Mode, Path } from './draft'
+import { contrastTab } from './contrast'
+import { RawJson } from './raw'
+import { SHEETS } from './constants'
 import { summarize } from './store'
 import type { Store } from './store'
 
@@ -10,6 +13,10 @@ export interface EditorProps {
   mode: Mode
   /** Apply one edit (built from `setValue`, `resetValue`, ...) as one undo step. */
   edit: (edit: (draft: Draft) => Draft) => void
+  /** Open another tab, optionally on a value (its draft path) the editor should show. */
+  go?: (tabId: string, path?: Path) => void
+  /** The path the last `go` named, for the editor to scroll to. */
+  focus?: Path
 }
 
 /** A tab of the panel. The editors of slice 02 fill `render`. */
@@ -32,7 +39,8 @@ export const defaultTabs: EditorTab[] = [
   tab('shape', 'Shape and spacing'),
   tab('tokens', 'Tokens'),
   tab('components', 'Components'),
-  tab('json', 'Raw JSON'),
+  { id: 'json', title: 'Raw JSON', render: (props) => <RawJson {...props} /> },
+  contrastTab,
 ]
 
 const Frame = styled.div(({ theme }) => ({
@@ -58,12 +66,15 @@ export interface PanelProps {
   /** Ids of the themes the draft can build on. */
   bases: string[]
   tabs?: EditorTab[]
+  /** Opens a story by id (a sheet shortcut). Without it the shortcuts are not shown. */
+  openStory?: (storyId: string) => void
 }
 
 /** The Theme panel: base theme, mode, undo, redo, reset, changed-values count and the editor tabs. */
-export const Panel = ({ store, bases, tabs = defaultTabs }: PanelProps) => {
+export const Panel = ({ store, bases, tabs = defaultTabs, openStory }: PanelProps) => {
   const state = useSyncExternalStore(store.subscribe, store.get)
   const [active, setActive] = useState(tabs[0]?.id)
+  const [focus, setFocus] = useState<Path | undefined>()
   const { history, mode } = state
   const { changed, canUndo, canRedo } = summarize(state)
   const current = tabs.find((t) => t.id === active) ?? tabs[0]
@@ -111,6 +122,16 @@ export const Panel = ({ store, bases, tabs = defaultTabs }: PanelProps) => {
         >
           Reset
         </button>
+        {openStory && (
+          <div role="group" aria-label="Sheets">
+            Sheets:{' '}
+            {SHEETS.map((sheet) => (
+              <button key={sheet.id} type="button" onClick={() => openStory(sheet.storyId)}>
+                {sheet.name}
+              </button>
+            ))}
+          </div>
+        )}
         <span data-testid="theme-builder-count">
           {changed} changed {changed === 1 ? 'value' : 'values'}
         </span>
@@ -137,6 +158,11 @@ export const Panel = ({ store, bases, tabs = defaultTabs }: PanelProps) => {
           draft,
           mode,
           edit: (edit) => store.dispatch({ type: 'edit', edit }),
+          focus,
+          go: (id, path) => {
+            if (tabs.some((t) => t.id === id)) setActive(id)
+            setFocus(path)
+          },
         })}
       </Body>
     </Frame>
