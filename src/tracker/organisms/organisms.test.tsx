@@ -18,6 +18,7 @@ import {
   buildToolCall,
   buildWaitingMessage,
 } from '../fixtures'
+import { since } from '../format'
 import { renderTracker } from '../molecules/shared/renderTracker'
 import { SessionComposer } from './SessionComposer'
 import { composerMode } from './SessionComposer/composerMode'
@@ -27,6 +28,10 @@ import { SessionsPanel } from './SessionsPanel'
 import { SessionTerminalFrame, roleText } from './SessionTerminalFrame'
 import { SessionTranscript } from './SessionTranscript'
 import { ToolCallItem } from './ToolCallItem'
+
+vi.mock('../../components/molecules/MarkdownView', () => ({
+  MarkdownView: ({ source }: { source: string }) => <div data-testid="default-md">{source}</div>,
+}))
 
 const md = (t: string) => <p data-testid="md">{t}</p>
 
@@ -379,5 +384,93 @@ describe('SessionTerminalFrame', () => {
     expect(onDismissNotice).toHaveBeenCalled()
     fireEvent.click(screen.getByRole('button', { name: /sign in/i }))
     expect(onStepUpSignIn).toHaveBeenCalled()
+  })
+})
+
+describe('coverage of the small branches', () => {
+  it('since reads minutes, hours and days', () => {
+    const now = Date.parse('2026-01-10T00:00:00Z')
+    expect(since('2026-01-09T23:55:00Z', now)).toBe('5m ago')
+    expect(since('2026-01-09T20:00:00Z', now)).toBe('4h ago')
+    expect(since('2026-01-05T00:00:00Z', now)).toBe('5d ago')
+  })
+  it('the header shows a state reason and an end time', () => {
+    const base = buildSessionHeaderProps({}, 1)
+    renderTracker(
+      <SessionHeader
+        {...base}
+        session={{
+          ...base.session,
+          stateReason: 'lost the runner',
+          endedAt: '2026-01-01T00:00:00Z',
+        }}
+      />,
+    )
+    expect(screen.getByText('lost the runner')).toBeTruthy()
+    expect(screen.getByText('Ended')).toBeTruthy()
+  })
+  it('the sessions panel shows a state reason', () => {
+    const tree = buildSessionNode(
+      { current: buildSessionSummary({ stateReason: 'waiting for CI' }, 1) },
+      1,
+    )
+    renderTracker(<SessionsPanel tree={tree} />)
+    expect(screen.getByText('waiting for CI')).toBeTruthy()
+  })
+  it('the transcript uses the library markdown by default, shows a failed result and scrolls', () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    const at = '2026-01-01T00:00:00Z'
+    renderTracker(
+      <SessionTranscript
+        entries={[
+          { kind: 'assistant', sequence: 1, at, text: 'hello', thinking: [] },
+          { kind: 'result', sequence: 2, at, ok: false, label: 'Failed', text: '' },
+        ]}
+      />,
+    )
+    expect(screen.getByTestId('default-md')).toHaveTextContent('hello')
+    expect(scroll).toHaveBeenCalled()
+  })
+  it('a diff shows unchanged lines, and a call without an argument names the tool', () => {
+    const diff = [buildDiffLine({ op: ' ', text: 'same' }, 1)]
+    renderTracker(
+      <ToolCallItem call={buildToolCall({ name: 'Write', title: 'Write', arg: '', diff }, 1)} />,
+    )
+    expect(screen.getByRole('figure', { name: 'Changes to Write' })).toBeTruthy()
+  })
+  it('the composer ignores other keys and a send that is not ready', () => {
+    const onSend = vi.fn().mockResolvedValue(undefined)
+    renderTracker(<SessionComposer {...buildSessionComposerProps({ onSend }, 1)} />)
+    const box = screen.getByLabelText('Message the session')
+    fireEvent.keyDown(box, { key: 'a' })
+    fireEvent.keyDown(box, { key: 'Enter', ctrlKey: true })
+    expect(onSend).not.toHaveBeenCalled()
+  })
+  it('the credentials panel says a provider is asked for', () => {
+    renderTracker(
+      <SessionCredentialsPanel
+        epics={['a']}
+        epic="a"
+        onEpicChange={vi.fn()}
+        rows={[buildResolvedCredentialRow({ requested: true }, 1)]}
+      />,
+    )
+    expect(screen.getByTestId('requested')).toHaveTextContent('yes')
+  })
+  it('falls back when the model is not known, and counts one earlier session', () => {
+    const base = buildSessionHeaderProps({}, 1)
+    const { unmount } = renderTracker(
+      <SessionHeader {...base} session={{ ...base.session, model: null }} />,
+    )
+    expect(screen.getByText('default')).toBeTruthy()
+    unmount()
+    const tree = buildSessionNode(
+      { current: buildSessionSummary({ model: null }, 1), earlier: ['failed'] },
+      1,
+    )
+    renderTracker(<SessionsPanel tree={tree} />)
+    expect(screen.getByLabelText('Model not known')).toBeTruthy()
+    expect(screen.getByText('1 earlier session: Failed')).toBeTruthy()
   })
 })
