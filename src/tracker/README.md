@@ -7,9 +7,10 @@ The Epic Tracker's own panels and pages. This folder holds the **view models** (
 ## Usage
 
 ```ts
-import { buildStepRef, type StepRefItem } from '@agrippa-io/react-components/tracker'
+import type { StepRefItem } from '@agrippa-io/react-components/tracker'
+// stories and tests in the library: import { buildStepRef } from '../tracker/fixtures' (not published)
 
-const step: StepRefItem = buildStepRef({ status: 'done' })
+const step: StepRefItem = { key: '1.1', title: 'Step', status: 'done' }
 ```
 
 - `types/common.ts`: models shared by several panels (`StatusKey`, `ToneKey`, `StepRefItem`, `StageRefItem`, `TallyModel`).
