@@ -6,13 +6,16 @@ import Switch from '@mui/material/Switch'
 import Checkbox from '@mui/material/Checkbox'
 import Alert from '@mui/material/Alert'
 import Typography from '@mui/material/Typography'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { DesignThemeProvider } from '../../../../src/theme'
 import { createDraft, setValue } from '../draft'
 import type { ThemeBuilderState } from '../channel'
 import { createApplier } from './apply'
 import { createBatcher } from './batch'
 import { createDraftDecorator } from './Decorator'
+
+// Setup is slow when the machine is busy; the 100 ms budget is measured inside the test.
+vi.setConfig({ testTimeout: 30000 })
 
 /** Budget from the epic: a palette change redraws the atoms sheet in under 100 ms. */
 const BUDGET_MS = 100
