@@ -86,3 +86,37 @@ describe('new draft', () => {
     expect(owner.publish).toHaveBeenLastCalledWith(expect.objectContaining({ selectedId: 'ocean' }))
   })
 })
+
+describe('createStore with drafts', () => {
+  const owner = () => ({ publish: vi.fn(), dispose: vi.fn() })
+  const memory = () => {
+    const data = new Map<string, string>()
+    return {
+      getItem: (k: string) => data.get(k) ?? null,
+      setItem: (k: string, v: string) => void data.set(k, v),
+    }
+  }
+
+  it('keeps a changed draft and restores it in the next session', async () => {
+    const { createDrafts } = await import('../drafts')
+    const storage = memory()
+    const drafts = createDrafts(storage)
+    const store = createStore('a', owner(), drafts)
+    store.dispatch(edit('#f00'))
+    expect(drafts.list()).toHaveLength(1)
+    const again = createStore('a', owner(), createDrafts(storage))
+    expect(summarize(again.get()).changed).toBe(1)
+  })
+
+  it('loads a draft without saving it and publishes its id', async () => {
+    const { createDrafts } = await import('../drafts')
+    const { createDraft } = await import('../draft')
+    const drafts = createDrafts(memory())
+    const o = owner()
+    const store = createStore('a', o, drafts)
+    store.dispatch({ type: 'load', draft: createDraft({ id: 'x', name: 'X', base: 'b' }) })
+    expect(drafts.list()).toEqual([])
+    expect(o.publish).toHaveBeenLastCalledWith(expect.objectContaining({ selectedId: 'x' }))
+    expect(store.get().history.past).toEqual([])
+  })
+})

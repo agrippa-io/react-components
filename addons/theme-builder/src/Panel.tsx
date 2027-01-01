@@ -12,7 +12,10 @@ import { PaletteEditor } from './editors/palette'
 import { typographyTab } from './typography'
 import { NewThemeDialog } from './newtheme'
 import type { NewThemeContext } from './newtheme'
-import { summarize } from './store'
+import { DraftsList } from './drafts'
+import type { DraftRecord, Drafts } from './drafts'
+import { createDraft } from './draft'
+import { DRAFT_ID, summarize } from './store'
 import type { Store } from './store'
 
 /** What an editor tab receives: the draft being edited and a way to change it. */
@@ -73,16 +76,28 @@ export interface PanelProps {
   openStory?: (storyId: string) => void
   /** Registry access for "New from…". Without it the button is not shown. */
   newTheme?: NewThemeContext
+  /** The drafts kept in this browser. Without it the drafts list is not shown. */
+  drafts?: Drafts
 }
 
 /** The Theme panel: base theme, mode, undo, redo, reset, changed-values count and the editor tabs. */
-export const Panel = ({ store, bases, tabs = defaultTabs, openStory, newTheme }: PanelProps) => {
+export const Panel = ({
+  store,
+  bases,
+  tabs = defaultTabs,
+  openStory,
+  newTheme,
+  drafts,
+}: PanelProps) => {
   const state = useSyncExternalStore(store.subscribe, store.get)
   const [active, setActive] = useState(tabs[0]?.id)
   const [creating, setCreating] = useState(false)
   const [focus, setFocus] = useState<Path | undefined>()
   const { history, mode } = state
   const { changed, canUndo, canRedo } = summarize(state)
+  const [records, setRecords] = useState<DraftRecord[]>([])
+  const [listOpen, setListOpen] = useState(false)
+  const refresh = () => setRecords(drafts!.list())
   const current = tabs.find((t) => t.id === active) ?? tabs[0]
   const draft = history.present
 
@@ -143,6 +158,18 @@ export const Panel = ({ store, bases, tabs = defaultTabs, openStory, newTheme }:
             ))}
           </div>
         )}
+        {drafts && (
+          <button
+            type="button"
+            aria-expanded={listOpen}
+            onClick={() => {
+              refresh()
+              setListOpen(!listOpen)
+            }}
+          >
+            Drafts
+          </button>
+        )}
         <span data-testid="theme-builder-count">
           {changed} changed {changed === 1 ? 'value' : 'values'}
         </span>
@@ -158,6 +185,38 @@ export const Panel = ({ store, bases, tabs = defaultTabs, openStory, newTheme }:
           }}
           onCancel={() => setCreating(false)}
         />
+      )}
+      {drafts && listOpen && (
+        <div style={{ padding: '0 16px' }}>
+          <DraftsList
+            records={records}
+            currentId={draft.id}
+            onOpen={(id) => {
+              const found = drafts.get(id)
+              if (found) store.dispatch({ type: 'load', draft: found.draft })
+              refresh()
+            }}
+            onDuplicate={(id) => {
+              drafts.duplicate(id)
+              refresh()
+            }}
+            onRename={(id, name) => {
+              if (id === draft.id && name.trim()) {
+                store.dispatch({ type: 'edit', edit: (d) => ({ ...d, name: name.trim() }) })
+              } else drafts.rename(id, name)
+              refresh()
+            }}
+            onDelete={(id) => {
+              drafts.remove(id)
+              if (id === draft.id)
+                store.dispatch({
+                  type: 'load',
+                  draft: createDraft({ id: DRAFT_ID, name: 'Draft', base: draft.base }),
+                })
+              refresh()
+            }}
+          />
+        </div>
       )}
       <div
         role="tablist"

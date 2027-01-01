@@ -5,6 +5,7 @@ import { connectOwner } from './channel'
 import type { ChannelLike } from './channel'
 import type { NewThemeContext } from './newtheme'
 import { Panel } from './Panel'
+import { createDrafts } from './drafts'
 import { createStore } from './store'
 import { Tool, type PanelApi } from './Tool'
 
@@ -23,7 +24,8 @@ interface Registry {
 export const registerThemeBuilder = (registry: Registry) => {
   registry.register(ADDON_ID, (api) => {
     const bases = registry.bases()
-    const store = createStore(bases[0], connectOwner(registry.channel))
+    const drafts = createDrafts(window.localStorage)
+    const store = createStore(bases[0], connectOwner(registry.channel), drafts)
     registry.add(PANEL_ID, {
       type: types.PANEL,
       title: PANEL_TITLE,
@@ -33,6 +35,7 @@ export const registerThemeBuilder = (registry: Registry) => {
             store={store}
             bases={bases}
             newTheme={registry.newTheme?.()}
+            drafts={drafts}
             openStory={(id) => api.selectStory?.(id)}
           />
         ) : null,
