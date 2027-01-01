@@ -57,6 +57,8 @@ const theme = getDesignTheme('dev-portal', 'dark') // a MUI theme with theme.tok
 | `DesignThemeProvider` | `theme` (id, default `agrippa`), `mode` (`light`, `dark`, `system`, default `system`, follows the OS live), `baseline` (CssBaseline, default on) |
 | `designFonts` | The font families loaded |
 
+**Try a draft in an app (theme-builder-1 D12).** In an app started locally (`process.env.NODE_ENV !== 'production'`), `DesignThemeProvider` also reads `?designTheme=<payload>`, the same payload the Storybook addon's share link carries after `#theme-draft=`. The draft is registered as `draft-<id>` (never over a theme the app registered) and used instead of `theme`. The loader (`provider/devDraft.ts`) is a dynamic import behind that check, so a production bundle of an app drops it and ignores the parameter; `provider/devOnly.test.ts` bundles an app entry in both modes to prove it.
+
 ## Tests
 
 `theme.test.ts`: mode resolution with and without `matchMedia`/`window`, theme

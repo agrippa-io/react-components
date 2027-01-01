@@ -154,6 +154,7 @@ export default defineConfig({
         'src/**/*.story.{ts,tsx}',
         'src/**/*.stories.{ts,tsx}',
         'src/**/storybook/**',
+        'src/**/fixture/**',
         'src/**/@types/**',
         'src/**/*.d.ts',
         'src/**/types.ts',

@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import { useTheme } from '@mui/material/styles'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
@@ -54,5 +54,60 @@ describe('DesignThemeProvider', () => {
       </DesignThemeProvider>,
     )
     expect(container.textContent).toMatch(/^light:/)
+  })
+
+  describe('?designTheme= (theme-builder-1 D12)', () => {
+    const payload = async () => {
+      const stream = new CompressionStream('deflate-raw')
+      const w = stream.writable.getWriter()
+      const draft = {
+        id: 'probe-draft',
+        name: 'Probe',
+        base: 'agrippa',
+        patch: { light: { mui: { palette: { primary: { main: '#123456' } } } }, dark: {} },
+        linked: [],
+      }
+      void w.write(new TextEncoder().encode(JSON.stringify(draft))).then(() => w.close())
+      const bytes = new Uint8Array(await new Response(stream.readable).arrayBuffer())
+      let bin = ''
+      for (const b of bytes) bin += String.fromCharCode(b)
+      return btoa(bin).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '')
+    }
+    afterEach(() => {
+      window.history.replaceState(null, '', '/')
+      vi.unstubAllEnvs()
+    })
+
+    it('uses the draft in dev mode', async () => {
+      window.history.replaceState(null, '', `/?designTheme=${await payload()}`)
+      render(
+        <DesignThemeProvider mode="light">
+          <Probe />
+        </DesignThemeProvider>,
+      )
+      await waitFor(() => expect(screen.getByTestId('p').textContent).toContain('#123456'))
+    })
+
+    it('ignores the parameter in production', async () => {
+      vi.stubEnv('NODE_ENV', 'production')
+      window.history.replaceState(null, '', `/?designTheme=${await payload()}`)
+      render(
+        <DesignThemeProvider mode="light">
+          <Probe />
+        </DesignThemeProvider>,
+      )
+      await new Promise((r) => setTimeout(r, 50))
+      expect(screen.getByTestId('p').textContent).not.toContain('#123456')
+    })
+
+    it('does not set state after unmount', async () => {
+      window.history.replaceState(null, '', `/?designTheme=${await payload()}`)
+      render(
+        <DesignThemeProvider mode="light">
+          <Probe />
+        </DesignThemeProvider>,
+      ).unmount()
+      await new Promise((r) => setTimeout(r, 50))
+    })
   })
 })
