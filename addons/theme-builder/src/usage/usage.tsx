@@ -8,6 +8,15 @@ export interface TokenUsage {
   usage: Record<string, string[]>
   /** Files that read the theme by a computed path: they may use any key. */
   dynamic: string[]
+  /** Literal colours, font sizes and radii per file (step 3.6). */
+  literals: Record<string, LiteralCount>
+}
+
+/** How many literals of each kind a file holds. */
+export interface LiteralCount {
+  colors: number
+  fontSizes: number
+  radii: number
 }
 
 /** The theme key of a draft path: `['mui', 'palette', 'primary', 'main']` is `palette.primary.main`. */

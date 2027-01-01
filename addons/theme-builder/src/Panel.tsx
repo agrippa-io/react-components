@@ -3,6 +3,7 @@ import { styled } from 'storybook/theming'
 import type { Draft, Mode, Path } from './draft'
 import { contrastTab } from './contrast'
 import { componentsTab } from './components'
+import { literalsTab } from './literals'
 import { RawJson } from './raw'
 import { shapeTab } from './shape'
 import { tokensTab } from './tokens'
@@ -40,6 +41,7 @@ export const defaultTabs: EditorTab[] = [
   componentsTab,
   { id: 'json', title: 'Raw JSON', render: (props) => <RawJson {...props} /> },
   contrastTab,
+  literalsTab,
 ]
 
 const Frame = styled.div(({ theme }) => ({
