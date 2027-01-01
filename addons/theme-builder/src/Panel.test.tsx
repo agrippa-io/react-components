@@ -104,6 +104,11 @@ describe('Panel', () => {
     expect(screen.getByTestId('palette-editor')).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: 'Typography' }))
     expect(screen.getByTestId('theme-builder-typography')).toBeTruthy()
+    // Every tab draws, whether it is an editor or still a placeholder.
+    for (const t of defaultTabs) {
+      fireEvent.click(screen.getByRole('tab', { name: t.title }))
+      expect(screen.getByRole('tabpanel').childNodes.length).toBeGreaterThan(0)
+    }
   })
 
   it('draws an empty body with no tabs', () => {
