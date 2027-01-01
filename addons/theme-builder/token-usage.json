@@ -118,5 +118,152 @@
     "src/components/atoms/EnvironmentChip/EnvironmentChip.tsx",
     "src/components/atoms/TonePill/tone.ts",
     "src/components/molecules/Usage/UsageDonut/UsageDonut.tsx"
-  ]
+  ],
+  "literals": {
+    "src/components/atoms/CheckBadge/CheckBadge.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/components/atoms/CountBadge/CountBadge.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/components/atoms/DeniedNote/DeniedNote.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/components/atoms/InlineCode/InlineCode.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/components/atoms/OAuthProviderIcon/OAuthProviderIcon.tsx": {
+      "colors": 8,
+      "fontSizes": 0,
+      "radii": 0
+    },
+    "src/components/atoms/SourceChip/SourceChip.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/components/atoms/TonePill/TonePill.tsx": {
+      "colors": 0,
+      "fontSizes": 2,
+      "radii": 2
+    },
+    "src/components/atoms/UserAvatar/UserAvatar.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/components/molecules/Chat/Composer/Composer.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
+    },
+    "src/components/molecules/Chat/ConversationList/ConversationList.tsx": {
+      "colors": 0,
+      "fontSizes": 3,
+      "radii": 2
+    },
+    "src/components/molecules/Chat/MessageList/MessageItem.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/components/molecules/Chat/MessageList/MessageList.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
+    },
+    "src/components/molecules/CopyableCode/CopyableCode.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/components/molecules/DiffView/DiffView.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/components/molecules/EmptyState/EmptyState.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/components/molecules/MarkdownBlock/MarkdownBlock.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/components/molecules/MarkdownView/MarkdownView.tsx": {
+      "colors": 0,
+      "fontSizes": 4,
+      "radii": 2
+    },
+    "src/components/molecules/Mermaid/Mermaid.tsx": {
+      "colors": 0,
+      "fontSizes": 2,
+      "radii": 1
+    },
+    "src/components/molecules/NavLink/NavLink.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
+    },
+    "src/components/molecules/NavSection/NavSection.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
+    },
+    "src/components/molecules/ProgressFigure/ProgressFigure.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/components/molecules/SectionPanel/SectionPanel.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/components/molecules/Usage/QuotaBar/QuotaBar.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
+    },
+    "src/components/molecules/Usage/UsageChart/UsageChart.tsx": {
+      "colors": 9,
+      "fontSizes": 2,
+      "radii": 2
+    },
+    "src/components/molecules/Usage/UsageTile/UsageTile.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/components/organisms/DataTable/DataTable.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
+    },
+    "src/components/organisms/ErrorBoundary/ErrorFallback.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/components/organisms/ReactHookFormStatePane/components/FormStateTable.tsx": {
+      "colors": 1,
+      "fontSizes": 0,
+      "radii": 0
+    },
+    "src/components/templates/email/EmailSignupWelcome/EmailSignupWelcome.tsx": {
+      "colors": 7,
+      "fontSizes": 3,
+      "radii": 1
+    }
+  }
 }
