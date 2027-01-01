@@ -1,6 +1,6 @@
 import React from 'react'
 import map from '../../token-usage.json'
-import type { EditorProps, EditorTab } from '../Panel'
+import type { EditorTab } from '../Panel'
 import { componentName } from '../usage'
 import type { LiteralCount, TokenUsage } from '../usage'
 
@@ -67,5 +67,5 @@ export const LiteralsView = ({ data = map as TokenUsage }: { data?: TokenUsage }
 export const literalsTab: EditorTab = {
   id: 'literals',
   title: 'Literals',
-  render: (_props: EditorProps) => <LiteralsView />,
+  render: () => <LiteralsView />,
 }

@@ -45,7 +45,12 @@ describe('UsedBy', () => {
   })
 
   it('says so when nothing reads it, and omits the dynamic note when there is none', () => {
-    render(<UsedBy path={['mui', 'palette', 'info', 'main']} data={{ usage: {}, dynamic: [], literals: {} }} />)
+    render(
+      <UsedBy
+        path={['mui', 'palette', 'info', 'main']}
+        data={{ usage: {}, dynamic: [], literals: {} }}
+      />,
+    )
     expect(screen.getByText('Used by (0)')).toBeTruthy()
     expect(screen.getByText(/No component reads palette.info.main/)).toBeTruthy()
     expect(screen.queryByText(/computed path/)).toBeNull()
