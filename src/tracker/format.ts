@@ -43,3 +43,14 @@ export function proposalProgressPercent(progress: ProposalProgressModel | null):
   const share = Math.min(1, progress.done / progress.total)
   return Math.round(progress.phase === 'scanning' ? share * 50 : 50 + share * 50)
 }
+
+/** 45 → "45m", 200 → "3h 20m", 3000 → "2d 2h" (24 h days of agent time). */
+export function formatMinutes(minutes: number): string {
+  if (minutes <= 0) return '0m'
+  const d = Math.floor(minutes / 1440)
+  const h = Math.floor((minutes % 1440) / 60)
+  const m = minutes % 60
+  if (d) return h ? `${d}d ${h}h` : `${d}d`
+  if (h) return m ? `${h}h ${m}m` : `${h}h`
+  return `${m}m`
+}
