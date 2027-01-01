@@ -6,6 +6,7 @@ import '@fontsource/material-icons'
 
 import React from 'react'
 import Box from '@mui/material/Box'
+import { draftDecorator } from '../addons/theme-builder/preview'
 import { DesignSystemProvider } from '../src/provider'
 import { DesignThemeProvider } from '../src/theme'
 import {
@@ -106,7 +107,8 @@ const preview = {
     },
   },
 
-  decorators: [withDesignSystem],
+  // The first decorator is the innermost: the draft's theme must sit inside the selector's, so it wins.
+  decorators: [draftDecorator, withDesignSystem],
 
   globalTypes: {
     theme: {
