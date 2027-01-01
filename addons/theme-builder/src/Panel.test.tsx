@@ -98,12 +98,12 @@ describe('Panel', () => {
     expect(store.get().history.present.patch.dark).toEqual({ mui: { shape: { borderRadius: 4 } } })
   })
 
-  it('lists the placeholder tabs of the editors by default', () => {
+  it('lists the tabs of the editors by default, typography a real editor', () => {
     setup()
     expect(screen.getAllByRole('tab')).toHaveLength(defaultTabs.length)
     expect(screen.getByTestId('palette-editor')).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: 'Typography' }))
-    expect(screen.getByTestId('theme-builder-placeholder').textContent).toContain('typography')
+    expect(screen.getByTestId('theme-builder-typography')).toBeTruthy()
   })
 
   it('draws an empty body with no tabs', () => {
