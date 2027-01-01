@@ -7,7 +7,8 @@
       "src/components/atoms/InlineCode/InlineCode.tsx",
       "src/components/molecules/Chat/MessageList/MessageItem.tsx",
       "src/components/molecules/MarkdownView/MarkdownView.tsx",
-      "src/components/molecules/ScoreBar/ScoreBar.tsx"
+      "src/components/molecules/ScoreBar/ScoreBar.tsx",
+      "src/tracker/molecules/EpicPriorityList/EpicPriorityList.tsx"
     ],
     "palette.action.selected": [
       "src/components/organisms/DataTable/DataTable.tsx"
@@ -21,7 +22,8 @@
       "src/components/templates/AuthTemplate/AuthTemplate.tsx"
     ],
     "palette.background.paper": [
-      "src/components/molecules/Chat/ConversationList/ConversationList.tsx"
+      "src/components/molecules/Chat/ConversationList/ConversationList.tsx",
+      "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx"
     ],
     "palette.divider": [
       "src/components/molecules/CopyableCode/CopyableCode.tsx",
@@ -32,6 +34,8 @@
       "src/components/organisms/TopBar/TopBar.tsx",
       "src/components/templates/AppShellTemplate/AppShellTemplate.tsx",
       "src/components/templates/TabbedPageTemplate/TabbedPageTemplate.tsx",
+      "src/tracker/molecules/EpicPriorityList/EpicPriorityList.tsx",
+      "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
       "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx"
     ],
     "palette.error": [
@@ -43,6 +47,7 @@
       "src/components/molecules/SavedViewsMenu/SavedViewsMenu.tsx",
       "src/components/molecules/Usage/UsageTile/UsageTile.tsx",
       "src/tracker/molecules/EpicPlayButton/EpicPlayButton.tsx",
+      "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
       "src/tracker/molecules/ProposalCard/ProposalCard.tsx"
     ],
     "palette.error.light": [
@@ -108,9 +113,13 @@
       "src/components/templates/AuthTemplate/AuthTemplate.tsx",
       "src/tracker/molecules/EpicCard/EpicCard.tsx",
       "src/tracker/molecules/EpicFilters/EpicFilters.tsx",
+      "src/tracker/molecules/EpicPriorityList/EpicPriorityList.tsx",
+      "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
       "src/tracker/molecules/ProposalCard/ProposalCard.tsx",
       "src/tracker/molecules/RecommendationCard/RecommendationCard.tsx",
       "src/tracker/molecules/SettingRow/SettingRow.tsx",
+      "src/tracker/molecules/StageRefList/StageRefList.tsx",
+      "src/tracker/molecules/StepRefList/StepRefList.tsx",
       "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx"
     ],
     "palette.warning": [
@@ -118,6 +127,7 @@
     ],
     "palette.warning.main": [
       "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx",
+      "src/tracker/molecules/EpicPriorityList/EpicPriorityList.tsx",
       "src/tracker/molecules/PhaseCard/PhaseCard.tsx"
     ],
     "tokens.environment": [
@@ -292,6 +302,16 @@
       "fontSizes": 0,
       "radii": 2
     },
+    "src/tracker/molecules/EpicPriorityList/EpicPriorityList.tsx": {
+      "colors": 0,
+      "fontSizes": 7,
+      "radii": 1
+    },
+    "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx": {
+      "colors": 0,
+      "fontSizes": 4,
+      "radii": 1
+    },
     "src/tracker/molecules/PhaseCard/PhaseCard.tsx": {
       "colors": 0,
       "fontSizes": 1,
@@ -308,6 +328,16 @@
       "radii": 0
     },
     "src/tracker/molecules/SettingRow/SettingRow.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/tracker/molecules/StageRefList/StageRefList.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/tracker/molecules/StepRefList/StepRefList.tsx": {
       "colors": 0,
       "fontSizes": 1,
       "radii": 0
