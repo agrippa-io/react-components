@@ -43,6 +43,7 @@ const Pane = ({
 export const Compare = ({ mode, baseId, draftId, themeMode, Story }: Props) => {
   const [percent, setPercent] = React.useState(50)
   const box = React.useRef<HTMLDivElement>(null)
+  const dragging = React.useRef(false)
 
   if (mode === 'side') {
     return (
@@ -78,10 +79,14 @@ export const Compare = ({ mode, baseId, draftId, themeMode, Story }: Props) => {
         data-testid="compare-divider"
         onPointerDown={(e: React.PointerEvent<HTMLElement>) => {
           e.currentTarget.setPointerCapture?.(e.pointerId)
+          dragging.current = true
           move(e.clientX)
         }}
+        onPointerUp={() => {
+          dragging.current = false
+        }}
         onPointerMove={(e: React.PointerEvent<HTMLElement>) => {
-          if (e.buttons === 1) move(e.clientX)
+          if (dragging.current) move(e.clientX)
         }}
         onKeyDown={(e: React.KeyboardEvent) => {
           if (e.key === 'ArrowLeft') setPercent((p) => clampPercent(p - 5))
