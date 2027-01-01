@@ -79,5 +79,7 @@ describe('TypographyView', () => {
 
   it('is a tab with the typography id', () => {
     expect(typographyTab.id).toBe('typography')
+    render(<>{typographyTab.render({ draft: start(), mode: 'light', edit: vi.fn() })}</>)
+    expect(screen.getByTestId('theme-builder-typography')).toBeInTheDocument()
   })
 })

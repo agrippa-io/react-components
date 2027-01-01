@@ -135,7 +135,7 @@ export const SelectField = (props: FieldProps & { options: string[]; parse?: 'nu
     <FieldFrame {...props}>
       <select
         aria-label={label}
-        value={String(fieldState(props).value ?? '')}
+        value={String(fieldState(props).value)}
         onChange={(e) =>
           writeField(props, parse === 'number' ? Number(e.target.value) : e.target.value)
         }
