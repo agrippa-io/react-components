@@ -49,6 +49,10 @@ describe('Compare', () => {
     expect(divider.getAttribute('aria-valuenow')).toBe('45')
     // jsdom boxes are 0 wide: a pointer resets to the middle, and must not throw
     fireEvent.pointerDown(divider, { clientX: 10, pointerId: 1 })
+    const capture = vi.fn()
+    divider.setPointerCapture = capture
+    fireEvent.pointerDown(divider, { clientX: 10, pointerId: 1 })
+    expect(capture).toHaveBeenCalled()
     fireEvent.pointerMove(divider, { clientX: 20, buttons: 1 })
     fireEvent.pointerMove(divider, { clientX: 20, buttons: 0 })
     expect(divider.getAttribute('aria-valuenow')).toBe('50')
@@ -72,6 +76,11 @@ describe('draft decorator with compare', () => {
     const { unmount } = render(deco(Story, { globals: { themeCompare: 'side' } } as never))
     expect(screen.getAllByText('story')).toHaveLength(2)
     unmount()
+    const again = render(
+      deco(Story, { globals: { themeCompare: 'slider', mode: 'dark' } } as never),
+    )
+    expect(screen.getByTestId('compare-divider')).toBeTruthy()
+    again.unmount()
     render(deco(Story, { globals: { themeCompare: 'off' } } as never))
     expect(screen.getAllByText('story')).toHaveLength(1)
   })

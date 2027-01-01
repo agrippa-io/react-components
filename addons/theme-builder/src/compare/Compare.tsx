@@ -54,8 +54,8 @@ export const Compare = ({ mode, baseId, draftId, themeMode, Story }: Props) => {
   }
 
   const move = (clientX: number) => {
-    const rect = box.current?.getBoundingClientRect()
-    if (rect) setPercent(percentAt(clientX, rect.left, rect.width))
+    const rect = (box.current as HTMLDivElement).getBoundingClientRect()
+    setPercent(percentAt(clientX, rect.left, rect.width))
   }
 
   return (

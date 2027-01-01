@@ -24,12 +24,11 @@ export const createDraftDecorator =
     // story. Reading the registry on every render picks the new build up with no remount.
     const mode = resolveThemeMode(context.globals?.mode ?? 'light', systemPrefersDark())
     const compare = resolveCompare(context.globals?.[COMPARE_GLOBAL])
-    const base = getState().draft?.base
-    if (compare !== 'off' && base) {
+    if (compare !== 'off') {
       return (
         <Compare
           mode={compare}
-          baseId={base}
+          baseId={(getState().draft as { base: string }).base}
           draftId={id}
           themeMode={context.globals?.mode ?? 'light'}
           Story={Story}
