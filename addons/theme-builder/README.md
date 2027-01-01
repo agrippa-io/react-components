@@ -142,3 +142,12 @@ The toolbar's **Compare** switch (`themeCompare` global, `src/compare/`) draws t
 ## New theme
 
 The panel's **New from…** button (`src/newtheme`) picks a base, asks for a name and an id that is not yet in the registry (`^[a-z][a-z0-9-]*$`), and replaces the draft with a new one: empty and extending the base, or a full copy (every value of the base, its `extends` chain merged in, in the patch). The previous draft and its undo history are dropped.
+
+## Save to repo (theme-builder-1 4.5)
+
+`server.js` is loaded by `preset.js` through `experimental_serverChannel`, so it exists in `storybook dev` only. The panel shows **Save to repo** when the manager runs with `CONFIG_TYPE === 'DEVELOPMENT'` (`registerThemeBuilder({ serverPresent })`); a static build hides it.
+
+- The manager emits `agrippa/theme-builder/save` `{ requestId, definition, confirm }`; the server answers `agrippa/theme-builder/saved` with the same `requestId`: `{ ok, file, created, diff }`, `{ ok: false, error }` or `{ ok: false, confirm: { apps } }`.
+- The server accepts only an id matching `^[a-z][a-z0-9-]*$`, checks the file stays inside `src/themes/`, validates with `parseThemeDefinition` (built from the TypeScript source with esbuild) and writes `src/themes/<id>.json` with two-space formatting. The panel shows the file and a git summary (`new file`, or `git diff --shortstat`).
+- `agrippa`, `dev-portal` and `epic-tracker` need a confirmation that names the apps using them.
+- The registry loads every file of `src/themes` (`src/theme/registry/files.ts`); see `src/themes/README.md`.

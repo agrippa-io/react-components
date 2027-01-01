@@ -14,8 +14,10 @@ import { NewThemeDialog } from './newtheme'
 import type { NewThemeContext } from './newtheme'
 import { DraftsList } from './drafts'
 import type { DraftRecord, Drafts } from './drafts'
-import { createDraft } from './draft'
+import { createDraft, resolveDraft } from './draft'
 import { DRAFT_ID, summarize } from './store'
+import { SaveToRepo } from './save'
+import type { Saver } from './save'
 import type { Store } from './store'
 
 /** What an editor tab receives: the draft being edited and a way to change it. */
@@ -78,6 +80,8 @@ export interface PanelProps {
   newTheme?: NewThemeContext
   /** The drafts kept in this browser. Without it the drafts list is not shown. */
   drafts?: Drafts
+  /** Writes the theme to the repo over the server channel. Without it (a static Storybook) the button is not shown. */
+  save?: Saver
 }
 
 /** The Theme panel: base theme, mode, undo, redo, reset, changed-values count and the editor tabs. */
@@ -88,6 +92,7 @@ export const Panel = ({
   openStory,
   newTheme,
   drafts,
+  save,
 }: PanelProps) => {
   const state = useSyncExternalStore(store.subscribe, store.get)
   const [active, setActive] = useState(tabs[0]?.id)
@@ -148,6 +153,7 @@ export const Panel = ({
             New from…
           </button>
         )}
+        {save && <SaveToRepo definition={resolveDraft(draft)} save={save} />}
         {openStory && (
           <div role="group" aria-label="Sheets">
             Sheets:{' '}

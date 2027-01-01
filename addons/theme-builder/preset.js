@@ -7,3 +7,9 @@ const entry = (file) => fileURLToPath(new URL(file, import.meta.url))
 export const managerEntries = (entries = []) => [...entries, entry('./manager.tsx')]
 
 export const previewAnnotations = (entries = []) => [...entries, entry('./preview.ts')]
+
+// Dev only: a static build never calls this hook, so the deployed Storybook cannot write anywhere.
+export const experimental_serverChannel = async (channel) => {
+  const { attachSave } = await import('./server.js')
+  return attachSave(channel)
+}

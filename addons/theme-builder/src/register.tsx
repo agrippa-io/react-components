@@ -4,6 +4,7 @@ import { ADDON_ID, PANEL_ID, PANEL_TITLE, TOOL_ID } from './constants'
 import { connectOwner } from './channel'
 import type { ChannelLike } from './channel'
 import type { NewThemeContext } from './newtheme'
+import { createSaver } from './save'
 import { Panel } from './Panel'
 import { createDrafts } from './drafts'
 import { createStore } from './store'
@@ -18,6 +19,8 @@ interface Registry {
   bases: () => string[]
   /** Registry access for "New from…". */
   newTheme?: () => NewThemeContext
+  /** True when Storybook runs its dev server (the server channel exists); false for a static build. */
+  serverPresent?: boolean
 }
 
 /** Registers the Theme panel and the toolbar tool that opens it. */
@@ -36,6 +39,7 @@ export const registerThemeBuilder = (registry: Registry) => {
             bases={bases}
             newTheme={registry.newTheme?.()}
             drafts={drafts}
+            save={registry.serverPresent ? createSaver(registry.channel) : undefined}
             openStory={(id) => api.selectStory?.(id)}
           />
         ) : null,
