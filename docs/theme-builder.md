@@ -64,7 +64,7 @@ Pick what fits:
 | **Export JSON** | Downloads `<id>.json`, the same definition. A developer drops it in `src/themes/`. **Import JSON** loads such a file back as a draft. | Anyone |
 | **Export TypeScript** | Downloads a `.ts` file with the definition and `createDesignTheme` calls, for use outside the platform. | An app that does not use the registry |
 
-The registry loads every file in `src/themes/`, so a saved theme appears in the Theme menu, the **Themes** pages and the **All themes** grid with no code change. An app shows it with `<DesignThemeProvider theme="<id>">`. To try a draft in a running app in development, add `?designTheme=<id>` to its address (ignored in production builds).
+The registry loads every file in `src/themes/`, so a saved theme appears in the Theme menu, the **Themes** pages and the **All themes** grid with no code change. An app shows it with `<DesignThemeProvider theme="<id>">`. To try a draft in a running app in development, add `?designTheme=<payload>` to its address, where the payload is the value after `#theme-draft=` in the **Share** link (the epic tracker and the dev portal both accept it; ignored in production builds).
 
 What to tell the developer: the theme id, the file, and which app should use it. The rest is in [`themes.md`](themes.md).
 
