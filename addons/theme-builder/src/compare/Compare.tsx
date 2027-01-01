@@ -3,8 +3,8 @@ import Box from '@mui/material/Box'
 import { ThemeProvider } from '@mui/material/styles'
 import { getDesignTheme, resolveThemeMode, systemPrefersDark } from '../../../../src/theme'
 import type { ThemeMode } from '../../../../src/theme'
-import { afterClip, clampPercent, percentAt } from './compare'
-import type { CompareMode } from './compare'
+import { afterClip, clampPercent, percentAt } from './helpers'
+import type { CompareMode } from './helpers'
 
 interface Props {
   mode: Exclude<CompareMode, 'off'>

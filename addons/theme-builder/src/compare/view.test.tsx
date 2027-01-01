@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
-import { afterClip, clampPercent, compareToolbarItems, percentAt, resolveCompare } from './compare'
+import { afterClip, clampPercent, compareToolbarItems, percentAt, resolveCompare } from './helpers'
 import { Compare } from './Compare'
 import { createDraftDecorator } from '../apply/Decorator'
 import { createApplier } from '../apply/apply'
