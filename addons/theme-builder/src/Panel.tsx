@@ -7,6 +7,7 @@ import { literalsTab } from './literals'
 import { RawJson } from './raw'
 import { shapeTab } from './shape'
 import { tokensTab } from './tokens'
+import { TransferBar } from './transfer'
 import { SHEETS } from './constants'
 import { PaletteEditor } from './editors/palette'
 import { typographyTab } from './typography'
@@ -154,6 +155,11 @@ export const Panel = ({
           </button>
         )}
         {save && <SaveToRepo definition={resolveDraft(draft)} save={save} />}
+        <TransferBar
+          draft={draft}
+          bases={bases}
+          load={(next) => store.dispatch({ type: 'edit', edit: () => next })}
+        />
         {openStory && (
           <div role="group" aria-label="Sheets">
             Sheets:{' '}
