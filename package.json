@@ -232,6 +232,7 @@
     "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && yarn -s docs:check --warn && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn size && yarn build:storybook && yarn test:addon --no-build && yarn test:visual --no-build",
     "size": "size-limit",
     "test:addon": "node scripts/test-addon.mjs",
+    "docs:screenshots": "node scripts/guide-screenshots.mjs",
     "test:visual": "node scripts/test-visual.mjs",
     "test:visual:update": "node scripts/test-visual.mjs --update",
     "token-usage": "node scripts/token-usage.mjs",
