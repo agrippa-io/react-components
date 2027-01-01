@@ -40,10 +40,9 @@ const tab = (id: string, title: string): EditorTab => ({ id, title, render: plac
 /** The tabs of epic decision D5, empty until slice 02 replaces each `render`. */
 export const defaultTabs: EditorTab[] = [
   { id: 'palette', title: 'Palette', render: (props) => <PaletteEditor {...props} /> },
+  typographyTab,
   shapeTab,
-  typographyTab,
   tokensTab,
-  typographyTab,
   componentsTab,
   { id: 'json', title: 'Raw JSON', render: (props) => <RawJson {...props} /> },
   contrastTab,
