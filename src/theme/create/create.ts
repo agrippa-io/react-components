@@ -40,6 +40,39 @@ export const mergeDeep = <T>(base: T, over: unknown): T => {
   return out as T
 }
 
+const REFERENCE = /^\{\s*([\w.]+(?:\(\s*-?[\d.]+\s*\))?)\s*\}$/
+
+/** The value a reference names in `theme` (`palette.primary.main`, `spacing(2)`), or undefined when it names nothing. */
+const lookupReference = (theme: Theme, ref: string): string | number | undefined => {
+  const call = /^spacing\(\s*(-?[\d.]+)\s*\)$/.exec(ref)
+  if (call) return theme.spacing(Number(call[1]))
+  let node: unknown = theme
+  for (const part of ref.split('.')) {
+    if (!isPlainObject(node) || !(part in node)) return undefined
+    node = node[part]
+  }
+  return typeof node === 'string' || typeof node === 'number' ? node : undefined
+}
+
+/**
+ * Replace every string that is exactly `{palette.primary.main}` or `{spacing(2)}` with the theme's
+ * value. JSON cannot hold a `styleOverrides` callback; this is the stored form of one. An unknown
+ * reference is left as written.
+ */
+export const resolveReferences = <T>(value: T, theme: Theme): T => {
+  if (typeof value === 'string') {
+    const ref = REFERENCE.exec(value)
+    return ((ref && lookupReference(theme, ref[1])) ?? value) as T
+  }
+  if (Array.isArray(value)) return value.map((v) => resolveReferences(v, theme)) as T
+  if (isPlainObject(value)) {
+    return Object.fromEntries(
+      Object.entries(value).map(([k, v]) => [k, resolveReferences(v, theme)]),
+    ) as T
+  }
+  return value
+}
+
 /** The definitions from the root of the `extends` chain to `definition`; throws on a cycle or an unknown id. */
 const chainOf = (
   definition: ThemeDefinition,
@@ -86,6 +119,7 @@ export const createDesignTheme = (
     ...resolved.mui,
     palette: { ...resolved.mui?.palette, mode },
   })
+  if (theme.components) theme.components = resolveReferences(theme.components, theme)
   // Set after createTheme, which deep-clones unknown keys: tokens and report stay one object.
   theme.tokens = tokens
   theme.report = tokens

@@ -62,9 +62,10 @@ Pick what fits:
 |---|---|---|
 | **Save to repo** | Button in `yarn start` only. Writes `src/themes/<id>.json` after checking it is valid, and shows the file and the git change. `agrippa`, `dev-portal` and `epic-tracker` ask you to confirm first, naming the apps that use them. Commit the file in a pull request. | A developer on the repo, or you, if you work in it |
 | **Export JSON** | Downloads `<id>.json`, the same definition. A developer drops it in `src/themes/`. **Import JSON** loads such a file back as a draft. | Anyone |
+| **Export W3C tokens** / **Export Figma variables** | Downloads `<id>.tokens.json` (W3C design tokens, a `light` and a `dark` set) or `<id>.figma.json` (one Figma variable collection with a light and a dark mode). Palette, typography, shape, spacing and the token groups are included; component overrides are not. **Import tokens** reads either file back onto the draft (one undo step). | A designer working in Figma or a token tool |
 | **Export TypeScript** | Downloads a `.ts` file with the definition and `createDesignTheme` calls, for use outside the platform. | An app that does not use the registry |
 
-The registry loads every file in `src/themes/`, so a saved theme appears in the Theme menu, the **Themes** pages and the **All themes** grid with no code change. An app shows it with `<DesignThemeProvider theme="<id>">`. To try a draft in a running app in development, add `?designTheme=<id>` to its address (ignored in production builds).
+The registry loads every file in `src/themes/`, so a saved theme appears in the Theme menu, the **Themes** pages and the **All themes** grid with no code change. An app shows it with `<DesignThemeProvider theme="<id>">`. To try a draft in a running app in development, add `?designTheme=<payload>` to its address, where the payload is the value after `#theme-draft=` in the **Share** link (the epic tracker and the dev portal both accept it; ignored in production builds).
 
 What to tell the developer: the theme id, the file, and which app should use it. The rest is in [`themes.md`](themes.md).
 

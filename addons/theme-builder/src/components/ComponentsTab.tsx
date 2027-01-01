@@ -105,6 +105,8 @@ const JsonSlot = ({
     const at = area.current!.selectionStart
     change(`${text.slice(0, at)}${JSON.stringify(value)}${text.slice(at)}`)
   }
+  // Or the theme reference, `{palette.primary.main}`: follows the theme when it changes.
+  const insertReference = (reference: string) => insert(`{${reference}}`)
 
   return (
     <div data-testid={`slot-${id}`}>
@@ -142,6 +144,13 @@ const JsonSlot = ({
                 onClick={() => insert(c.value)}
               >
                 Insert
+              </button>{' '}
+              <button
+                type="button"
+                aria-label={`Insert reference ${c.reference}`}
+                onClick={() => insertReference(c.reference)}
+              >
+                Insert reference
               </button>
             </li>
           ))}
