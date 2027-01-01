@@ -1,4 +1,4 @@
-// yarn test:visual [--update] [--no-build]: story screenshots (design-system-1 D10).
+// yarn test:visual [--update] [--theme <id>] [--no-build]: story screenshots (design-system-1 D10).
 // Builds Storybook, then captures every story in the pinned Playwright
 // container so a laptop and CI agree. Docker not running: skipped with a message.
 import { spawnSync } from 'node:child_process'
@@ -6,6 +6,13 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const args = process.argv.slice(2)
+// --update and --theme <id> reach the capture script; --no-build stays here.
+const passThrough = (a) => {
+  const out = a.filter((x) => x === '--update')
+  const i = a.findIndex((x) => x === '--theme' || x.startsWith('--theme='))
+  if (i >= 0) out.push(...(a[i].includes('=') ? [a[i]] : [a[i], a[i + 1] ?? '']))
+  return out
+}
 const run = (cmd, a, opts = {}) => spawnSync(cmd, a, { stdio: 'inherit', ...opts })
 
 if (spawnSync('docker', ['info'], { stdio: 'ignore' }).status !== 0) {
@@ -39,6 +46,6 @@ const res = run('docker', [
   image,
   'node',
   'scripts/visual/capture.mjs',
-  ...args.filter((a) => a === '--update'),
+  ...passThrough(args),
 ])
 process.exit(res.status ?? 1)

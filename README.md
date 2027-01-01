@@ -356,7 +356,7 @@ and `lint` gates.
 
 - `yarn test:storybook` — story smoke tests, once per registered theme and mode (a theme added to the registry is covered with no other change).
 - `yarn test:visual` — capture every story per registered theme and mode in the pinned Playwright container and compare with `__screenshots__/` (part of `ci:local`; needs Docker).
-- `yarn test:visual:update` — rewrite the baselines. See [`docs/adding-a-component.md`](docs/adding-a-component.md#story-screenshots-d10).
+- `yarn test:visual:update` — rewrite the baselines. `yarn test:visual:update --theme <id>` writes only that theme's (a theme just saved from the builder); `--theme` works with `yarn test:visual` too. See [`docs/adding-a-component.md`](docs/adding-a-component.md#story-screenshots-d10).
 
 ### Release
 
