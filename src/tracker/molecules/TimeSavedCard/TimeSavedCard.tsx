@@ -37,7 +37,7 @@ export function TimeSavedCard({ value, where, className }: TimeSavedCardProps) {
   const over = value.saved < 0
   const empty = value.finished === 0
   const tone = (t: Theme) =>
-    (over ? t.tokens.status?.wip?.main : t.tokens.status?.done?.main) ?? t.palette.text.primary
+    (over ? t.tokens.status?.wip?.main : t.tokens.status?.done?.main) as string
   const label = over ? 'Over estimate' : 'Time saved'
   const note = !where
     ? empty
