@@ -5,3 +5,5 @@ export * from './types/common'
 export * from './types/groupA'
 export * from './types/groupB'
 export * from './types/groupC'
+// Molecules (design-system-tracker-1 3.4): the controls.
+export * from './molecules'

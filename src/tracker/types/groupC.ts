@@ -647,17 +647,15 @@ export interface SessionControlsProps {
   error?: string | null
   onDismissError?: () => void
   onPausedChange: (paused: boolean) => void
-  sections?: LiveSectionItem[]
-  queue?: { running: number; waiting: number }
-  controlPendingId?: string | null
-  /** When given, the running chip opens the runs menu. */
-  onControl?: (control: SessionControlModel) => void
-  controlError?: string | null
-  onDismissControlError?: () => void
-  controlDeniedFor?: (epicKey: string) => string | null
+  /**
+   * The runs menu, drawn by the host (it is `LiveSessionsMenu` with its sections). When given,
+   * the running chip opens it; it is told where to anchor and how to close.
+   */
+  renderMenu?: (menu: { anchorEl: HTMLElement | null; onClose: () => void }) => ReactNode
+  /** Called when the runs menu closes, to clear a refusal shown there. */
+  onMenuClose?: () => void
+  /** Why the user may not change Pause all; null when they may. */
   pauseDeniedReason?: string | null
-  epicOrder?: ReactNode
-  queueHref?: string
   className?: string
 }
 
@@ -739,6 +737,30 @@ export interface SettingEntryItem {
   settable: boolean
   /** The override stored at this scope; null when there is none. */
   stored: { updatedBy: string; updatedAt: string } | null
+  /** Display-ready name of where the value comes from, when the scope's own name is not the one to show ("organisation"). */
+  sourceLabel?: string
+  /** A ceiling the organisation's plan puts on the value. */
+  ceiling?: SettingCeilingModel | null
+  /** Set when the ceiling held the stored value down: the value that was set. */
+  clamped?: { from: TrackerJsonValue } | null
+  /** The plan limit that refused the value, shown as a notice under the row. */
+  refusal?: SettingRefusalModel | null
+}
+
+/** The most, or the only values, a setting may take. */
+export interface SettingCeilingModel {
+  max?: number
+  allowed?: TrackerJsonValue[]
+}
+
+/** A plan limit that held a setting down. */
+export interface SettingRefusalModel {
+  limit: string
+  max: number
+  current?: number
+  currentPlan: string
+  /** The plan that lifts the limit; none when this is the highest. */
+  liftedBy?: { name: string } | null
 }
 
 export interface SettingRowProps {
@@ -902,9 +924,15 @@ export interface SideNavProps {
   className?: string
 }
 
+/** An organization the person can switch to. */
+export interface OrgOptionItem {
+  id: string
+  name: string
+}
+
 export interface AccountControlsProps {
-  /** The organizations the person belongs to. */
-  orgs: string[]
+  /** The organizations the person belongs to: the id (`org-key`) and the name shown. */
+  orgs: OrgOptionItem[]
   activeOrg: string | null
   onOrgChange: (orgId: string) => void
   onSignOut: () => void
