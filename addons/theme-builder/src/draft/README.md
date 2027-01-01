@@ -7,7 +7,15 @@ The draft model of the theme builder (theme-builder-1 D3): `{ id, name, base, pa
 ## Usage
 
 ```ts
-import { createDraft, setValue, resolveDraft, diffFromBase, createHistory, commit, undo } from './draft'
+import {
+  createDraft,
+  setValue,
+  resolveDraft,
+  diffFromBase,
+  createHistory,
+  commit,
+  undo,
+} from './draft'
 
 let draft = createDraft({ id: 'my-theme', name: 'My theme', base: 'agrippa' })
 draft = setValue(draft, 'light', ['mui', 'palette', 'primary', 'main'], '#ff0000')

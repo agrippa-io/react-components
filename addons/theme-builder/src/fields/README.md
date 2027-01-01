@@ -8,7 +8,6 @@ The field kit the editors of the theme builder share (theme-builder-1 step 2.1):
 
 ```tsx
 import { ColourField } from './fields'
-
 ;<ColourField
   draft={draft}
   mode={mode}
