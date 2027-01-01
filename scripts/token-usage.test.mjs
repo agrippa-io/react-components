@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { describe, expect, it } from 'vitest'
-import { OUTPUT, scan, scanSource, write } from './token-usage.mjs'
+import { DOC, OUTPUT, literalsMarkdown, scan, scanLiterals, scanSource, totals, write } from './token-usage.mjs'
 
 const repo = path.resolve(import.meta.dirname, '..')
 
@@ -46,8 +46,33 @@ describe('token usage scan', () => {
     expect(scan(dir)).toEqual({
       usage: { 'palette.primary.main': ['src/A/A.tsx'] },
       dynamic: ['src/A/B.ts'],
+      literals: {},
     })
     expect(JSON.parse(fs.readFileSync(write(dir), 'utf8')).dynamic).toEqual(['src/A/B.ts'])
+  })
+
+  it('counts literal colours, font sizes and radii, not comments or zero', () => {
+    expect(
+      scanLiterals(`
+      // color: '#fff'
+      /* fontSize: 9 */
+      const a = { color: '#1a2b3c', bg: 'rgba(0,0,0,.5)', fontSize: 12, borderRadius: '4px' }
+      <Box sx={{ fontSize: '0.75rem', borderRadius: 0 }} fontSize={14} />
+      const b = { fontSize: theme.typography.body2.fontSize, borderRadius: theme.shape.borderRadius }
+    `),
+    ).toEqual({ colors: 2, fontSizes: 3, radii: 1 })
+  })
+
+  it('writes the report, worst file first', () => {
+    const literals = { 'src/a.ts': { colors: 1, fontSizes: 0, radii: 0 }, 'src/b.ts': { colors: 2, fontSizes: 1, radii: 1 } }
+    expect(totals(literals)).toEqual({ files: 2, colors: 3, fontSizes: 1, radii: 1 })
+    const md = literalsMarkdown(literals)
+    expect(md).toContain('**2 files, 5 literals**')
+    expect(md.indexOf('src/b.ts')).toBeLessThan(md.indexOf('src/a.ts'))
+  })
+
+  it('the committed literals report is current', () => {
+    expect(fs.readFileSync(path.join(repo, DOC), 'utf8')).toBe(literalsMarkdown(scan(repo).literals))
   })
 
   it('the committed token-usage.json is current (run `yarn token-usage`)', () => {

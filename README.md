@@ -24,7 +24,7 @@ through Storybook, and published as a private package to npm under the
 The deployed surface is the Storybook; the package itself is used from code.
 
 1. Run `yarn install`, then `yarn start`. Storybook opens at http://localhost:4503.
-2. The **sidebar** has **Components**, by atomic level (atoms, molecules, organisms, templates), **Themes** (palette, typography, tokens, components) and **Hooks**. Open one to see its stories.
+2. The **sidebar** has **Components**, by atomic level (atoms, molecules, organisms, templates), **Themes** (palette, typography, tokens, components, and the **Guide**) and **Hooks**. Open one to see its stories.
 3. The **canvas** shows the component. The **Controls** panel changes props live; the **Actions** panel lists the handler calls; the **Interactions** panel replays a story's `play()` steps. There is no Docs tab: the docs addon is not installed.
 4. Use the toolbar to change the preview background and the viewport size, and to turn on the grid, measure and outline tools. The **Theme** and **Mode** menus switch the registered theme and light/dark/system; **All themes** shows a story once per theme (see Theme and mode in Storybook).
 5. For the map stories (`MapGoogle`, `GooglePlacesAutocomplete`, `PlaceList`), put a restricted key in `.env` as `STORYBOOK_GOOGLE_MAPS_API_KEY` (see Google Maps API key); without it the stories render but Google calls fail.
@@ -356,7 +356,7 @@ and `lint` gates.
 
 - `yarn test:storybook` — story smoke tests, once per registered theme and mode (a theme added to the registry is covered with no other change).
 - `yarn test:visual` — capture every story per registered theme and mode in the pinned Playwright container and compare with `__screenshots__/` (part of `ci:local`; needs Docker).
-- `yarn test:visual:update` — rewrite the baselines. See [`docs/adding-a-component.md`](docs/adding-a-component.md#story-screenshots-d10).
+- `yarn test:visual:update` — rewrite the baselines. `yarn test:visual:update --theme <id>` writes only that theme's (a theme just saved from the builder); `--theme` works with `yarn test:visual` too. See [`docs/adding-a-component.md`](docs/adding-a-component.md#story-screenshots-d10).
 
 ### Release
 
@@ -498,3 +498,7 @@ they never collide with CI's. See [`docs-publish-local.mjs`](https://github.com/
 ## Runbooks
 
 What to do when this app breaks: [`docs/runbooks`](docs/runbooks/README.md), registered in [`runbook.yaml`](runbook.yaml) and published to the Run Books catalog by CI.
+
+## Theme builder
+
+The **Theme** panel edits a theme live and saves it as a definition. The designer guide, with pictures: [`docs/theme-builder.md`](docs/theme-builder.md), also as the **Themes / Guide** page in Storybook. `yarn docs:screenshots` retakes the pictures.

@@ -5,6 +5,8 @@ import {
   actualPath,
   baselinePath,
   matrixFrom,
+  onlyTheme,
+  themeFromArgs,
   same,
   selectStories,
   storyUrl,
@@ -28,6 +30,22 @@ describe('story screenshots', () => {
       { theme: 'b', mode: 'dark' },
     ])
     expect(matrixFrom(undefined)).toEqual([])
+  })
+
+  it('reads --theme and keeps only the cells of that theme', () => {
+    expect(themeFromArgs(['--update'])).toBeUndefined()
+    expect(themeFromArgs(['--update', '--theme', 'x'])).toBe('x')
+    expect(themeFromArgs(['--theme=y'])).toBe('y')
+    expect(() => themeFromArgs(['--theme'])).toThrow('needs a theme id')
+    expect(() => themeFromArgs(['--theme', '--update'])).toThrow('needs a theme id')
+    const m = [
+      { theme: 'a', mode: 'light' },
+      { theme: 'b', mode: 'light' },
+      { theme: 'b', mode: 'dark' },
+    ]
+    expect(onlyTheme(m, undefined)).toBe(m)
+    expect(onlyTheme(m, 'b')).toEqual(m.slice(1))
+    expect(() => onlyTheme(m, 'c')).toThrow("no theme 'c'")
   })
 
   it('captures stories tagged visual, and skips !visual and docs and docs entries', () => {

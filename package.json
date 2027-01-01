@@ -1,6 +1,6 @@
 {
   "name": "@agrippa-io/react-components",
-  "version": "0.11.0",
+  "version": "0.12.0",
   "type": "module",
   "files": [
     "/dist"
@@ -229,8 +229,10 @@
     "test:ui": "./node_modules/.bin/vitest --ui",
     "upgrade:storybook": "npx storybook upgrade",
     "docs:check": "agrippa-docs-check",
-    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && yarn -s docs:check --warn && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn size && yarn build:storybook && yarn test:visual --no-build",
+    "ci:local": "yarn prettier --check 'src/**/*.{ts,tsx}' && yarn eslint . --ext .ts,.tsx --max-warnings=0 && yarn -s docs:check --warn && npx playwright install chromium && yarn test:coverage && yarn test:storybook && yarn build && yarn size && yarn build:storybook && yarn test:addon --no-build && yarn test:visual --no-build",
     "size": "size-limit",
+    "test:addon": "node scripts/test-addon.mjs",
+    "docs:screenshots": "node scripts/guide-screenshots.mjs",
     "test:visual": "node scripts/test-visual.mjs",
     "test:visual:update": "node scripts/test-visual.mjs --update",
     "token-usage": "node scripts/token-usage.mjs",

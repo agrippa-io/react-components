@@ -98,12 +98,17 @@ describe('Panel', () => {
     expect(store.get().history.present.patch.dark).toEqual({ mui: { shape: { borderRadius: 4 } } })
   })
 
-  it('lists the placeholder tabs of the editors by default', () => {
+  it('lists the tabs of the editors by default, typography a real editor', () => {
     setup()
     expect(screen.getAllByRole('tab')).toHaveLength(defaultTabs.length)
     expect(screen.getByTestId('palette-editor')).toBeTruthy()
     fireEvent.click(screen.getByRole('tab', { name: 'Typography' }))
-    expect(screen.getByTestId('theme-builder-placeholder').textContent).toContain('typography')
+    expect(screen.getByTestId('theme-builder-typography')).toBeTruthy()
+    // Every tab draws, whether it is an editor or still a placeholder.
+    for (const t of defaultTabs) {
+      fireEvent.click(screen.getByRole('tab', { name: t.title }))
+      expect(screen.getByRole('tabpanel').childNodes.length).toBeGreaterThan(0)
+    }
   })
 
   it('draws an empty body with no tabs', () => {
@@ -148,5 +153,41 @@ describe('Panel', () => {
     }
     fireEvent.change(screen.getByLabelText('Raw JSON'), { target: { value: JSON.stringify(next) } })
     expect(store.get().history.present.name).toBe('Renamed')
+  })
+
+  it('starts a new theme from the "New from…" dialog and drops the old draft', () => {
+    const owner = { publish: vi.fn(), dispose: vi.fn() }
+    const store = createStore('agrippa', owner)
+    render(
+      <Panel
+        store={store}
+        bases={['agrippa', 'dev-portal']}
+        tabs={[]}
+        newTheme={{ existingIds: ['agrippa', 'dev-portal'], resolveMode: () => ({}) }}
+      />,
+    )
+    fireEvent.click(button('New from…'))
+    fireEvent.click(button('Cancel'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    fireEvent.click(button('New from…'))
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Ocean' } })
+    fireEvent.click(button('Start'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(store.get().history.present).toMatchObject({ id: 'ocean', name: 'Ocean' })
+  })
+
+  it('offers no "New from…" without registry access', () => {
+    setup()
+    expect(screen.queryByRole('button', { name: 'New from…' })).toBeNull()
+  })
+
+  it('loads an imported definition as the draft', async () => {
+    const { store } = setup()
+    const json = '{"id":"imp","name":"Imp","extends":"dev-portal","modes":{"light":{},"dark":{}}}'
+    fireEvent.change(screen.getByLabelText('Import file'), {
+      target: { files: [new File([json], 'imp.json')] },
+    })
+    await screen.findByDisplayValue('dev-portal')
+    expect(store.get().history.present).toMatchObject({ id: 'imp', base: 'dev-portal' })
   })
 })

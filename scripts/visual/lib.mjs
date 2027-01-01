@@ -18,6 +18,26 @@ export const matrixFrom = (globalTypes) => {
     .flatMap((theme) => modes.map((mode) => ({ theme, mode })))
 }
 
+/** `--theme <id>` or `--theme=<id>` of the command line: the one theme to capture, or undefined for all. */
+export const themeFromArgs = (args) => {
+  const i = args.findIndex((a) => a === '--theme' || a.startsWith('--theme='))
+  if (i < 0) return undefined
+  const id = args[i].includes('=') ? args[i].slice('--theme='.length) : args[i + 1]
+  if (!id || id.startsWith('--')) throw new Error('visual: --theme needs a theme id')
+  return id
+}
+
+/** The cells of one theme; an id the preview does not list is an error (it is not registered, or not saved yet). */
+export const onlyTheme = (matrix, theme) => {
+  if (theme === undefined) return matrix
+  const cells = matrix.filter((c) => c.theme === theme)
+  if (!cells.length) {
+    const known = [...new Set(matrix.map((c) => c.theme))].join(', ')
+    throw new Error(`visual: no theme '${theme}' in the preview (registered: ${known})`)
+  }
+  return cells
+}
+
 /** A default tag from preview.js; a story that cannot be stable (a map, a live chart) has `!visual`. */
 export const VISUAL_TAG = 'visual'
 

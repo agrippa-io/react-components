@@ -2,10 +2,24 @@ import React, { useState, useSyncExternalStore } from 'react'
 import { styled } from 'storybook/theming'
 import type { Draft, Mode, Path } from './draft'
 import { contrastTab } from './contrast'
+import { componentsTab } from './components'
+import { literalsTab } from './literals'
 import { RawJson } from './raw'
+import { shapeTab } from './shape'
+import { tokensTab } from './tokens'
+import { TransferBar } from './transfer'
 import { SHEETS } from './constants'
 import { PaletteEditor } from './editors/palette'
-import { summarize } from './store'
+import { typographyTab } from './typography'
+import { NewThemeDialog } from './newtheme'
+import type { NewThemeContext } from './newtheme'
+import { DraftsList } from './drafts'
+import type { DraftRecord, Drafts } from './drafts'
+import { createDraft, resolveDraft } from './draft'
+import { DRAFT_ID, summarize } from './store'
+import { SaveToRepo } from './save'
+import { ShareLink } from './share'
+import type { Saver } from './save'
 import type { Store } from './store'
 
 /** What an editor tab receives: the draft being edited and a way to change it. */
@@ -27,21 +41,16 @@ export interface EditorTab {
   render: (props: EditorProps) => React.ReactNode
 }
 
-const placeholder = (title: string) => () => (
-  <div data-testid="theme-builder-placeholder">The {title.toLowerCase()} editor opens here.</div>
-)
-
-const tab = (id: string, title: string): EditorTab => ({ id, title, render: placeholder(title) })
-
-/** The tabs of epic decision D5, empty until slice 02 replaces each `render`. */
+/** The tabs of epic decision D5, one editor per tab. */
 export const defaultTabs: EditorTab[] = [
   { id: 'palette', title: 'Palette', render: (props) => <PaletteEditor {...props} /> },
-  tab('typography', 'Typography'),
-  tab('shape', 'Shape and spacing'),
-  tab('tokens', 'Tokens'),
-  tab('components', 'Components'),
+  typographyTab,
+  shapeTab,
+  tokensTab,
+  componentsTab,
   { id: 'json', title: 'Raw JSON', render: (props) => <RawJson {...props} /> },
   contrastTab,
+  literalsTab,
 ]
 
 const Frame = styled.div(({ theme }) => ({
@@ -69,15 +78,33 @@ export interface PanelProps {
   tabs?: EditorTab[]
   /** Opens a story by id (a sheet shortcut). Without it the shortcuts are not shown. */
   openStory?: (storyId: string) => void
+  /** Registry access for "New from…". Without it the button is not shown. */
+  newTheme?: NewThemeContext
+  /** The drafts kept in this browser. Without it the drafts list is not shown. */
+  drafts?: Drafts
+  /** Writes the theme to the repo over the server channel. Without it (a static Storybook) the button is not shown. */
+  save?: Saver
 }
 
 /** The Theme panel: base theme, mode, undo, redo, reset, changed-values count and the editor tabs. */
-export const Panel = ({ store, bases, tabs = defaultTabs, openStory }: PanelProps) => {
+export const Panel = ({
+  store,
+  bases,
+  tabs = defaultTabs,
+  openStory,
+  newTheme,
+  drafts,
+  save,
+}: PanelProps) => {
   const state = useSyncExternalStore(store.subscribe, store.get)
   const [active, setActive] = useState(tabs[0]?.id)
+  const [creating, setCreating] = useState(false)
   const [focus, setFocus] = useState<Path | undefined>()
   const { history, mode } = state
   const { changed, canUndo, canRedo } = summarize(state)
+  const [records, setRecords] = useState<DraftRecord[]>([])
+  const [listOpen, setListOpen] = useState(false)
+  const refresh = () => setRecords(drafts!.list())
   const current = tabs.find((t) => t.id === active) ?? tabs[0]
   const draft = history.present
 
@@ -123,6 +150,18 @@ export const Panel = ({ store, bases, tabs = defaultTabs, openStory }: PanelProp
         >
           Reset
         </button>
+        {newTheme && (
+          <button type="button" onClick={() => setCreating(true)}>
+            New from…
+          </button>
+        )}
+        <ShareLink draft={draft} />
+        {save && <SaveToRepo definition={resolveDraft(draft)} save={save} />}
+        <TransferBar
+          draft={draft}
+          bases={bases}
+          load={(next) => store.dispatch({ type: 'edit', edit: () => next })}
+        />
         {openStory && (
           <div role="group" aria-label="Sheets">
             Sheets:{' '}
@@ -133,10 +172,66 @@ export const Panel = ({ store, bases, tabs = defaultTabs, openStory }: PanelProp
             ))}
           </div>
         )}
+        {drafts && (
+          <button
+            type="button"
+            aria-expanded={listOpen}
+            onClick={() => {
+              refresh()
+              setListOpen(!listOpen)
+            }}
+          >
+            Drafts
+          </button>
+        )}
         <span data-testid="theme-builder-count">
           {changed} changed {changed === 1 ? 'value' : 'values'}
         </span>
       </Bar>
+      {creating && newTheme && (
+        <NewThemeDialog
+          {...newTheme}
+          bases={bases}
+          initialBase={draft.base}
+          onStart={(next) => {
+            store.dispatch({ type: 'new', draft: next })
+            setCreating(false)
+          }}
+          onCancel={() => setCreating(false)}
+        />
+      )}
+      {drafts && listOpen && (
+        <div style={{ padding: '0 16px' }}>
+          <DraftsList
+            records={records}
+            currentId={draft.id}
+            onOpen={(id) => {
+              const found = drafts.get(id)
+              if (found) store.dispatch({ type: 'load', draft: found.draft })
+              refresh()
+            }}
+            onDuplicate={(id) => {
+              drafts.duplicate(id)
+              refresh()
+            }}
+            onRename={(id, name) => {
+              if (id === draft.id && name.trim()) {
+                store.dispatch({ type: 'edit', edit: (d) => ({ ...d, name: name.trim() }) })
+              } else drafts.rename(id, name)
+              refresh()
+            }}
+            onDelete={(id) => {
+              drafts.remove(id)
+              if (id === draft.id)
+                store.dispatch({
+                  type: 'load',
+                  draft: createDraft({ id: DRAFT_ID, name: 'Draft', base: draft.base }),
+                })
+              refresh()
+            }}
+          />
+        </div>
+      )}
       <div
         role="tablist"
         aria-label="Editors"
