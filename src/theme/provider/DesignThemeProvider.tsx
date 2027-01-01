@@ -33,7 +33,7 @@ const usePrefersDark = (): boolean => useSyncExternalStore(subscribe, systemPref
 const useDevDraft = (): string | undefined => {
   const [id, setId] = useState<string>()
   useEffect(() => {
-    if (process.env.NODE_ENV === 'production' || typeof window === 'undefined') return
+    if (process.env.NODE_ENV === 'production') return
     let live = true
     void import('./devDraft').then(async (m) => {
       const draftId = await m.registerDevDraft(window.location.search)

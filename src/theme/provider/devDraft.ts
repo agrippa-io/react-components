@@ -1,6 +1,6 @@
 import { createDesignTheme } from '../create'
 import { registerTheme, getThemeDefinition } from '../registry'
-import type { ThemeDefinition } from '../definition'
+import { parseThemeDefinition, type ThemeDefinition } from '../definition'
 
 // Try a draft in an app (theme-builder-1 D12). Loaded only through a dynamic import behind a
 // `process.env.NODE_ENV !== 'production'` check in DesignThemeProvider, so a production bundle
@@ -69,6 +69,7 @@ export const registerDevDraft = async (search: string): Promise<string | undefin
   const definition = { ...parsed, id: `draft-${parsed.id}` }
   if (!getThemeDefinition(definition.extends as string)) return undefined
   try {
+    parseThemeDefinition(definition)
     const options = { resolve: getThemeDefinition }
     createDesignTheme(definition, 'light', options)
     createDesignTheme(definition, 'dark', options)

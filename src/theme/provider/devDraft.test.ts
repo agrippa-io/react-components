@@ -44,4 +44,13 @@ describe('dev draft', () => {
       await registerDevDraft(`?designTheme=${await encode({ ...draft, base: 'nope' })}`),
     ).toBeUndefined()
   })
+
+  it('returns nothing for a payload that is not a draft', async () => {
+    expect(await registerDevDraft('?designTheme=!!!')).toBeUndefined()
+  })
+
+  it('returns nothing when the theme cannot be built', async () => {
+    const bad = { ...draft, patch: { light: 'not a mode', dark: {} } }
+    expect(await registerDevDraft(`?designTheme=${await encode(bad)}`)).toBeUndefined()
+  })
 })
