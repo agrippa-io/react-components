@@ -632,7 +632,10 @@ export const buildSideNavProps = defineFixture<SideNavProps>(() => ({
 }))
 
 export const buildAccountControlsProps = defineFixture<AccountControlsProps>(() => ({
-  orgs: ['org_demo', 'org_other'],
+  orgs: [
+    { id: 'org_demo', name: 'Demo' },
+    { id: 'org_other', name: 'Other' },
+  ],
   activeOrg: 'org_demo',
   onOrgChange: noop,
   onSignOut: noop,

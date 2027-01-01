@@ -40,7 +40,8 @@
       "src/components/molecules/Chat/MessageList/MessageList.tsx",
       "src/components/molecules/Notifications/NotificationBell/NotificationBell.tsx",
       "src/components/molecules/SavedViewsMenu/SavedViewsMenu.tsx",
-      "src/components/molecules/Usage/UsageTile/UsageTile.tsx"
+      "src/components/molecules/Usage/UsageTile/UsageTile.tsx",
+      "src/tracker/molecules/EpicPlayButton/EpicPlayButton.tsx"
     ],
     "palette.error.light": [
       "src/components/molecules/Chat/Composer/Composer.tsx"
@@ -98,7 +99,12 @@
       "src/components/molecules/Usage/UsageChart/UsageChart.tsx",
       "src/components/molecules/Usage/UsageTile/UsageTile.tsx",
       "src/components/organisms/CommandPalette/CommandPalette.tsx",
-      "src/components/templates/AuthTemplate/AuthTemplate.tsx"
+      "src/components/templates/AuthTemplate/AuthTemplate.tsx",
+      "src/tracker/molecules/EpicFilters/EpicFilters.tsx",
+      "src/tracker/molecules/SettingRow/SettingRow.tsx"
+    ],
+    "palette.warning": [
+      "src/tracker/molecules/SessionControls/SessionControls.tsx"
     ],
     "palette.warning.main": [
       "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx"
@@ -264,6 +270,16 @@
       "colors": 7,
       "fontSizes": 3,
       "radii": 1
+    },
+    "src/tracker/molecules/SessionControls/SessionControls.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/tracker/molecules/SettingRow/SettingRow.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
     }
   }
 }

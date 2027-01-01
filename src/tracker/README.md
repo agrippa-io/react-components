@@ -18,3 +18,5 @@ const step: StepRefItem = { key: '1.1', title: 'Step', status: 'done' }
 - `fixtures/*.ts`: one `build<Model>()` per model, deterministic (`fixtures/fixtures.ts` clock and ids).
 
 Rules: no API or generated type, no import from an app; display-ready values where the component only displays, raw ISO times where it computes; controlled props and callbacks instead of store access.
+
+Molecules (design-system-tracker-1 3.4, `src/tracker/molecules`, exported here): `AccountControls`, `EpicFilters`, `RunFilters`, `EpicPlayButton`, `EstimateControls`, `RunControls`, `SessionActions`, `SessionControls`, `SettingRow`. The setting-control rules (`settingControl`, `parseSettingInput`, `formatSettingValue`) and the session-action rules (`sessionActions`, `commandRefusal`) are exported with them.
