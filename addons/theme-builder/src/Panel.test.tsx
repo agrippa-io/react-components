@@ -154,4 +154,30 @@ describe('Panel', () => {
     fireEvent.change(screen.getByLabelText('Raw JSON'), { target: { value: JSON.stringify(next) } })
     expect(store.get().history.present.name).toBe('Renamed')
   })
+
+  it('starts a new theme from the "New from…" dialog and drops the old draft', () => {
+    const owner = { publish: vi.fn(), dispose: vi.fn() }
+    const store = createStore('agrippa', owner)
+    render(
+      <Panel
+        store={store}
+        bases={['agrippa', 'dev-portal']}
+        tabs={[]}
+        newTheme={{ existingIds: ['agrippa', 'dev-portal'], resolveMode: () => ({}) }}
+      />,
+    )
+    fireEvent.click(button('New from…'))
+    fireEvent.click(button('Cancel'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    fireEvent.click(button('New from…'))
+    fireEvent.change(screen.getByLabelText('Name'), { target: { value: 'Ocean' } })
+    fireEvent.click(button('Start'))
+    expect(screen.queryByRole('dialog')).toBeNull()
+    expect(store.get().history.present).toMatchObject({ id: 'ocean', name: 'Ocean' })
+  })
+
+  it('offers no "New from…" without registry access', () => {
+    setup()
+    expect(screen.queryByRole('button', { name: 'New from…' })).toBeNull()
+  })
 })

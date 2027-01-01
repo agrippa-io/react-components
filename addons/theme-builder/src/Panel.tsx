@@ -10,6 +10,8 @@ import { tokensTab } from './tokens'
 import { SHEETS } from './constants'
 import { PaletteEditor } from './editors/palette'
 import { typographyTab } from './typography'
+import { NewThemeDialog } from './newtheme'
+import type { NewThemeContext } from './newtheme'
 import { summarize } from './store'
 import type { Store } from './store'
 
@@ -69,12 +71,15 @@ export interface PanelProps {
   tabs?: EditorTab[]
   /** Opens a story by id (a sheet shortcut). Without it the shortcuts are not shown. */
   openStory?: (storyId: string) => void
+  /** Registry access for "New from…". Without it the button is not shown. */
+  newTheme?: NewThemeContext
 }
 
 /** The Theme panel: base theme, mode, undo, redo, reset, changed-values count and the editor tabs. */
-export const Panel = ({ store, bases, tabs = defaultTabs, openStory }: PanelProps) => {
+export const Panel = ({ store, bases, tabs = defaultTabs, openStory, newTheme }: PanelProps) => {
   const state = useSyncExternalStore(store.subscribe, store.get)
   const [active, setActive] = useState(tabs[0]?.id)
+  const [creating, setCreating] = useState(false)
   const [focus, setFocus] = useState<Path | undefined>()
   const { history, mode } = state
   const { changed, canUndo, canRedo } = summarize(state)
@@ -123,6 +128,11 @@ export const Panel = ({ store, bases, tabs = defaultTabs, openStory }: PanelProp
         >
           Reset
         </button>
+        {newTheme && (
+          <button type="button" onClick={() => setCreating(true)}>
+            New from…
+          </button>
+        )}
         {openStory && (
           <div role="group" aria-label="Sheets">
             Sheets:{' '}
@@ -137,6 +147,18 @@ export const Panel = ({ store, bases, tabs = defaultTabs, openStory }: PanelProp
           {changed} changed {changed === 1 ? 'value' : 'values'}
         </span>
       </Bar>
+      {creating && newTheme && (
+        <NewThemeDialog
+          {...newTheme}
+          bases={bases}
+          initialBase={draft.base}
+          onStart={(next) => {
+            store.dispatch({ type: 'new', draft: next })
+            setCreating(false)
+          }}
+          onCancel={() => setCreating(false)}
+        />
+      )}
       <div
         role="tablist"
         aria-label="Editors"

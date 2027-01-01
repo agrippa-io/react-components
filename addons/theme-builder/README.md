@@ -138,3 +138,7 @@ Four stories draw a whole level on one canvas, so one edit in the Theme panel is
 ## Before and after (step 3.3)
 
 The toolbar's **Compare** switch (`themeCompare` global, `src/compare/`) draws the story on the draft's base theme and on the draft, side by side or behind a draggable divider. See `src/compare/README.md`.
+
+## New theme
+
+The panel's **New from…** button (`src/newtheme`) picks a base, asks for a name and an id that is not yet in the registry (`^[a-z][a-z0-9-]*$`), and replaces the draft with a new one: empty and extending the base, or a full copy (every value of the base, its `extends` chain merged in, in the patch). The previous draft and its undo history are dropped.
