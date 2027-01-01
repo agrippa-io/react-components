@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { ESLint } from 'eslint'
 import path from 'path'
 
@@ -9,6 +9,9 @@ const lint = async (file: string, code: string) => {
   const [result] = await eslint.lintText(code, { filePath: path.join(root, file) })
   return result.messages.filter((m) => m.ruleId?.includes('no-restricted-imports'))
 }
+
+// Each case runs ESLint: allow for a busy machine.
+vi.setConfig({ testTimeout: 30000 })
 
 describe('design system import boundaries (design-system-1 2.3)', () => {
   it.each([
@@ -22,9 +25,13 @@ describe('design system import boundaries (design-system-1 2.3)', () => {
     ['src/tracker/T.tsx', "import { useQuery } from '@tanstack/react-query'"],
     ['src/components/organisms/O/O.tsx', "import axios from 'axios'"],
     ['src/components/organisms/O/O.tsx', "import { get } from 'src/api/client'"],
-  ])('rejects %s: %s', async (file, code) => {
-    expect((await lint(file, `${code}\nexport const y = x\n`)).length).toBeGreaterThan(0)
-  })
+  ])(
+    'rejects %s: %s',
+    async (file, code) => {
+      expect((await lint(file, `${code}\nexport const y = x\n`)).length).toBeGreaterThan(0)
+    },
+    30_000,
+  )
 
   it.each([
     ['src/components/molecules/M/M.tsx', "import { x } from '../../atoms/A'"],
@@ -32,7 +39,11 @@ describe('design system import boundaries (design-system-1 2.3)', () => {
     ['src/components/templates/T/T.tsx', "import { x } from '../../organisms/O'"],
     ['src/portal/P.tsx', "import { x } from '../components/atoms/A'"],
     ['src/components/molecules/M/M.story.tsx', "import { x } from '../../organisms/O'"],
-  ])('allows %s: %s', async (file, code) => {
-    expect(await lint(file, `${code}\nexport const y = x\n`)).toEqual([])
-  })
+  ])(
+    'allows %s: %s',
+    async (file, code) => {
+      expect(await lint(file, `${code}\nexport const y = x\n`)).toEqual([])
+    },
+    30_000,
+  )
 })

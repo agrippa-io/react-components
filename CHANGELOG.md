@@ -15,6 +15,10 @@ benefit from a hand-written narrative.
 
 ## [Unreleased]
 
+### Added
+
+- `@agrippa-io/react-components/provider`: the `DesignSystemProvider` on its own subpath, so an app can mount it without the root export (which bundles mjml). design-system-tracker-1 2.1.
+
 ## [0.8.0] - 2026-12-28
 
 ### Added

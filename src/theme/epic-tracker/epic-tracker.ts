@@ -34,6 +34,11 @@ const mode = (mode: 'light' | 'dark', t: Colours): ThemeModeDefinition => ({
       success: { main: t.status.done[0] },
       warning: { main: t.status.wip[0] },
       error: { main: t.status.out[0] },
+      // AA: MUI's default light info (#0288d1) gives white text 3.86:1, and its dark secondary.dark
+      // (#ab47bc) gives the dark text 4.36:1 (design-system-1 fu-2).
+      ...(mode === 'light'
+        ? { info: { main: '#0277bd' } }
+        : { secondary: { main: '#ce93d8', dark: '#ba68c8' } }),
     },
     shape: { borderRadius: 8 },
     typography: {

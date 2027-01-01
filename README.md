@@ -234,7 +234,7 @@ both modes. They are exported from the package and from the
 ### Entry points by level (design-system-1 2.1)
 
 `@agrippa-io/react-components/atoms`, `/molecules`, `/organisms`, `/templates`,
-`/email`, `/portal` and `/tracker` each export one folder of the tree, so a
+`/email`, `/portal`, `/tracker` and `/provider` (`DesignSystemProvider`, `useDesignSystem`, `AppLink`, `useNow`: the link, the clock and the theme an app passes once) each export one folder of the tree, so a
 browser app imports a level without the root's email renderer. None of them pulls
 `mjml` (`src/entryPoints.test.ts` walks each entry's imports); `/templates` and
 `/email` use the `@faire/mjml-react` components only. `/portal` and `/tracker`

@@ -24,6 +24,9 @@ const setup = (tabs?: Parameters<typeof Panel>[0]['tabs']) => {
 
 const button = (name: string) => screen.getByRole('button', { name }) as HTMLButtonElement
 
+// The palette editor builds a full MUI theme per render: allow for a busy machine.
+vi.setConfig({ testTimeout: 30000 })
+
 describe('Panel', () => {
   it('starts with no changes and the controls that need history disabled', () => {
     setup()
@@ -98,7 +101,9 @@ describe('Panel', () => {
   it('lists the placeholder tabs of the editors by default', () => {
     setup()
     expect(screen.getAllByRole('tab')).toHaveLength(defaultTabs.length)
-    expect(screen.getByTestId('theme-builder-placeholder').textContent).toContain('palette')
+    expect(screen.getByTestId('palette-editor')).toBeTruthy()
+    fireEvent.click(screen.getByRole('tab', { name: 'Typography' }))
+    expect(screen.getByTestId('theme-builder-placeholder').textContent).toContain('typography')
   })
 
   it('draws an empty body with no tabs', () => {

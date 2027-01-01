@@ -10,10 +10,7 @@ const AA = 4.5
  * pixel): each is listed with its measured ratio, and a follow-up tracks it.
  * Key: `<theme>/<mode>/<pair>`.
  */
-const knownExceptions: Record<string, number> = {
-  'epic-tracker/light/info.contrastText on info.main': 3.86,
-  'epic-tracker/dark/secondary.contrastText on secondary.dark': 4.36,
-}
+const knownExceptions: Record<string, number> = {}
 
 type Pair = { name: string; fg: string; bg: string }
 
