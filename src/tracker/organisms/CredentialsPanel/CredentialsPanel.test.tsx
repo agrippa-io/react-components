@@ -4,7 +4,7 @@ import userEvent from '@testing-library/user-event'
 import { vi } from 'vitest'
 
 import { renderTracker } from '../../molecules/shared/renderTracker'
-import { buildCredentialsPanelProps } from '../../fixtures/groupC'
+import { buildCredential, buildCredentialsPanelProps } from '../../fixtures/groupC'
 import type { CredentialsPanelProps } from '../../types/groupC'
 import { CredentialsPanel } from './CredentialsPanel'
 
@@ -73,5 +73,25 @@ describe('CredentialsPanel', () => {
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Could not remove the Provider 1 credential: nope',
     )
+  })
+
+  it('an unlabelled, replaced, unused credential reads as such; both dialogs cancel', async () => {
+    const p = props({ credentials: buildCredential.list(2).slice(1) })
+    renderTracker(<CredentialsPanel {...p} />)
+    const row = screen.getByRole('row', { name: 'Provider 2' })
+    expect(row).toHaveTextContent('replaced')
+    expect(row).toHaveTextContent('not used yet')
+    expect(row).not.toHaveTextContent('·  ·')
+    await userEvent.click(screen.getByRole('button', { name: 'Replace Provider 2' }))
+    await userEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }),
+    )
+    await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    await userEvent.click(screen.getByRole('button', { name: 'Remove Provider 2' }))
+    await userEvent.click(
+      within(screen.getByRole('dialog')).getByRole('button', { name: 'Cancel' }),
+    )
+    await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(p.onRemove).not.toHaveBeenCalled()
   })
 })
