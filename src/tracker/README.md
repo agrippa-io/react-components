@@ -1,0 +1,19 @@
+# tracker
+
+## Overview
+
+The Epic Tracker's own panels and pages. This folder holds the **view models** (props types) of every tracker organism and molecule and a **fixture builder** for each, written from what each component reads today, not from the API schema (design-system-tracker-1 D3). The components move in from `react-epic-tracker` in later steps; the app maps its API types to these models in `src/analysis/viewModels`.
+
+## Usage
+
+```ts
+import { buildStepRef, type StepRefItem } from '@agrippa-io/react-components/tracker'
+
+const step: StepRefItem = buildStepRef({ status: 'done' })
+```
+
+- `types/common.ts`: models shared by several panels (`StatusKey`, `ToneKey`, `StepRefItem`, `StageRefItem`, `TallyModel`).
+- `types/groupA.ts`: epics, stages, steps, estimates. `groupB.ts`: runs, CI and merge queues, graphs, proposals. `groupC.ts`: sessions, input requests, credentials, settings, user actions, navigation.
+- `fixtures/*.ts`: one `build<Model>()` per model, deterministic (`fixtures/fixtures.ts` clock and ids).
+
+Rules: no API or generated type, no import from an app; display-ready values where the component only displays, raw ISO times where it computes; controlled props and callbacks instead of store access.
