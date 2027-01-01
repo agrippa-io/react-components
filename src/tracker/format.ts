@@ -1,0 +1,45 @@
+import type { ProposalProgressModel } from './types'
+
+/** "Nov 21, 2026" in the viewer's locale. */
+export const formatDate = (iso: string): string =>
+  new Date(iso).toLocaleDateString(undefined, { dateStyle: 'medium' })
+
+/** "Nov 21, 2026, 3:04 PM" in the viewer's locale. */
+export const formatDateTime = (iso: string): string =>
+  new Date(iso).toLocaleString(undefined, { dateStyle: 'medium', timeStyle: 'short' })
+
+/** 83 → "1h 23m", 2963 → "2d 1h 23m": every unit present, sign dropped. */
+export function formatDurationExact(minutes: number): string {
+  const total = Math.abs(Math.round(minutes))
+  if (!total) return '0m'
+  const d = Math.floor(total / 1440)
+  const h = Math.floor((total % 1440) / 60)
+  const m = total % 60
+  return [d && `${d}d`, h && `${h}h`, m && `${m}m`].filter(Boolean).join(' ')
+}
+
+/** Estimated ÷ actual, or null when either is missing. */
+export const productivity = (value: { estimated: number; actual: number }): number | null =>
+  value.actual > 0 && value.estimated > 0 ? value.estimated / value.actual : null
+
+/** 1.664 → "1.7x", null → "—". */
+export const formatProductivity = (ratio: number | null): string =>
+  ratio === null ? '—' : `${ratio.toFixed(1)}x`
+
+/** What a running proposal is doing, in words. */
+export function proposalProgressText(progress: ProposalProgressModel | null): string {
+  if (!progress || progress.phase === 'queued') return 'Starting the audit…'
+  if (progress.phase === 'saving') return 'Saving the report…'
+  const what = progress.phase === 'scanning' ? 'Scanning repos' : 'Running checks'
+  const count = progress.total ? ` · ${progress.done} of ${progress.total}` : ''
+  return `${what}${count}${progress.current ? ` · ${progress.current}` : ''}`
+}
+
+/** 0-100 for a determinate bar (scanning is the first half); null while nothing is counted. */
+export function proposalProgressPercent(progress: ProposalProgressModel | null): number | null {
+  if (!progress || progress.phase === 'queued') return null
+  if (progress.phase === 'saving') return 100
+  if (!progress.total) return null
+  const share = Math.min(1, progress.done / progress.total)
+  return Math.round(progress.phase === 'scanning' ? share * 50 : 50 + share * 50)
+}
