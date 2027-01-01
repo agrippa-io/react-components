@@ -162,4 +162,18 @@ describe('registerThemeBuilder', () => {
     expect(select.value).toBe('b')
     window.localStorage.clear()
   })
+
+  it('shows the unsaved draft in the picker, refreshes on focus and only on stories', () => {
+    window.localStorage.clear()
+    const { added } = setup()
+    const tool = added[`${TOOL_ID}-drafts`]
+    expect(tool.match({ viewMode: 'story' })).toBe(true)
+    expect(tool.match({ viewMode: 'docs' })).toBe(false)
+    render(tool.render())
+    const select = screen.getByTestId('theme-builder-draft-picker') as HTMLSelectElement
+    expect(Array.from(select.options).map((o) => o.text)).toEqual(['Draft'])
+    fireEvent.focus(select)
+    fireEvent.change(select, { target: { value: 'missing' } })
+    expect(select.value).toBe('draft')
+  })
 })
