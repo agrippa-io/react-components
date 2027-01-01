@@ -168,7 +168,7 @@ export const buildJobTarget = defineFixture<JobTargetModel>(() => ({
     links: [
       {
         kind: 'pr',
-        label: 'react-components#204',
+        label: 'react-components PR 204',
         url: 'https://example.test/pr/204',
         state: 'open',
       },
