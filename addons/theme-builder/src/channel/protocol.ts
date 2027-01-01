@@ -12,6 +12,10 @@ export const EVENTS = {
   REQUEST_STATE: `${PREFIX}/request-state`,
   /** Preview to manager: the draft built (`error: null`) or did not (the message; the last good theme stays). */
   DRAFT_ERROR: `${PREFIX}/draft-error`,
+  /** Manager to preview: "send me the themes you have" (the manager bundle cannot load `src/themes/*.json`). */
+  REQUEST_THEMES: `${PREFIX}/request-themes`,
+  /** Preview to manager: the registered theme definitions (built-in and `src/themes`), sent on load and on request. */
+  THEMES: `${PREFIX}/themes`,
 } as const
 
 export interface DraftChangedPayload {
@@ -20,6 +24,11 @@ export interface DraftChangedPayload {
 
 export interface DraftSelectedPayload {
   id: string | null
+}
+
+export interface ThemesPayload {
+  /** `ThemeDefinition`s as JSON; the manager validates nothing, it registers what the preview built. */
+  themes: unknown[]
 }
 
 export interface DraftErrorPayload {

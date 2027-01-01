@@ -1,5 +1,5 @@
 import React from 'react'
-import { fireEvent, render, screen } from '@testing-library/react'
+import { act, fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { ADDON_ID, PANEL_ID, TOOL_ID } from './constants'
 import { registerThemeBuilder } from './register'
@@ -21,7 +21,11 @@ vi.mock('storybook/internal/components', () => ({
   IconButton: (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => <button {...props} />,
 }))
 
-const setup = (withNewTheme = false, serverPresent?: boolean) => {
+const setup = (
+  withNewTheme = false,
+  serverPresent?: boolean,
+  extra: Record<string, unknown> = {},
+) => {
   const added: Record<string, Record<string, any>> = {}
   const api = { togglePanel: vi.fn(), setSelectedPanel: vi.fn(), selectStory: vi.fn() }
   const ids: string[] = []
@@ -33,8 +37,9 @@ const setup = (withNewTheme = false, serverPresent?: boolean) => {
     add: (id, addon) => {
       added[id] = addon
     },
-    channel: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
-    bases: () => ['agrippa', 'dev-portal'],
+    channel: extra.channel ?? { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
+    bases: extra.bases ?? (() => ['agrippa', 'dev-portal']),
+    loadThemes: extra.loadThemes,
     serverPresent,
     ...(withNewTheme && {
       newTheme: () => ({ existingIds: ['agrippa', 'dev-portal'], resolveMode: () => ({}) }),
@@ -73,6 +78,26 @@ describe('registerThemeBuilder', () => {
     const off = setup(false, false)
     render(off.added[PANEL_ID].render({ active: true }))
     expect(screen.queryByRole('button', { name: 'Save to repo' })).toBeNull()
+  })
+
+  it("lists the preview's themes in the base picker when they arrive", () => {
+    const handlers: Record<string, (p: any) => void> = {}
+    const channel = {
+      emit: vi.fn(),
+      on: vi.fn((e: string, h: (p: any) => void) => void (handlers[e] = h)),
+      off: vi.fn(),
+    }
+    const known = ['agrippa']
+    const { added } = setup(false, false, {
+      channel,
+      bases: () => known,
+      loadThemes: (themes: { id: string }[]) => themes.forEach((t) => known.push(t.id)),
+    })
+    expect(channel.emit).toHaveBeenCalledWith('agrippa/theme-builder/request-themes')
+    render(added[PANEL_ID].render({ active: true }))
+    expect(screen.queryByRole('option', { name: 'saved' })).toBeNull()
+    act(() => handlers['agrippa/theme-builder/themes']({ themes: [{ id: 'saved' }] }))
+    expect(screen.getByRole('option', { name: 'saved' })).toBeTruthy()
   })
 
   it('shows the tool in story view only', () => {

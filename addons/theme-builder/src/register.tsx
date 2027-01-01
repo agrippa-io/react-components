@@ -1,7 +1,7 @@
-import React from 'react'
+import React, { useEffect, useReducer } from 'react'
 import { types } from 'storybook/manager-api'
 import { ADDON_ID, PANEL_ID, PANEL_TITLE, TOOL_ID } from './constants'
-import { connectOwner } from './channel'
+import { connectOwner, subscribeThemes } from './channel'
 import type { ChannelLike } from './channel'
 import type { NewThemeContext } from './newtheme'
 import { createSaver } from './save'
@@ -18,6 +18,11 @@ interface Registry {
   channel: ChannelLike
   /** Ids of the themes a draft can build on (the draft itself excluded). */
   bases: () => string[]
+  /**
+   * Registers the theme definitions the preview sends (the manager bundle cannot load `src/themes/*.json`).
+   * Without it the list is the manager's own.
+   */
+  loadThemes?: (themes: unknown[]) => void
   /** Registry access for "New from…". */
   newTheme?: () => NewThemeContext
   /** True when Storybook runs its dev server (the server channel exists); false for a static build. */
@@ -28,6 +33,23 @@ interface Registry {
 export const registerThemeBuilder = (registry: Registry) => {
   registry.register(ADDON_ID, (api) => {
     const bases = registry.bases()
+    const listeners = new Set<() => void>()
+    if (registry.loadThemes) {
+      const load = registry.loadThemes
+      subscribeThemes(registry.channel, (themes) => {
+        load(themes)
+        listeners.forEach((l) => l())
+      })
+    }
+    // Re-renders the panel when the preview's themes arrive, so the base picker lists them.
+    const Live = ({ children }: { children: (bases: string[]) => React.ReactNode }) => {
+      const [, bump] = useReducer((n: number) => n + 1, 0)
+      useEffect(() => {
+        listeners.add(bump)
+        return () => void listeners.delete(bump)
+      }, [])
+      return <>{children(registry.bases())}</>
+    }
     const drafts = createDrafts(window.localStorage)
     const store = createStore(bases[0], connectOwner(registry.channel), drafts)
     // A share link: load the draft it carries as a draft of this browser, then drop the hash.
@@ -44,14 +66,18 @@ export const registerThemeBuilder = (registry: Registry) => {
       title: PANEL_TITLE,
       render: ({ active }: { active?: boolean }) =>
         active ? (
-          <Panel
-            store={store}
-            bases={bases}
-            newTheme={registry.newTheme?.()}
-            drafts={drafts}
-            save={registry.serverPresent ? createSaver(registry.channel) : undefined}
-            openStory={(id) => api.selectStory?.(id)}
-          />
+          <Live>
+            {(current) => (
+              <Panel
+                store={store}
+                bases={current}
+                newTheme={registry.newTheme?.()}
+                drafts={drafts}
+                save={registry.serverPresent ? createSaver(registry.channel) : undefined}
+                openStory={(id) => api.selectStory?.(id)}
+              />
+            )}
+          </Live>
         ) : null,
     })
     registry.add(TOOL_ID, {
