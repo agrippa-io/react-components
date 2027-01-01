@@ -15,11 +15,15 @@ export interface StepLinkRef {
 /** A linked step (prerequisite, dependent, child): `StepRefItem` plus its page id. */
 export interface StepRefListItem extends StepRefItem {
   stepId: string
+  /** Where its page is, as the app builds it. */
+  href: string
 }
 
 /** A linked stage (prerequisite, dependent): `StageRefItem` plus its page id. */
 export interface StageRefListItem extends StageRefItem {
   stageId: string
+  /** Where its page is, as the app builds it. */
+  href: string
 }
 
 export interface StepRefListProps {

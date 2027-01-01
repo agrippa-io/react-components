@@ -48,6 +48,7 @@ const stepId = (i: number) => `demo-1:${stepKey(i)}`
 export const buildStepRefListItem = defineFixture<StepRefListItem>((i) => ({
   key: stepKey(i),
   stepId: stepId(i),
+  href: `/steps/${stepId(i)}`,
   title: `Step ${i}`,
   status: 'planned',
 }))
@@ -55,6 +56,7 @@ export const buildStepRefListItem = defineFixture<StepRefListItem>((i) => ({
 export const buildStageRefListItem = defineFixture<StageRefListItem>((i) => ({
   key: fixtureId('s', i).slice(-2),
   stageId: `demo-1:${fixtureId('s', i).slice(-2)}`,
+  href: `/stages/demo-1:${fixtureId('s', i).slice(-2)}`,
   title: `Stage ${i}`,
   status: 'in_progress',
 }))
@@ -263,6 +265,7 @@ export const buildStageWave = defineFixture<StageWaveItem>((i) => ({
 export const buildStagePlanStep = defineFixture<StagePlanStepItem>((i) => ({
   key: stepKey(i),
   stepId: stepId(i),
+  href: `/steps/${stepId(i)}`,
   title: `Step ${i}`,
   status: 'planned',
   ready: true,
@@ -314,6 +317,7 @@ export const buildStageRun = defineFixture<StageRunItem>((i) => ({
 export const buildStageStepRow = defineFixture<StageStepRow>((i) => ({
   key: stepKey(i),
   stepId: stepId(i),
+  href: `/steps/${stepId(i)}`,
   title: `Step ${i}`,
   status: 'in_progress',
   depth: 0,

@@ -1,6 +1,6 @@
 {
   "name": "@agrippa-io/react-components",
-  "version": "0.13.0",
+  "version": "0.14.0",
   "type": "module",
   "files": [
     "/dist"
@@ -329,7 +329,7 @@
     {
       "name": "tracker.es.js, the /tracker entry file (brotli)",
       "path": "dist/tracker.es.js",
-      "limit": "1 kB"
+      "limit": "24 kB"
     },
     {
       "name": "provider.es.js, the /provider entry file (brotli)",

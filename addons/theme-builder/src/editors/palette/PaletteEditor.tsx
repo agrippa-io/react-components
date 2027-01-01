@@ -27,7 +27,7 @@ const Badge = ({ fg, bg, label }: { fg?: string; bg?: string; label: string }) =
 }
 
 /** The Palette tab: six intents with derived colours, background, text, divider and action, contrast beside each text pair. */
-export const PaletteEditor = ({ draft, mode, edit }: EditorProps) => {
+export const PaletteEditor = ({ draft, mode, edit, focus }: EditorProps) => {
   const built = useMemo(() => effectivePalette(draft, mode), [draft, mode])
   const base = useMemo(() => basePalette(draft, mode), [draft.base, mode])
   // While the draft does not build, show the base's values so the editor stays usable.
@@ -50,6 +50,7 @@ export const PaletteEditor = ({ draft, mode, edit }: EditorProps) => {
       draft={draft}
       mode={mode}
       edit={edit}
+      focus={focus}
       path={['mui', 'palette', ...path]}
       label={label}
       base={fallback}
