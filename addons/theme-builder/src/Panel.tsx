@@ -5,6 +5,7 @@ import { contrastTab } from './contrast'
 import { componentsTab } from './components'
 import { RawJson } from './raw'
 import { shapeTab } from './shape'
+import { tokensTab } from './tokens'
 import { SHEETS } from './constants'
 import { PaletteEditor } from './editors/palette'
 import { summarize } from './store'
@@ -40,7 +41,7 @@ export const defaultTabs: EditorTab[] = [
   { id: 'palette', title: 'Palette', render: (props) => <PaletteEditor {...props} /> },
   tab('typography', 'Typography'),
   shapeTab,
-  tab('tokens', 'Tokens'),
+  tokensTab,
   componentsTab,
   { id: 'json', title: 'Raw JSON', render: (props) => <RawJson {...props} /> },
   contrastTab,
