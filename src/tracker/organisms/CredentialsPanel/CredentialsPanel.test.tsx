@@ -94,4 +94,13 @@ describe('CredentialsPanel', () => {
     await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
     expect(p.onRemove).not.toHaveBeenCalled()
   })
+
+  it('Escape closes the remove dialog without removing', async () => {
+    const p = props()
+    renderTracker(<CredentialsPanel {...p} />)
+    await userEvent.click(screen.getByRole('button', { name: 'Remove Provider 1' }))
+    await userEvent.keyboard('{Escape}')
+    await vi.waitFor(() => expect(screen.queryByRole('dialog')).toBeNull())
+    expect(p.onRemove).not.toHaveBeenCalled()
+  })
 })
