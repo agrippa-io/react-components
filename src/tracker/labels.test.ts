@@ -66,3 +66,51 @@ describe('format', () => {
     )
   })
 })
+
+describe('run and merge labels', () => {
+  it('maps run and job states, groups and merge states', async () => {
+    const l = await import('./labels')
+    expect(l.RUN_STATE_LABEL.failed).toEqual({ label: 'Failed', tone: 'blocked' })
+    expect(l.JOB_STATE_LABEL.pending.tone).toBe('plan')
+    expect(l.RUN_GROUPS.map((g) => l.RUN_GROUP_LABEL[g])).toEqual([
+      'Blocked',
+      'Running',
+      'Idle',
+      'Complete',
+    ])
+    expect(l.MERGE_STATE_LABEL.waiting_checks).toBe('Waiting for checks')
+    expect(l.MERGE_STATE_TONE.unknown).toBe('plan')
+  })
+
+  it('says something only for a mode that does not merge by the graph', async () => {
+    const { mergeModeNotice } = await import('./labels')
+    expect(mergeModeNotice('on')).toBeNull()
+    expect(mergeModeNotice('observe')).toMatch(/on observe/)
+    expect(mergeModeNotice('off')).toMatch(/is off/)
+  })
+})
+
+describe('run formats', () => {
+  it('reads time since, durations, spans and job summaries', async () => {
+    const f = await import('./format')
+    const now = Date.parse('2026-01-15T12:00:00Z')
+    expect(f.since('2026-01-15T11:55:00Z', now)).toBe('5m ago')
+    expect(f.since('2026-01-15T09:00:00Z', now)).toBe('3h ago')
+    expect(f.since('2026-01-12T12:00:00Z', now)).toBe('3d ago')
+    expect(f.since('2026-01-16T12:00:00Z', now)).toBe('0m ago')
+    expect(f.formatRunDuration(45_000)).toBe('45s')
+    expect(f.formatRunDuration(12 * 60_000)).toBe('12m')
+    expect(f.formatRunDuration(65 * 60_000)).toBe('1h 05m')
+    expect(f.formatRunDuration(51 * 3_600_000)).toBe('2d 3h')
+    expect(f.formatSpan(40)).toBe('40 s')
+    expect(f.formatSpan(12 * 60)).toBe('12 min')
+    expect(f.formatSpan(65 * 60)).toBe('1 h 05 min')
+    expect(f.jobSummary({ pending: 0, running: 0, finished: 0, failed: 0 })).toBe('No jobs yet')
+    expect(f.jobSummary({ pending: 1, running: 1, finished: 3, failed: 1 })).toBe(
+      '3/6 jobs finished · 1 running · 1 failed · 1 pending',
+    )
+    expect(f.jobSummary({ pending: 0, running: 0, finished: 2, failed: 0 })).toBe(
+      '2/2 jobs finished',
+    )
+  })
+})
