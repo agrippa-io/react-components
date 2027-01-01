@@ -24,4 +24,4 @@ Molecules (design-system-tracker-1 3.4, `src/tracker/molecules`, exported here):
 
 The tracker's domain molecules live in `src/tracker/molecules` and are exported from `/tracker`: `StepRefList`, `StageRefList`, `StepUpDialog`, `CredentialDialog`, `EpicPriorityList` (with its arrangement functions) and `LiveSessionsMenu`. They take view models and callbacks, never a store or a router: links come as `href`s and render through the host's link component (`DesignSystemProvider`).
 
-Organisms (design-system-tracker-1 4.7, `src/tracker/organisms`, exported here): `ContributionGraph`, `EstimateChart`, `EstimateSummary`, `PhasePlan`, `PlayAllButton`, `PlayAllDialog`, `WorkGraph`, `ProposalReport`, `ProposalCompare`, `ProposalDiffView`; see `organisms/README.md`.
+Organisms (design-system-tracker-1 slice 04, `src/tracker/organisms`, exported here): see its README. The run helpers (`RUN_STATE_LABEL`, `jobSummary`, `runDuration`, `formatRunDuration`) are in `runs.ts`.
