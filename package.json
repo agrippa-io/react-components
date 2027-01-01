@@ -84,6 +84,11 @@
       "import": "./dist/tracker.es.js",
       "require": "./dist/tracker.cjs.js"
     },
+    "./provider": {
+      "types": "./dist/src/provider/index.d.ts",
+      "import": "./dist/provider.es.js",
+      "require": "./dist/provider.cjs.js"
+    },
     "./email": {
       "types": "./dist/src/components/templates/email/index.d.ts",
       "import": "./dist/email.es.js",
@@ -138,6 +143,9 @@
       ],
       "tracker": [
         "dist/src/tracker/index.d.ts"
+      ],
+      "provider": [
+        "dist/src/provider/index.d.ts"
       ],
       "email": [
         "dist/src/components/templates/email/index.d.ts"
@@ -319,6 +327,11 @@
     {
       "name": "tracker.es.js, the /tracker entry file (brotli)",
       "path": "dist/tracker.es.js",
+      "limit": "1 kB"
+    },
+    {
+      "name": "provider.es.js, the /provider entry file (brotli)",
+      "path": "dist/provider.es.js",
       "limit": "1 kB"
     },
     {

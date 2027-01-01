@@ -49,6 +49,7 @@ export default defineConfig({
         templates: './src/components/templates/index.ts',
         portal: './src/portal/index.ts',
         tracker: './src/tracker/index.ts',
+        provider: './src/provider/index.ts',
         email: './src/components/templates/email/index.ts',
       },
       name: '@agrippa-io/react-components', // Sets the name of the generated library.
