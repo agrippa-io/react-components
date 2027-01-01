@@ -9,7 +9,7 @@ import { Panel } from './Panel'
 import { createDrafts } from './drafts'
 import { createStore } from './store'
 import { draftFromHash } from './share'
-import { Tool, type PanelApi } from './Tool'
+import { DraftPicker, Tool, type PanelApi } from './Tool'
 
 interface Registry {
   register: (id: string, callback: (api: PanelApi) => void) => void
@@ -85,6 +85,12 @@ export const registerThemeBuilder = (registry: Registry) => {
       title: PANEL_TITLE,
       match: ({ viewMode }: { viewMode?: string }) => viewMode === 'story',
       render: () => <Tool api={api} />,
+    })
+    registry.add(`${TOOL_ID}-drafts`, {
+      type: types.TOOL,
+      title: 'Draft theme',
+      match: ({ viewMode }: { viewMode?: string }) => viewMode === 'story',
+      render: () => <DraftPicker store={store} drafts={drafts} />,
     })
   })
 }
