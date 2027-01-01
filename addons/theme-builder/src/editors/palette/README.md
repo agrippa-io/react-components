@@ -8,7 +8,6 @@ The Palette tab of the theme builder (theme-builder-1 step 2.2): `main` for prim
 
 ```tsx
 import { PaletteEditor } from './editors/palette'
-
 ;<PaletteEditor draft={draft} mode={mode} edit={edit} />
 ```
 

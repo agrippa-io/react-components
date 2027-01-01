@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useMemo } from 'react'
 import { ColourField, fieldState } from '../../fields'
 import type { EditorProps } from '../../Panel'
 import {
@@ -28,8 +28,8 @@ const Badge = ({ fg, bg, label }: { fg?: string; bg?: string; label: string }) =
 
 /** The Palette tab: six intents with derived colours, background, text, divider and action, contrast beside each text pair. */
 export const PaletteEditor = ({ draft, mode, edit }: EditorProps) => {
-  const built = effectivePalette(draft, mode)
-  const base = basePalette(draft, mode)
+  const built = useMemo(() => effectivePalette(draft, mode), [draft, mode])
+  const base = useMemo(() => basePalette(draft, mode), [draft.base, mode])
   // While the draft does not build, show the base's values so the editor stays usable.
   const shown = built ?? base
   const swatches = [
@@ -39,7 +39,12 @@ export const PaletteEditor = ({ draft, mode, edit }: EditorProps) => {
       ),
     ),
   ]
-  const field = (path: string[], label: string, fallback: string | undefined) => (
+  const field = (
+    path: string[],
+    label: string,
+    fallback: string | undefined,
+    withSwatches = false,
+  ) => (
     <ColourField
       key={path.join('.')}
       draft={draft}
@@ -48,7 +53,7 @@ export const PaletteEditor = ({ draft, mode, edit }: EditorProps) => {
       path={['mui', 'palette', ...path]}
       label={label}
       base={fallback}
-      swatches={swatches}
+      swatches={withSwatches ? swatches : undefined}
     />
   )
   const ground = colourOf(shown, 'background', 'default')
@@ -61,7 +66,7 @@ export const PaletteEditor = ({ draft, mode, edit }: EditorProps) => {
         return (
           <fieldset key={intent} data-testid={`palette-${intent}`}>
             <legend>{intent[0].toUpperCase() + intent.slice(1)}</legend>
-            {field([intent, 'main'], 'Main', main)}
+            {field([intent, 'main'], 'Main', main, true)}
             {DERIVED.map((key) => {
               const path = ['mui', 'palette', intent, key] as const
               const derived = !fieldState({ draft, mode, path }).changed

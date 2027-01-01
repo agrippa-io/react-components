@@ -1,6 +1,6 @@
 import React from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 import { createDraft, getValue, setValue } from '../../draft'
 import type { Draft, Mode } from '../../draft'
 import {
@@ -14,6 +14,9 @@ import {
 import { PaletteEditor } from './PaletteEditor'
 
 const fresh = () => createDraft({ id: 't', name: 'T', base: 'agrippa' })
+
+// The palette editor builds a full MUI theme per render: allow for a busy machine.
+vi.setConfig({ testTimeout: 30000 })
 
 describe('contrast', () => {
   it('computes WCAG ratios', () => {

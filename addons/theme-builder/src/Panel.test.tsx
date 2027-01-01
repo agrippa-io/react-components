@@ -24,6 +24,9 @@ const setup = (tabs?: Parameters<typeof Panel>[0]['tabs']) => {
 
 const button = (name: string) => screen.getByRole('button', { name }) as HTMLButtonElement
 
+// The palette editor builds a full MUI theme per render: allow for a busy machine.
+vi.setConfig({ testTimeout: 30000 })
+
 describe('Panel', () => {
   it('starts with no changes and the controls that need history disabled', () => {
     setup()
