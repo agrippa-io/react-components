@@ -7,6 +7,19 @@ import { epicTracker } from './epic-tracker'
 const modes = ['light', 'dark'] as const
 const plain = <T>(value: T): T => JSON.parse(JSON.stringify(value))
 
+// The two palette colours changed for WCAG AA (design-system-1 fu-2); the rest is the snapshot.
+const aa = {
+  light: { info: { main: '#0277bd', light: 'rgb(52, 146, 202)', dark: 'rgb(1, 83, 132)' } },
+  dark: { secondary: { main: '#ce93d8', light: 'rgb(215, 168, 223)', dark: '#ba68c8' } },
+}
+
+const withAa = (palette: Record<string, unknown>, mode: 'light' | 'dark') => {
+  const out: Record<string, unknown> = { ...palette }
+  for (const [name, c] of Object.entries(aa[mode]))
+    out[name] = { ...(palette[name] as object), ...c }
+  return out
+}
+
 describe('epic-tracker definition', () => {
   it('sets the shell layout tokens (232 px nav, 64 px bar)', () => {
     for (const m of modes)
@@ -25,7 +38,8 @@ describe('epic-tracker definition', () => {
     it.each(['palette', 'shape', 'typography', 'components'] as const)(
       'matches the createAppTheme snapshot: %s',
       (key) => {
-        expect(plain(theme[key])).toEqual(expected[key])
+        const want = key === 'palette' ? withAa(expected.palette, mode) : expected[key]
+        expect(plain(theme[key])).toEqual(want)
       },
     )
 
