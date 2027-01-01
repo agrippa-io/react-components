@@ -134,3 +134,7 @@ Four stories draw a whole level on one canvas, so one edit in the Theme panel is
 `yarn token-usage` scans `src/` for the theme keys each file reads and writes `addons/theme-builder/token-usage.json`; each field of the panel shows "Used by (n)" for its value. See [`src/usage/README.md`](src/usage/README.md). A unit test fails when the committed file is stale.
 
 - **Tokens tab (2.5):** `src/tokens/` edits the mode's `tokens`: status tones, chart colours, surfaces, lines, font stacks, sizes, layout and the named colours of a base theme (the dev-portal's), each with a field of the kit. See `src/tokens/README.md`.
+
+## Before and after (step 3.3)
+
+The toolbar's **Compare** switch (`themeCompare` global, `src/compare/`) draws the story on the draft's base theme and on the draft, side by side or behind a draggable divider. See `src/compare/README.md`.

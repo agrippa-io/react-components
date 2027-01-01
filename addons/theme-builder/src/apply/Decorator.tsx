@@ -5,9 +5,10 @@ import { getDesignTheme, resolveThemeMode, systemPrefersDark } from '../../../..
 import type { ThemeMode } from '../../../../src/theme'
 import type { Applier } from './apply'
 import type { ThemeBuilderState } from '../channel'
+import { COMPARE_GLOBAL, Compare, resolveCompare } from '../compare'
 
 interface Context {
-  globals?: { mode?: ThemeMode }
+  globals?: { mode?: ThemeMode; [COMPARE_GLOBAL]?: string }
 }
 
 /**
@@ -22,6 +23,19 @@ export const createDraftDecorator =
     // Not DesignThemeProvider: it memoises on the id, so a rebuilt draft would not reach the
     // story. Reading the registry on every render picks the new build up with no remount.
     const mode = resolveThemeMode(context.globals?.mode ?? 'light', systemPrefersDark())
+    const compare = resolveCompare(context.globals?.[COMPARE_GLOBAL])
+    const base = getState().draft?.base
+    if (compare !== 'off' && base) {
+      return (
+        <Compare
+          mode={compare}
+          baseId={base}
+          draftId={id}
+          themeMode={context.globals?.mode ?? 'light'}
+          Story={Story}
+        />
+      )
+    }
     return (
       <ThemeProvider theme={getDesignTheme(id, mode)}>
         <Box sx={{ bgcolor: 'background.default', color: 'text.primary' }}>
