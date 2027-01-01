@@ -17,6 +17,8 @@ benefit from a hand-written narrative.
 
 ### Added
 
+- Theme builder (theme-builder-1): a Storybook addon (panel and toolbar tool) in `addons/theme-builder` that edits a theme live, checks contrast, and creates, shares, exports and saves themes. Released as 0.12.0. Guide: [docs/theme-builder.md](./docs/theme-builder.md). `DesignThemeProvider` accepts `?designTheme=` in dev mode only.
+
 - `@agrippa-io/react-components/provider`: the `DesignSystemProvider` on its own subpath, so an app can mount it without the root export (which bundles mjml). design-system-tracker-1 2.1.
 
 ## [0.8.0] - 2026-12-28
