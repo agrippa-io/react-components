@@ -5,8 +5,19 @@ import dts from 'vite-plugin-dts'
 import react from '@vitejs/plugin-react'
 import svgr from 'vite-plugin-svgr'
 import { storybookTest } from '@storybook/addon-vitest/vitest-plugin'
-import { themeIds } from './src/theme/registry'
+import { readdirSync, readFileSync } from 'fs'
+import { registerTheme, themeIds } from './src/theme/registry/registry'
+import { loadThemeFiles } from './src/theme/registry/themeFiles'
 import { storyMatrix } from './src/storybook/storyMatrix'
+// The saved themes of src/themes join the registry here too, so the screenshot matrix covers them.
+const themesDir = path.resolve(__dirname, 'src/themes')
+loadThemeFiles(
+  Object.fromEntries(
+    readdirSync(themesDir)
+      .filter((f) => f.endsWith('.json'))
+      .map((f) => [f, JSON.parse(readFileSync(path.join(themesDir, f), 'utf8'))]),
+  ),
+).forEach(registerTheme)
 // import { peerDependencies } from "./package.json";
 
 export default defineConfig({

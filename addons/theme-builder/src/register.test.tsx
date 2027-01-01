@@ -18,7 +18,7 @@ vi.mock('storybook/internal/components', () => ({
   IconButton: (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => <button {...props} />,
 }))
 
-const setup = (withNewTheme = false) => {
+const setup = (withNewTheme = false, serverPresent?: boolean) => {
   const added: Record<string, Record<string, any>> = {}
   const api = { togglePanel: vi.fn(), setSelectedPanel: vi.fn(), selectStory: vi.fn() }
   const ids: string[] = []
@@ -32,6 +32,7 @@ const setup = (withNewTheme = false) => {
     },
     channel: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
     bases: () => ['agrippa', 'dev-portal'],
+    serverPresent,
     ...(withNewTheme && {
       newTheme: () => ({ existingIds: ['agrippa', 'dev-portal'], resolveMode: () => ({}) }),
     }),
@@ -59,6 +60,16 @@ describe('registerThemeBuilder', () => {
     const { added } = setup(true)
     render(added[PANEL_ID].render({ active: true }))
     expect(screen.getByRole('button', { name: 'New from…' })).toBeTruthy()
+  })
+
+  it('offers "Save to repo" only when the server side is present', () => {
+    const on = setup(false, true)
+    const { unmount } = render(on.added[PANEL_ID].render({ active: true }))
+    expect(screen.getByRole('button', { name: 'Save to repo' })).toBeTruthy()
+    unmount()
+    const off = setup(false, false)
+    render(off.added[PANEL_ID].render({ active: true }))
+    expect(screen.queryByRole('button', { name: 'Save to repo' })).toBeNull()
   })
 
   it('shows the tool in story view only', () => {
