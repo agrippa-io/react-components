@@ -3,6 +3,7 @@ import { styled } from 'storybook/theming'
 import type { Draft, Mode, Path } from './draft'
 import { contrastTab } from './contrast'
 import { RawJson } from './raw'
+import { shapeTab } from './shape'
 import { SHEETS } from './constants'
 import { PaletteEditor } from './editors/palette'
 import { summarize } from './store'
@@ -37,7 +38,7 @@ const tab = (id: string, title: string): EditorTab => ({ id, title, render: plac
 export const defaultTabs: EditorTab[] = [
   { id: 'palette', title: 'Palette', render: (props) => <PaletteEditor {...props} /> },
   tab('typography', 'Typography'),
-  tab('shape', 'Shape and spacing'),
+  shapeTab,
   tab('tokens', 'Tokens'),
   tab('components', 'Components'),
   { id: 'json', title: 'Raw JSON', render: (props) => <RawJson {...props} /> },
