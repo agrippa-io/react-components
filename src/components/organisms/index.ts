@@ -1,5 +1,6 @@
 export * from './ReactHookFormStatePane'
 export * from './CommandPalette'
+export * from './OnboardingChecklist'
 export * from './ErrorBoundary'
 export * from './SideNav'
 export * from './DataTable'
