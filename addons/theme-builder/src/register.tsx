@@ -8,6 +8,7 @@ import { createSaver } from './save'
 import { Panel } from './Panel'
 import { createDrafts } from './drafts'
 import { createStore } from './store'
+import { draftFromHash } from './share'
 import { Tool, type PanelApi } from './Tool'
 
 interface Registry {
@@ -29,6 +30,15 @@ export const registerThemeBuilder = (registry: Registry) => {
     const bases = registry.bases()
     const drafts = createDrafts(window.localStorage)
     const store = createStore(bases[0], connectOwner(registry.channel), drafts)
+    // A share link: load the draft it carries as a draft of this browser, then drop the hash.
+    void draftFromHash(window.location.hash, new Set(drafts.list().map((r) => r.draft.id))).then(
+      (shared) => {
+        if (!shared) return
+        drafts.save(shared)
+        store.dispatch({ type: 'load', draft: shared })
+        window.history.replaceState(null, '', window.location.pathname + window.location.search)
+      },
+    )
     registry.add(PANEL_ID, {
       type: types.PANEL,
       title: PANEL_TITLE,

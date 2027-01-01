@@ -9,8 +9,14 @@
 ```ts
 import { startNewTheme, validateNewTheme } from './newtheme'
 
-const errors = validateNewTheme({ id: 'ocean', name: 'Ocean', base: 'agrippa', kind: 'extend' }, ids)
-const draft = startNewTheme({ id: 'ocean', name: 'Ocean', base: 'agrippa', kind: 'copy' }, { existingIds: ids, resolveMode })
+const errors = validateNewTheme(
+  { id: 'ocean', name: 'Ocean', base: 'agrippa', kind: 'extend' },
+  ids,
+)
+const draft = startNewTheme(
+  { id: 'ocean', name: 'Ocean', base: 'agrippa', kind: 'copy' },
+  { existingIds: ids, resolveMode },
+)
 ```
 
 `NewThemeDialog` is the form the panel opens; the store's `new` action replaces the draft and its undo history.

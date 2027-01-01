@@ -18,6 +18,7 @@ import type { DraftRecord, Drafts } from './drafts'
 import { createDraft, resolveDraft } from './draft'
 import { DRAFT_ID, summarize } from './store'
 import { SaveToRepo } from './save'
+import { ShareLink } from './share'
 import type { Saver } from './save'
 import type { Store } from './store'
 
@@ -154,6 +155,7 @@ export const Panel = ({
             New from…
           </button>
         )}
+        <ShareLink draft={draft} />
         {save && <SaveToRepo definition={resolveDraft(draft)} save={save} />}
         <TransferBar
           draft={draft}
