@@ -31,13 +31,7 @@ export interface EditorTab {
   render: (props: EditorProps) => React.ReactNode
 }
 
-const placeholder = (title: string) => () => (
-  <div data-testid="theme-builder-placeholder">The {title.toLowerCase()} editor opens here.</div>
-)
-
-const tab = (id: string, title: string): EditorTab => ({ id, title, render: placeholder(title) })
-
-/** The tabs of epic decision D5, empty until slice 02 replaces each `render`. */
+/** The tabs of epic decision D5, one editor per tab. */
 export const defaultTabs: EditorTab[] = [
   { id: 'palette', title: 'Palette', render: (props) => <PaletteEditor {...props} /> },
   typographyTab,
