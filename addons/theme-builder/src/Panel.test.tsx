@@ -180,4 +180,14 @@ describe('Panel', () => {
     setup()
     expect(screen.queryByRole('button', { name: 'New from…' })).toBeNull()
   })
+
+  it('loads an imported definition as the draft', async () => {
+    const { store } = setup()
+    const json = '{"id":"imp","name":"Imp","extends":"dev-portal","modes":{"light":{},"dark":{}}}'
+    fireEvent.change(screen.getByLabelText('Import file'), {
+      target: { files: [new File([json], 'imp.json')] },
+    })
+    await screen.findByDisplayValue('dev-portal')
+    expect(store.get().history.present).toMatchObject({ id: 'imp', base: 'dev-portal' })
+  })
 })
