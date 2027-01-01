@@ -95,3 +95,44 @@ describe('mergeDeep', () => {
     })
   })
 })
+
+describe('theme references', () => {
+  const def = (style: unknown): ThemeDefinition =>
+    ({
+      id: 'ref',
+      name: 'Ref',
+      modes: {
+        light: {
+          mui: {
+            components: {
+              MuiButton: {
+                styleOverrides: style,
+                variants: [{ props: { size: 'small' }, style: { margin: '{spacing(2)}' } }],
+              },
+            },
+          },
+        },
+        dark: {},
+      },
+    }) as unknown as ThemeDefinition
+
+  it('resolves {path} and {spacing(n)} against the built theme', () => {
+    const theme = createDesignTheme(
+      def({ root: { color: '{palette.primary.main}', padding: '{spacing(1)}' } }),
+      'light',
+    )
+    const button = theme.components?.MuiButton as any
+    expect(button.styleOverrides.root.color).toBe(theme.palette.primary.main)
+    expect(button.styleOverrides.root.padding).toBe(theme.spacing(1))
+    expect(button.variants[0].style.margin).toBe(theme.spacing(2))
+  })
+  it('leaves an unknown reference and ordinary strings as written', () => {
+    const theme = createDesignTheme(
+      def({ root: { color: '{palette.nope.main}', content: 'a {b} c' } }),
+      'light',
+    )
+    const root = (theme.components?.MuiButton as any).styleOverrides.root
+    expect(root.color).toBe('{palette.nope.main}')
+    expect(root.content).toBe('a {b} c')
+  })
+})
