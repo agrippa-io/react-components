@@ -94,3 +94,19 @@ import { SessionTranscript, SessionTerminalFrame } from '@agrippa-io/react-compo
 ## Runs and queues (4.6)
 
 `RunsTable`, `RunGraph` (SVG edges measured with a `ResizeObserver`), `RunShellList`, `JobDetail`, `CiQueuePanel`, `MergeQueuePanel` and `MergeEdgesSection` (the step page's "Merge order"; the graph drawing comes in as `graph`). Links go through the provider's `linkComponent` (`/runs/<id>?job=<job>` carries a query the host's link must turn into search). Label maps (`RUN_STATE_LABEL`, `JOB_STATE_LABEL`, `MERGE_STATE_LABEL`) and formatters (`since`, `formatRunDuration`, `formatSpan`, `jobSummary`) are exported with them. Stories `runs.story.tsx` and `queues.story.tsx` are tagged `!visual` until baselines are generated (needs Docker).
+## Inputs
+
+Inputs (4.5): `InputRequestCard`, `InputRequestsPanel` (with `InputRequestGroups`), `InputInbox`, `InputHistoryList` and `WaitingOnYouPanel`.
+
+- **Links** go through the provider's `linkComponent`; every `href` in the view model is built by the app (`/epics/<key>`, `/steps/<id>#input-request-<id>`).
+- **The clock** is the provider's `now()`. `InputRequestCard` counts its expiry down against it, re-reading every second while a request is open with an expiry; the `now` prop (ms) overrides it and stops the ticking. Stories and tests pass a fixed clock.
+- **Order is the container's.** `InputRequestsPanel` and `InputInbox` keep the order they are given (open first: blocking, then urgent, then the longest waiting; the inbox's epics by their most pressing request). They group by scope (panel) or epic (inbox), keeping that order inside each group. `orderRequests` stays in the app, which has the timestamps.
+- **The hash** is the container's: pass the request id from the address as `highlightId` and its closed group opens. The card's wrapper id is `inputRequestAnchor(id)`; the panel's is `INPUT_REQUESTS_ANCHOR`.
+
+```tsx
+<DesignSystemProvider linkComponent={RouterLink}>
+  <InputRequestsPanel level="step" requests={requests} onAnswer={(id, body) => answer(id, body)} />
+</DesignSystemProvider>
+```
+
+Stories: `inputs.story.tsx` (`Tracker/Organisms/Inputs`, epic-tracker theme, fixed clock).
