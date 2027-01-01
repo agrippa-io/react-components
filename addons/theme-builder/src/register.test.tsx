@@ -141,4 +141,25 @@ describe('registerThemeBuilder', () => {
     expect(window.location.hash).toBe('#other')
     window.location.hash = ''
   })
+
+  it('lists the saved drafts in a toolbar picker and loads the chosen one', () => {
+    window.localStorage.clear()
+    const a = createDraft({ id: 'a', name: 'Alpha', base: 'agrippa' })
+    const b = createDraft({ id: 'b', name: 'Beta', base: 'agrippa' })
+    window.localStorage.setItem(
+      STORAGE_KEY,
+      JSON.stringify([
+        { draft: a, updatedAt: 2 },
+        { draft: b, updatedAt: 1 },
+      ]),
+    )
+    const { added } = setup()
+    render(added[`${TOOL_ID}-drafts`].render())
+    const select = screen.getByTestId('theme-builder-draft-picker') as HTMLSelectElement
+    expect(select.value).toBe('a')
+    expect(Array.from(select.options).map((o) => o.text)).toEqual(['Alpha', 'Beta'])
+    fireEvent.change(select, { target: { value: 'b' } })
+    expect(select.value).toBe('b')
+    window.localStorage.clear()
+  })
 })
