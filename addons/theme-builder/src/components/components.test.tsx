@@ -1,11 +1,11 @@
 import React from 'react'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
-import { createDraft, createHistory, commit, getValue } from '../draft'
+import { createDraft, createHistory, commit, getValue, setValue } from '../draft'
 import type { Draft } from '../draft'
 import { COMPONENTS, findComponent } from './propTable'
 import { completionsFor, parseSlotJson } from './slotJson'
-import { ComponentsView } from './ComponentsTab'
+import { ComponentsView, componentsTab } from './ComponentsTab'
 
 describe('prop table', () => {
   it('covers the components the apps use', () => {
@@ -115,5 +115,25 @@ describe('ComponentsView', () => {
     area.setSelectionRange(17, 17)
     fireEvent.click(screen.getAllByLabelText(/^Insert palette\.primary\.main$/)[0])
     expect(light(['MuiButton', 'styleOverrides', 'root', 'color'])).toMatch(/^#/)
+  })
+  it('shows a value changed elsewhere (undo) and survives an unknown base', () => {
+    const d0 = createDraft({ id: 't', name: 'T', base: 'agrippa' })
+    const { rerender } = render(<ComponentsView draft={d0} mode="light" edit={() => {}} />)
+    const d1 = setValue(d0, 'light', ['mui', 'components', 'MuiButton', 'styleOverrides'], {
+      root: { color: 'red' },
+    })
+    rerender(<ComponentsView draft={d1} mode="light" edit={() => {}} />)
+    expect(
+      (screen.getByLabelText('MuiButton styleOverrides') as HTMLTextAreaElement).value,
+    ).toContain('red')
+    rerender(
+      <ComponentsView draft={{ ...d1, base: 'no-such-theme' }} mode="light" edit={() => {}} />,
+    )
+    expect(screen.getByTestId('theme-builder-components')).toBeTruthy()
+  })
+  it('is a panel tab', () => {
+    const d = createDraft({ id: 't', name: 'T', base: 'agrippa' })
+    render(<>{componentsTab.render({ draft: d, mode: 'light', edit: () => {} })}</>)
+    expect(screen.getByLabelText('Component')).toBeTruthy()
   })
 })

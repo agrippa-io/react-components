@@ -102,7 +102,7 @@ const JsonSlot = ({
   const area = useRef<HTMLTextAreaElement>(null)
   // Put a resolved theme value, quoted, at the caret (or the end).
   const insert = (value: string) => {
-    const at = area.current?.selectionStart ?? text.length
+    const at = area.current!.selectionStart
     change(`${text.slice(0, at)}${JSON.stringify(value)}${text.slice(at)}`)
   }
 
