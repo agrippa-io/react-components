@@ -1,6 +1,8 @@
 import React, { useRef, useState } from 'react'
 import type { Draft } from '../draft'
 import type { RawIssue } from '../raw'
+import { exportTokensFile, importTokens } from '../interchange'
+import type { TokenFormat } from '../interchange'
 import { exportFile, importJson } from './transfer'
 import type { ExportFormat, ExportedFile } from './transfer'
 
@@ -34,9 +36,21 @@ export interface TransferBarProps {
 /** Export the draft as JSON or TypeScript; import a JSON definition as the draft, listing what is wrong with it. */
 export const TransferBar = ({ draft, bases, load, save = download }: TransferBarProps) => {
   const input = useRef<HTMLInputElement>(null)
+  const tokens = useRef<HTMLInputElement>(null)
   const [issues, setIssues] = useState<RawIssue[]>([])
 
   const exportAs = (format: ExportFormat) => save(exportFile(draft, format))
+
+  const tokensAs = (format: TokenFormat) => save(exportTokensFile(draft, format))
+
+  const onTokens = async (file: File | undefined) => {
+    if (!file) return
+    const result = importTokens(await readText(file), draft)
+    if (result.ok) {
+      setIssues([])
+      load(result.draft)
+    } else setIssues(result.issues)
+  }
 
   const onFile = async (file: File | undefined) => {
     if (!file) return
@@ -58,6 +72,26 @@ export const TransferBar = ({ draft, bases, load, save = download }: TransferBar
       <button type="button" onClick={() => input.current?.click()}>
         Import JSON
       </button>
+      <button type="button" onClick={() => tokensAs('dtcg')}>
+        Export W3C tokens
+      </button>
+      <button type="button" onClick={() => tokensAs('figma')}>
+        Export Figma variables
+      </button>
+      <button type="button" onClick={() => tokens.current?.click()}>
+        Import tokens
+      </button>
+      <input
+        ref={tokens}
+        type="file"
+        accept="application/json,.json"
+        aria-label="Import tokens file"
+        hidden
+        onChange={(e) => {
+          void onTokens(e.target.files?.[0])
+          e.target.value = ''
+        }}
+      />
       <input
         ref={input}
         type="file"
