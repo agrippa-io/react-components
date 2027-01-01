@@ -26,6 +26,7 @@ export type Action =
   | { type: 'undo' }
   | { type: 'redo' }
   | { type: 'reset' }
+  | { type: 'new'; draft: Draft }
 
 export const initialState = (base: string): PanelState => ({
   history: createHistory(createDraft({ id: DRAFT_ID, name: 'Draft', base })),
@@ -52,6 +53,8 @@ const step = (state: PanelState, action: Action): PanelState => {
       return { ...state, history: undo(state.history) }
     case 'redo':
       return { ...state, history: redo(state.history) }
+    case 'new':
+      return { ...state, mode: 'light', history: createHistory(action.draft) }
     case 'reset':
       return {
         ...state,
@@ -83,7 +86,8 @@ export interface Store {
 export const createStore = (base: string, owner: Owner): Store => {
   let state = initialState(base)
   const listeners = new Set<() => void>()
-  const publish = () => owner.publish({ draft: state.history.present, selectedId: DRAFT_ID })
+  const publish = () =>
+    owner.publish({ draft: state.history.present, selectedId: state.history.present.id })
   publish()
   return {
     get: () => state,

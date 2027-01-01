@@ -18,7 +18,7 @@ vi.mock('storybook/internal/components', () => ({
   IconButton: (props: React.ButtonHTMLAttributes<HTMLButtonElement>) => <button {...props} />,
 }))
 
-const setup = () => {
+const setup = (withNewTheme = false) => {
   const added: Record<string, Record<string, any>> = {}
   const api = { togglePanel: vi.fn(), setSelectedPanel: vi.fn(), selectStory: vi.fn() }
   const ids: string[] = []
@@ -32,6 +32,9 @@ const setup = () => {
     },
     channel: { emit: vi.fn(), on: vi.fn(), off: vi.fn() },
     bases: () => ['agrippa', 'dev-portal'],
+    ...(withNewTheme && {
+      newTheme: () => ({ existingIds: ['agrippa', 'dev-portal'], resolveMode: () => ({}) }),
+    }),
   })
   return { added, api, ids }
 }
@@ -50,6 +53,12 @@ describe('registerThemeBuilder', () => {
     expect(added[PANEL_ID].render({ active: false })).toBeNull()
     render(added[PANEL_ID].render({ active: true }))
     expect(screen.getByTestId('theme-builder-panel')).toBeTruthy()
+  })
+
+  it('offers "New from…" when the registry gives access', () => {
+    const { added } = setup(true)
+    render(added[PANEL_ID].render({ active: true }))
+    expect(screen.getByRole('button', { name: 'New from…' })).toBeTruthy()
   })
 
   it('shows the tool in story view only', () => {

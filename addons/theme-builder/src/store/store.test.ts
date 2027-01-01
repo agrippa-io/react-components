@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest'
-import { setValue } from '../draft'
+import { createDraft, setValue } from '../draft'
 import { createStore, DRAFT_ID, initialState, reduce, summarize } from './store'
 
 const edit = (value: string) => ({
@@ -68,5 +68,21 @@ describe('createStore', () => {
     store.subscribe(listener)
     store.dispatch({ type: 'undo' })
     expect(listener).not.toHaveBeenCalled()
+  })
+})
+
+describe('new draft', () => {
+  it('replaces the draft and its history, and publishes it under its own id', () => {
+    const owner = { publish: vi.fn(), dispose: vi.fn() }
+    const store = createStore('agrippa', owner)
+    store.dispatch({ type: 'mode', mode: 'dark' })
+    store.dispatch({
+      type: 'new',
+      draft: createDraft({ id: 'ocean', name: 'Ocean', base: 'dev-portal' }),
+    })
+    expect(store.get().history.present.id).toBe('ocean')
+    expect(store.get().history.past).toEqual([])
+    expect(store.get().mode).toBe('light')
+    expect(owner.publish).toHaveBeenLastCalledWith(expect.objectContaining({ selectedId: 'ocean' }))
   })
 })

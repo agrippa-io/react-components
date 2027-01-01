@@ -3,6 +3,7 @@ import { types } from 'storybook/manager-api'
 import { ADDON_ID, PANEL_ID, PANEL_TITLE, TOOL_ID } from './constants'
 import { connectOwner } from './channel'
 import type { ChannelLike } from './channel'
+import type { NewThemeContext } from './newtheme'
 import { Panel } from './Panel'
 import { createStore } from './store'
 import { Tool, type PanelApi } from './Tool'
@@ -14,6 +15,8 @@ interface Registry {
   channel: ChannelLike
   /** Ids of the themes a draft can build on (the draft itself excluded). */
   bases: () => string[]
+  /** Registry access for "New from…". */
+  newTheme?: () => NewThemeContext
 }
 
 /** Registers the Theme panel and the toolbar tool that opens it. */
@@ -26,7 +29,12 @@ export const registerThemeBuilder = (registry: Registry) => {
       title: PANEL_TITLE,
       render: ({ active }: { active?: boolean }) =>
         active ? (
-          <Panel store={store} bases={bases} openStory={(id) => api.selectStory?.(id)} />
+          <Panel
+            store={store}
+            bases={bases}
+            newTheme={registry.newTheme?.()}
+            openStory={(id) => api.selectStory?.(id)}
+          />
         ) : null,
     })
     registry.add(TOOL_ID, {
