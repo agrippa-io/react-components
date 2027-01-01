@@ -8,6 +8,8 @@ import { chromium } from 'playwright'
 import {
   FREEZE_CSS,
   matrixFrom,
+  onlyTheme,
+  themeFromArgs,
   actualPath,
   baselinePath,
   same,
@@ -18,6 +20,7 @@ import {
 
 const root = process.cwd()
 const update = process.argv.includes('--update')
+const only = themeFromArgs(process.argv.slice(2))
 const dir = path.join(root, 'storybook-static')
 const TYPES = {
   '.html': 'text/html',
@@ -55,13 +58,14 @@ await probe.waitForFunction(
   undefined,
   { timeout: 30000 },
 )
-const MATRIX = matrixFrom(
+const ALL = matrixFrom(
   await probe.evaluate(
     () => window.__STORYBOOK_PREVIEW__.storyStoreValue.projectAnnotations.globalTypes,
   ),
 )
 await probe.close()
-if (!MATRIX.length) throw new Error('visual: the preview lists no theme or mode')
+if (!ALL.length) throw new Error('visual: the preview lists no theme or mode')
+const MATRIX = onlyTheme(ALL, only)
 const failures = []
 const written = new Set()
 
@@ -153,7 +157,8 @@ const walk = (d) =>
         .readdirSync(d, { withFileTypes: true })
         .flatMap((e) => (e.isDirectory() ? walk(path.join(d, e.name)) : [path.join(d, e.name)]))
     : []
-const stale = walk(path.join(root, '__screenshots__')).filter(
+// With --theme only that theme's folder is compared: the others were not captured.
+const stale = walk(path.join(root, '__screenshots__', only ?? '')).filter(
   (f) => f.endsWith('.png') && !written.has(f),
 )
 if (update) {
