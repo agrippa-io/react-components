@@ -116,6 +116,14 @@ describe('ComponentsView', () => {
     fireEvent.click(screen.getAllByLabelText(/^Insert palette\.primary\.main$/)[0])
     expect(light(['MuiButton', 'styleOverrides', 'root', 'color'])).toMatch(/^#/)
   })
+  it('inserts a theme reference', () => {
+    render(<Harness />)
+    const area = screen.getByLabelText('MuiButton styleOverrides') as HTMLTextAreaElement
+    fireEvent.change(area, { target: { value: '{"root":{"color":}}' } })
+    area.setSelectionRange(17, 17)
+    fireEvent.click(screen.getAllByLabelText('Insert reference palette.primary.main')[0])
+    expect(light(['MuiButton', 'styleOverrides', 'root', 'color'])).toBe('{palette.primary.main}')
+  })
   it('shows a value changed elsewhere (undo) and survives an unknown base', () => {
     const d0 = createDraft({ id: 't', name: 'T', base: 'agrippa' })
     const { rerender } = render(<ComponentsView draft={d0} mode="light" edit={() => {}} />)

@@ -14,4 +14,5 @@ plus `tokens` for what MUI has no key for.
 
 A definition survives `JSON.parse(JSON.stringify(d))`. Anything MUI builds with
 a function (a `styleOverrides` callback) is applied by the builder (3.2), not
-stored. Tests: `definition.test.ts`.
+stored. Its stored form is a reference string that is exactly `{palette.primary.main}` or
+`{spacing(2)}` in `components`: `createDesignTheme` resolves it against the built theme. Tests: `definition.test.ts`.
