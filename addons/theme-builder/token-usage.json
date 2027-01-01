@@ -99,6 +99,7 @@
       "src/components/molecules/Usage/UsageChart/UsageChart.tsx",
       "src/components/molecules/Usage/UsageTile/UsageTile.tsx",
       "src/components/organisms/CommandPalette/CommandPalette.tsx",
+      "src/components/organisms/OnboardingChecklist/OnboardingChecklist.tsx",
       "src/components/templates/AuthTemplate/AuthTemplate.tsx",
       "src/tracker/molecules/EpicFilters/EpicFilters.tsx",
       "src/tracker/molecules/SettingRow/SettingRow.tsx"
@@ -260,6 +261,11 @@
       "colors": 0,
       "fontSizes": 1,
       "radii": 0
+    },
+    "src/components/organisms/OnboardingChecklist/OnboardingChecklist.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
     },
     "src/components/organisms/ReactHookFormStatePane/components/FormStateTable.tsx": {
       "colors": 1,
