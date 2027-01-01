@@ -113,7 +113,8 @@ What is in place, confirmed with `yarn build:storybook` (the built manager conta
 
 - `preset.js` (plain ESM) adds `manager.tsx` to `managerEntries` and `preview.ts` to `previewAnnotations`; `.storybook/main.js` lists `'../addons/theme-builder'` in `addons`. The TypeScript entries are compiled by Storybook's own bundlers, so no extra build step is needed (the open choice from the spike is settled).
 - `manager.tsx` registers one addon (`agrippa/theme-builder`) with a **Theme** panel (`src/Panel.tsx`, an empty frame drawn with `storybook/theming`) and a toolbar tool (`src/Tool.tsx`) that shows the bottom panel and selects the Theme tab. Registration is in `src/register.tsx` so it can be tested with a fake registry.
-- `preview.ts` exports an empty `decorators` list; the channel (1.4) and the decorator (1.5) fill it.
+- `preview.ts` exports `draftDecorator` (not `decorators`) and the globals. `.storybook/preview.js` lists it **first** in `decorators`, ahead of `withDesignSystem`: the first decorator is the innermost, so the draft's theme sits inside the selected theme's provider and wins. Listed as an addon decorator, or after `withDesignSystem`, the story keeps its own theme and no edit shows (found by the browser test).
+- `manager.tsx` reads `addons.getChannel()` when a callback runs (a getter), because the manager sets its channel after the addon bundles load; read at import it is not the real channel and the preview never gets the draft.
 - The channel protocol (events, `connectOwner`, `connectFollower`) is in `src/channel/` (step 1.4).
 - Tests live beside the sources (`addons/theme-builder/src/*.test.tsx`), run in the `unit` Vitest project and count in the 100 % coverage gate. Entry files (`manager.tsx`, `preview.ts`, `preset.js`) hold no logic and sit outside the gate, (`preset.js` has its own test).
 
@@ -151,3 +152,7 @@ The panel's **New from…** button (`src/newtheme`) picks a base, asks for a nam
 - The server accepts only an id matching `^[a-z][a-z0-9-]*$`, checks the file stays inside `src/themes/`, validates with `parseThemeDefinition` (built from the TypeScript source with esbuild) and writes `src/themes/<id>.json` with two-space formatting. The panel shows the file and a git summary (`new file`, or `git diff --shortstat`).
 - `agrippa`, `dev-portal` and `epic-tracker` need a confirmation that names the apps using them.
 - The registry loads every file of `src/themes` (`src/theme/registry/files.ts`); see `src/themes/README.md`.
+
+## Browser tests
+
+`yarn test:addon` (`scripts/test-addon.mjs`, in `ci:local` after `build:storybook`) serves the built Storybook and drives it with Playwright: opens the Theme panel, edits `primary.main` and checks the computed background of the atoms sheet's avatar (drawn in `palette.primary.main`) changes, undo and redo, the share link (and that a new page opens the same draft), JSON export and JSON import. It needs a browser (`npx playwright install chromium`); `--no-build` reuses `storybook-static`. Theme files are read with `import.meta.glob` in the preview only; the manager bundle lists the built-in themes as bases.

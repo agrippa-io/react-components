@@ -16,7 +16,10 @@ const batcher = createBatcher((state) => {
 })
 const follower = connectFollower(channel, batcher.push)
 
-export const decorators = [createDraftDecorator(applier, follower.get)]
+// Not exported as `decorators`: the addon's decorators do not end up inside the project's
+// selector (`withDesignSystem`), which would then draw its own theme over the draft.
+// `.storybook/preview.js` lists this one first (the innermost) ahead of `withDesignSystem`.
+export const draftDecorator = createDraftDecorator(applier, follower.get)
 
 // Before/after (3.3): a toolbar switch; it applies while a draft is selected.
 export const globalTypes = {
