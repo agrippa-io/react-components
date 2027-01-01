@@ -45,10 +45,7 @@ export interface FigmaCollection {
 }
 
 const at = (value: unknown, path: Path): unknown =>
-  path.reduce<unknown>(
-    (v, k) => (v !== null && typeof v === 'object' ? (v as Record<string, unknown>)[k] : undefined),
-    value,
-  )
+  path.reduce<unknown>((v, k) => (v as Record<string, unknown> | null | undefined)?.[k], value)
 
 const walk = (value: unknown, path: Path, out: Leaf[]): void => {
   if (typeof value === 'string' || (typeof value === 'number' && Number.isFinite(value))) {

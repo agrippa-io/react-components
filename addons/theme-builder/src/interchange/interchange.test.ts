@@ -91,4 +91,32 @@ describe('interchange', () => {
     expect(r.ok && r.applied).toBeGreaterThan(0)
     expect(importTokens(exportDtcg(draft), base).ok).toBe(true)
   })
+
+  it('exchanges arrays, font families, rgb colours and Figma colour objects', () => {
+    let d = setValue(base, 'light', ['tokens', 'chart', 0], '#111111')
+    d = setValue(d, 'light', ['tokens', 'font', 'body'], 'Inter, sans-serif')
+    d = setValue(d, 'light', ['mui', 'palette', 'text', 'primary'], 'rgb(1, 2, 3)')
+    const t = JSON.parse(exportDtcg(d))
+    expect(t.light.tokens.chart['0']).toEqual({ $type: 'color', $value: '#111111' })
+    expect(t.light.tokens.font.body.$type).toBe('fontFamily')
+    const back = importDtcg(exportDtcg(d), base)
+    expect(back.ok && getValue(back.draft, 'light', ['tokens', 'chart', 0])).toBe('#111111')
+    const figma = importFigma(
+      JSON.stringify({
+        variables: [
+          { name: 'mui/palette/primary/main', valuesByMode: { dark: { r: 1, g: 0, b: 0 } } },
+        ],
+      }),
+      base,
+    )
+    expect(figma.ok && getValue(figma.draft, 'dark', primary)).toBe('#ff0000')
+  })
+
+  it('reads alpha colours, skips non-object tokens and maps numeric Figma names', () => {
+    expect(parseColor('#11223344')).toMatchObject({ a: 0x44 / 255 })
+    expect(importDtcg('{"light":{"a":1}}', base)).toMatchObject({ ok: true, applied: 0 })
+    const d = setValue(base, 'light', ['tokens', 'chart', 1], '#222222')
+    const r = importFigma(exportFigma(d), base)
+    expect(r.ok && getValue(r.draft, 'light', ['tokens', 'chart', 1])).toBe('#222222')
+  })
 })
