@@ -118,3 +118,20 @@ describe('PaletteEditor', () => {
     )
   })
 })
+
+describe('focus from a tab jump', () => {
+  it('scrolls to and focuses the field the path names', () => {
+    const scroll = vi.fn()
+    Element.prototype.scrollIntoView = scroll
+    render(
+      <PaletteEditor
+        draft={fresh()}
+        mode="light"
+        edit={() => {}}
+        focus={['mui', 'palette', 'text', 'primary']}
+      />,
+    )
+    expect(scroll).toHaveBeenCalled()
+    expect(document.activeElement).toBe(screen.getByLabelText('primary value'))
+  })
+})

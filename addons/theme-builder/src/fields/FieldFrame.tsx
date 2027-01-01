@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { getValue, isLinked, pathKey, resetValue, setLinked, setValue } from '../draft'
 import type { Draft, Mode, Path } from '../draft'
 import { UsedBy } from '../usage'
@@ -16,6 +16,8 @@ export interface FieldProps {
   base?: JsonValue
   /** Hide the light / dark link switch (for values that exist in one mode only). */
   noLink?: boolean
+  /** The path a tab jump named: the field at this path scrolls into view and takes focus. */
+  focus?: Path
 }
 
 /** The value a field shows, whether the draft changed it, and whether it is linked. */
@@ -42,8 +44,17 @@ export const FieldFrame = (props: FieldProps & { children: React.ReactNode }) =>
   const { mode, edit, path, label, noLink, children } = props
   const { changed, linked } = fieldState(props)
   const id = pathKey(path)
+  const ref = useRef<HTMLDivElement>(null)
+  const focused = props.focus !== undefined && pathKey(props.focus) === id
+  useEffect(() => {
+    if (!focused || !ref.current) return
+    ref.current.scrollIntoView?.({ block: 'center' })
+    ref.current.querySelector<HTMLElement>('input[type="text"], input:not([type])')?.focus()
+  }, [focused, props.focus])
   return (
     <div
+      ref={ref}
+      data-focused={focused || undefined}
       data-testid={`field-${id}`}
       style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '4px 0' }}
     >
