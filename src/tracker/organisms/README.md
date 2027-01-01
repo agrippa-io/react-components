@@ -1,0 +1,36 @@
+# Tracker organisms
+
+The Epic Tracker's panels, moved in from `react-epic-tracker` (design-system-tracker-1 slice 04). Each takes a view model from `../types` and callbacks; none reads a store, a router, a query or an API type. Exported through the `/tracker` entry point.
+
+## Overview
+
+Dashboard and proposals (4.7):
+
+| Organism | What it shows | Data in | Out |
+|---|---|---|---|
+| `ContributionGraph` | GitHub-style graph of delivered work, with the breakdown by kind | `range`, `days`, `limitDays`, `today` (`YYYY-MM-DD` or ISO) | `onRangeChange` |
+| `EstimateChart` | Estimated against actual time as two step lines, stage markers and a table | `stages`, `now` (ISO), `paceMinutes`, `paceName` | none |
+| `EstimateSummary` | Open epics, open steps, time to complete, the pace picker | `summary`, `assumptions`, `controls` | the controls' callbacks |
+| `PhasePlan` | The recommended order of open epics, with the weights | `plan` | none |
+| `PlayAllButton`, `PlayAllDialog` | Tick the epics autopilot may pick up | `rows`, flags | `onToggle`, `onRecommendedChange`, `onConfirm`, `onClose` |
+| `WorkGraph` | Stages and dependencies left to right, with activity and figures on each card | `graph`, `activity`, `hrefs`, `reorder` | `onReorder(layout)` |
+| `ProposalReport` | Scores, recommendations by priority, the audit matrix by repo | `report` | none |
+| `ProposalCompare`, `ProposalDiffView` | "Compare with": pick another proposal and read what changed | `current`, `proposals`, `otherId`, `diff`, `loading`, `error` | `onOtherChange(id)` |
+
+## Usage
+
+```tsx
+import { WorkGraph } from '@agrippa-io/react-components/tracker'
+
+<WorkGraph graph={graph} hrefs={{ '01': '/stages/demo:01' }} onReorder={(layout) => save(layout)} />
+```
+
+- Links go through the provider's `linkComponent`, so the host's router navigates.
+- Colours come from `theme.tokens` (`status`, `chart`, `line`, `surface`, `text.muted`, `accent`, `limit`, `font`), never a literal. The library's `epic-tracker` theme supplies them.
+- The container fetches, maps API types to the view models and decides what to show. What the component needs to *draw* its model stays with it: the contributions grid (`ContributionGraph/grid.ts`), the estimate series and axis scale (`EstimateChart/series.ts`, `scale.ts`) and the graph's layout, figures and stage arrangement rules (`WorkGraph/layout.ts`, `metrics.ts`, `reorder.ts`), because the prop types fix the raw model as the input.
+- `orderComparison(current, other)` (from `ProposalCompare`) says which of two proposals is the baseline; the container uses it to ask for the right diff.
+- `WorkGraph` keeps its pointer-drag reorder. It reports the new arrangement (`string[][]`, stages of node keys) through `onReorder` and shows the reason for a refused drop itself.
+
+## Stories
+
+`dashboard.story.tsx` and `proposals.story.tsx` show each organism and its states in the `epic-tracker` theme. They are tagged `!visual` until their screenshot baselines are captured (`yarn test:visual:update`, needs Docker).
