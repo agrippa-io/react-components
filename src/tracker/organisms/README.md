@@ -17,6 +17,16 @@ Dashboard and proposals (4.7):
 | `ProposalReport` | Scores, recommendations by priority, the audit matrix by repo | `report` | none |
 | `ProposalCompare`, `ProposalDiffView` | "Compare with": pick another proposal and read what changed | `current`, `proposals`, `otherId`, `diff`, `loading`, `error` | `onOtherChange(id)` |
 
+Session panels (4.4): `SessionHeader`, `SessionsPanel` (the epic → stage → step tree), `SessionTranscript` with `ToolCallItem`, `SessionComposer`, `SessionCredentialsPanel`, and `SessionTerminalFrame`.
+
+Links go through the provider's `linkComponent` (`to` is an href the app built). Colours come from `theme.tokens`. The app maps its API types to the view models (D3) and keeps the label and status logic that needs the API shape.
+
+## Use cases
+
+- A session page: `SessionHeader`, `SessionTranscript`, `SessionComposer` and the terminal.
+- The sessions of an epic, stage or step: `SessionsPanel`.
+- Which credential a session would get: `SessionCredentialsPanel`.
+
 ## Usage
 
 ```tsx
@@ -34,3 +44,17 @@ import { WorkGraph } from '@agrippa-io/react-components/tracker'
 ## Stories
 
 `dashboard.story.tsx` and `proposals.story.tsx` show each organism and its states in the `epic-tracker` theme. They are tagged `!visual` until their screenshot baselines are captured (`yarn test:visual:update`, needs Docker).
+
+import { SessionTranscript, SessionTerminalFrame } from '@agrippa-io/react-components/tracker'
+
+<SessionTranscript entries={entries} renderMarkdown={(text) => <MyMarkdown text={text} />} />
+<SessionTerminalFrame {...frame} surface={<XtermHost />} />
+```
+
+- `SessionTranscript` draws markdown with the library's `MarkdownView` unless `renderMarkdown` is given.
+- `SessionHeader` takes a `liveIndicator` slot until the live indicator moves to the library (4.8).
+- `SessionTerminalFrame` is the terminal's frame (D6): mode tabs, toolbar, status, notice and the step-up dialog. The app mounts xterm, the WebSocket relay and step-up into `surface`; the library has no xterm dependency.
+
+## Stories
+
+`organisms.story.tsx` shows each panel and its states under `Organisms/Tracker/Session` in the `epic-tracker` theme.

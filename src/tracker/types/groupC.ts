@@ -487,6 +487,8 @@ export interface SessionHeaderModel {
 export interface SessionHeaderProps {
   session: SessionHeaderModel
   live: SessionLiveStateKey
+  /** The live indicator, drawn by the host until it moves here (it is told `live` and `session.updatedAt`); a plain text label when omitted. */
+  liveIndicator?: ReactNode
   className?: string
 }
 
@@ -535,6 +537,8 @@ export interface ToolCallItemProps {
 
 export interface SessionTranscriptProps {
   entries: TranscriptEntryItem[]
+  /** Draws an assistant reply or a result as markdown; the library's `MarkdownView` when omitted. */
+  renderMarkdown?: (text: string) => ReactNode
   className?: string
 }
 

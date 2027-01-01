@@ -23,9 +23,7 @@
     ],
     "palette.background.paper": [
       "src/components/molecules/Chat/ConversationList/ConversationList.tsx",
-      "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
-      "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
-      "src/tracker/organisms/WorkGraph/WorkGraph.tsx"
+      "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx"
     ],
     "palette.divider": [
       "src/components/molecules/CopyableCode/CopyableCode.tsx",
@@ -38,9 +36,7 @@
       "src/components/templates/TabbedPageTemplate/TabbedPageTemplate.tsx",
       "src/tracker/molecules/EpicPriorityList/EpicPriorityList.tsx",
       "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
-      "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx",
-      "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx",
-      "src/tracker/organisms/EstimateChart/EstimateChart.tsx"
+      "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx"
     ],
     "palette.error": [
       "src/components/molecules/Chat/Composer/Composer.tsx",
@@ -52,8 +48,7 @@
       "src/components/molecules/Usage/UsageTile/UsageTile.tsx",
       "src/tracker/molecules/EpicPlayButton/EpicPlayButton.tsx",
       "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
-      "src/tracker/molecules/ProposalCard/ProposalCard.tsx",
-      "src/tracker/organisms/PlayAllDialog/PlayAllDialog.tsx"
+      "src/tracker/molecules/ProposalCard/ProposalCard.tsx"
     ],
     "palette.error.light": [
       "src/components/molecules/Chat/Composer/Composer.tsx"
@@ -78,9 +73,6 @@
       "src/components/molecules/Chat/MessageList/MessageItem.tsx",
       "src/components/molecules/CopyableCode/CopyableCode.tsx",
       "src/components/molecules/MarkdownView/MarkdownView.tsx"
-    ],
-    "palette.success": [
-      "src/tracker/organisms/PlayAllDialog/PlayAllDialog.tsx"
     ],
     "palette.success.main": [
       "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx"
@@ -129,24 +121,23 @@
       "src/tracker/molecules/StageRefList/StageRefList.tsx",
       "src/tracker/molecules/StepRefList/StepRefList.tsx",
       "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx",
-      "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx",
-      "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
-      "src/tracker/organisms/EstimateSummary/EstimateSummary.tsx",
-      "src/tracker/organisms/PhasePlan/PhasePlan.tsx",
-      "src/tracker/organisms/PlayAllDialog/PlayAllDialog.tsx",
-      "src/tracker/organisms/ProposalCompare/ProposalCompare.tsx",
-      "src/tracker/organisms/ProposalReport/ProposalReport.tsx",
-      "src/tracker/organisms/WorkGraph/WorkGraph.tsx"
+      "src/tracker/organisms/SessionComposer/SessionComposer.tsx",
+      "src/tracker/organisms/SessionCredentialsPanel/SessionCredentialsPanel.tsx",
+      "src/tracker/organisms/SessionHeader/SessionHeader.tsx",
+      "src/tracker/organisms/SessionTerminalFrame/SessionTerminalFrame.tsx",
+      "src/tracker/organisms/SessionTranscript/SessionTranscript.tsx",
+      "src/tracker/organisms/SessionsPanel/SessionsPanel.tsx",
+      "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx",
+      "src/tracker/organisms/shared/DisclosureButton.tsx"
     ],
     "palette.warning": [
-      "src/tracker/molecules/SessionControls/SessionControls.tsx"
+      "src/tracker/molecules/SessionControls/SessionControls.tsx",
+      "src/tracker/organisms/SessionComposer/SessionComposer.tsx"
     ],
     "palette.warning.main": [
       "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx",
       "src/tracker/molecules/EpicPriorityList/EpicPriorityList.tsx",
-      "src/tracker/molecules/PhaseCard/PhaseCard.tsx",
-      "src/tracker/organisms/ProposalReport/ProposalReport.tsx",
-      "src/tracker/organisms/WorkGraph/WorkGraph.tsx"
+      "src/tracker/molecules/PhaseCard/PhaseCard.tsx"
     ],
     "tokens.environment": [
       "src/components/atoms/EnvironmentChip/EnvironmentChip.tsx"
@@ -360,29 +351,29 @@
       "fontSizes": 1,
       "radii": 0
     },
-    "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx": {
+    "src/tracker/organisms/SessionComposer/SessionComposer.tsx": {
       "colors": 0,
-      "fontSizes": 1,
-      "radii": 2
-    },
-    "src/tracker/organisms/EstimateChart/EstimateChart.tsx": {
-      "colors": 0,
-      "fontSizes": 9,
+      "fontSizes": 0,
       "radii": 1
     },
-    "src/tracker/organisms/EstimateSummary/EstimateSummary.tsx": {
+    "src/tracker/organisms/SessionHeader/SessionHeader.tsx": {
       "colors": 0,
       "fontSizes": 1,
       "radii": 0
     },
-    "src/tracker/organisms/ProposalReport/ProposalReport.tsx": {
+    "src/tracker/organisms/SessionTranscript/SessionTranscript.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx": {
       "colors": 0,
       "fontSizes": 4,
-      "radii": 0
+      "radii": 2
     },
-    "src/tracker/organisms/WorkGraph/WorkGraph.tsx": {
+    "src/tracker/organisms/shared/DisclosureButton.tsx": {
       "colors": 0,
-      "fontSizes": 17,
+      "fontSizes": 1,
       "radii": 1
     }
   }

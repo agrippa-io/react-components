@@ -54,3 +54,11 @@ export function formatMinutes(minutes: number): string {
   if (h) return m ? `${h}h ${m}m` : `${h}h`
   return `${m}m`
 }
+
+/** How long ago `iso` was: "5m ago", "3h ago" (up to two days), "2d ago". */
+export function since(iso: string, now = Date.now()): string {
+  const m = Math.max(0, Math.round((now - Date.parse(iso)) / 60_000))
+  if (m < 60) return `${m}m ago`
+  if (m < 48 * 60) return `${Math.floor(m / 60)}h ago`
+  return `${Math.floor(m / 1440)}d ago`
+}
