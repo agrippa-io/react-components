@@ -1,17 +1,8 @@
 import React from 'react'
 
 import { StatusPill } from '../../../components/atoms/StatusPill'
-import type { StatusKey, ToneKey } from '../../types/common'
-
-/** Each status's pill label and tone (the report's vocabulary). */
-export const STATUS_PILL: Record<StatusKey, { label: string; tone: ToneKey }> = {
-  done: { label: 'Done', tone: 'done' },
-  in_progress: { label: 'In progress', tone: 'wip' },
-  in_review: { label: 'In review', tone: 'review' },
-  planned: { label: 'Planned', tone: 'plan' },
-  left_out: { label: 'Left out', tone: 'out' },
-  blocked: { label: 'Blocked', tone: 'blocked' },
-}
+import { STATUS_PILL } from '../../labels'
+import type { StatusKey } from '../../types/common'
 
 const TONES = Object.fromEntries(Object.entries(STATUS_PILL).map(([k, v]) => [k, v.tone]))
 
