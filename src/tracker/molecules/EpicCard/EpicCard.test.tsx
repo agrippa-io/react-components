@@ -1,10 +1,15 @@
 import React from 'react'
 import { screen } from '@testing-library/react'
-import { describe, expect, it } from 'vitest'
+import { describe, expect, it, vi } from 'vitest'
 
 import { buildEpicCardItem } from '../../fixtures'
 import { renderThemed } from '../renderThemed'
 import { EpicCard } from './EpicCard'
+
+// The markdown renderer is lazy and has its own tests: keep its late import out of these.
+vi.mock('../../../components/molecules/InlineMarkdown', () => ({
+  InlineMarkdown: ({ source }: { source: string }) => <span>{source}</span>,
+}))
 
 describe('EpicCard', () => {
   it('shows title, key, status, progress and links to the report', () => {
@@ -17,6 +22,7 @@ describe('EpicCard', () => {
     expect(link.getAttribute('href')).toMatch(/^\/epics\//)
     expect(screen.getByText('1 of 4 slices done')).toBeTruthy()
     expect(screen.getByRole('progressbar').getAttribute('aria-valuenow')).toBe('25')
+    expect(screen.getByText('Has **bold**')).toBeTruthy()
     expect(screen.getByRole('article')).toBeTruthy()
   })
 
