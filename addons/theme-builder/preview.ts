@@ -4,7 +4,8 @@ import { addons } from 'storybook/preview-api'
 import { FORCE_RE_RENDER } from 'storybook/internal/core-events'
 import { createApplier, createBatcher, createDraftDecorator } from './src/apply'
 import { COMPARE_GLOBAL, compareToolbarItems } from './src/compare'
-import { connectFollower } from './src/channel'
+import { connectFollower, publishThemes } from './src/channel'
+import { listThemes } from '../../src/theme/registry'
 
 const channel = addons.getChannel()
 const applier = createApplier(channel)
@@ -14,6 +15,8 @@ const batcher = createBatcher((state) => {
   applier.apply(state)
   channel.emit(FORCE_RE_RENDER)
 })
+// The manager bundle cannot load `src/themes/*.json`: it takes the theme list from here.
+publishThemes(channel, listThemes)
 const follower = connectFollower(channel, batcher.push)
 
 // Not exported as `decorators`: the addon's decorators do not end up inside the project's
