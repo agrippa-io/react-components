@@ -19,7 +19,8 @@
       "src/components/molecules/MarkdownView/MarkdownView.tsx",
       "src/components/molecules/Mermaid/Mermaid.tsx",
       "src/components/templates/AppShellTemplate/AppShellTemplate.tsx",
-      "src/components/templates/AuthTemplate/AuthTemplate.tsx"
+      "src/components/templates/AuthTemplate/AuthTemplate.tsx",
+      "src/tracker/organisms/SettingsDrawer/SettingsDrawer.tsx"
     ],
     "palette.background.paper": [
       "src/components/molecules/Chat/ConversationList/ConversationList.tsx",
@@ -53,6 +54,7 @@
       "src/tracker/molecules/EpicPlayButton/EpicPlayButton.tsx",
       "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
       "src/tracker/molecules/ProposalCard/ProposalCard.tsx",
+      "src/tracker/organisms/CredentialsPanel/CredentialsPanel.tsx",
       "src/tracker/organisms/PlayAllDialog/PlayAllDialog.tsx"
     ],
     "palette.error.light": [
@@ -130,6 +132,7 @@
       "src/tracker/molecules/StepRefList/StepRefList.tsx",
       "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx",
       "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx",
+      "src/tracker/organisms/CredentialsPanel/CredentialsPanel.tsx",
       "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
       "src/tracker/organisms/EstimateSummary/EstimateSummary.tsx",
       "src/tracker/organisms/PhasePlan/PhasePlan.tsx",
@@ -142,6 +145,8 @@
       "src/tracker/organisms/SessionTerminalFrame/SessionTerminalFrame.tsx",
       "src/tracker/organisms/SessionTranscript/SessionTranscript.tsx",
       "src/tracker/organisms/SessionsPanel/SessionsPanel.tsx",
+      "src/tracker/organisms/SettingsDrawer/SettingsDrawer.tsx",
+      "src/tracker/organisms/SettingsPanel/SettingsPanel.tsx",
       "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx",
       "src/tracker/organisms/WorkGraph/WorkGraph.tsx",
       "src/tracker/organisms/shared/DisclosureButton.tsx"
@@ -402,6 +407,11 @@
     "src/tracker/organisms/SessionTranscript/SessionTranscript.tsx": {
       "colors": 0,
       "fontSizes": 1,
+      "radii": 1
+    },
+    "src/tracker/organisms/SettingsPanel/SettingsPanel.tsx": {
+      "colors": 0,
+      "fontSizes": 3,
       "radii": 1
     },
     "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx": {
