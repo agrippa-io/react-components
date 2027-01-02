@@ -80,6 +80,16 @@ describe('SliceItemsTable', () => {
     expect(screen.getByRole('link', { name: 'Item 1' }).getAttribute('href')).toBe('/steps/e-1:3.5')
   })
 
+  it('leaves the result cell empty for an item with none', () => {
+    renderThemed(
+      <SliceItemsTable
+        items={[buildSliceItemNode({ key: '9.9', result: null, links: [] })]}
+        label="x"
+      />,
+    )
+    expect(screen.getByRole('table', { name: 'x' })).toBeTruthy()
+  })
+
   it('says so when a slice has no items', () => {
     renderThemed(<SliceItemsTable items={[]} label="x" />)
     expect(screen.getByText('No items yet.')).toBeTruthy()

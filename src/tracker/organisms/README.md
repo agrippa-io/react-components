@@ -10,8 +10,7 @@ Epic page (4.1): `EpicList` (with `summariseEpics`), `StagesCard` (with `placeFo
 
 ```tsx
 import { ActiveRuns } from '@agrippa-io/react-components/tracker'
-
-<ActiveRuns epicKey="demo-1" runs={runs} now={new Date().toISOString()} />
+;<ActiveRuns epicKey="demo-1" runs={runs} now={new Date().toISOString()} />
 ```
 
 `ActiveRuns` takes `now` as an ISO string, so it renders the same in a test and a screenshot. `EpicUserActions` takes display-ready titles and readiness labels: the container strips the `(user)` prefix and decides "Waiting on 2.1".
