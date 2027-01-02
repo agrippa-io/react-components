@@ -503,3 +503,13 @@ describe('edge cases', () => {
     expect(screen.getByText('loading…')).toBeTruthy()
   })
 })
+
+describe('ContextBlock', () => {
+  it('splits paragraphs and bullet lists', async () => {
+    const { contextBlocks } = await import('./InputRequestCard/ContextBlock')
+    expect(contextBlocks('one\ntwo\n\n- a\n- b\n\n\n')).toEqual([
+      { kind: 'p', text: 'one two' },
+      { kind: 'ul', items: ['a', 'b'] },
+    ])
+  })
+})
