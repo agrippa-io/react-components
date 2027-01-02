@@ -27,13 +27,15 @@ export function ProgressFigure({ label, value, note, tone, sx, className }: Prog
         {label}
       </Typography>
       <Typography
-        sx={{
+        sx={(t) => ({
+          fontFamily: t.tokens?.font?.condensed,
           fontWeight: 600,
           fontSize: 28,
           lineHeight: 1.1,
           fontVariantNumeric: 'tabular-nums',
-          color: tone === 'warn' ? 'warning.main' : undefined,
-        }}
+          color:
+            tone === 'warn' ? (t.tokens?.status?.wip?.main ?? t.palette.warning.main) : undefined,
+        })}
       >
         {value}
       </Typography>
