@@ -226,18 +226,22 @@ export function ContributionGraph({
             ),
           )}
         </ToggleButtonGroup>
-        <Menu
-          id="contributions-year-menu"
-          anchorEl={yearMenu}
-          open={yearMenu !== null}
-          onClose={() => setYearMenu(null)}
-          MenuListProps={{ 'aria-labelledby': 'contributions-year-button', dense: true }}
-        >
-          <MenuItem selected={yearPicked === ROLLING_LABEL} onClick={() => pickYear()}>
-            {ROLLING_LABEL}
-          </MenuItem>
-          {yearChoices(years, localDay(today), range.kind === 'year' ? range.year : undefined).map(
-            (y) => (
+        {yearMenu && (
+          <Menu
+            id="contributions-year-menu"
+            anchorEl={yearMenu}
+            open={yearMenu !== null}
+            onClose={() => setYearMenu(null)}
+            MenuListProps={{ 'aria-labelledby': 'contributions-year-button', dense: true }}
+          >
+            <MenuItem selected={yearPicked === ROLLING_LABEL} onClick={() => pickYear()}>
+              {ROLLING_LABEL}
+            </MenuItem>
+            {yearChoices(
+              years,
+              localDay(today),
+              range.kind === 'year' ? range.year : undefined,
+            ).map((y) => (
               <MenuItem
                 key={y}
                 selected={range.kind === 'year' && range.year === y}
@@ -245,9 +249,9 @@ export function ContributionGraph({
               >
                 {y}
               </MenuItem>
-            ),
-          )}
-        </Menu>
+            ))}
+          </Menu>
+        )}
       </Stack>
       <Box ref={scroller} sx={{ overflowX: 'auto', pb: 0.5 }} onMouseLeave={() => setHover(null)}>
         <svg
