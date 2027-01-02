@@ -148,12 +148,21 @@
       "src/tracker/organisms/PlayAllDialog/PlayAllDialog.tsx",
       "src/tracker/organisms/ProposalCompare/ProposalCompare.tsx",
       "src/tracker/organisms/ProposalReport/ProposalReport.tsx",
+      "src/tracker/organisms/SessionComposer/SessionComposer.tsx",
+      "src/tracker/organisms/SessionCredentialsPanel/SessionCredentialsPanel.tsx",
+      "src/tracker/organisms/SessionHeader/SessionHeader.tsx",
+      "src/tracker/organisms/SessionTerminalFrame/SessionTerminalFrame.tsx",
+      "src/tracker/organisms/SessionTranscript/SessionTranscript.tsx",
+      "src/tracker/organisms/SessionsPanel/SessionsPanel.tsx",
       "src/tracker/organisms/StagesCard/StagesCard.tsx",
+      "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx",
       "src/tracker/organisms/WorkGraph/WorkGraph.tsx",
+      "src/tracker/organisms/shared/DisclosureButton.tsx",
       "src/tracker/organisms/shared/RowToggle.tsx"
     ],
     "palette.warning": [
-      "src/tracker/molecules/SessionControls/SessionControls.tsx"
+      "src/tracker/molecules/SessionControls/SessionControls.tsx",
+      "src/tracker/organisms/SessionComposer/SessionComposer.tsx"
     ],
     "palette.warning.main": [
       "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx",
@@ -399,6 +408,21 @@
       "fontSizes": 4,
       "radii": 0
     },
+    "src/tracker/organisms/SessionComposer/SessionComposer.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
+    },
+    "src/tracker/organisms/SessionHeader/SessionHeader.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/tracker/organisms/SessionTranscript/SessionTranscript.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
     "src/tracker/organisms/SliceItemsTable/SliceItemsTable.tsx": {
       "colors": 0,
       "fontSizes": 1,
@@ -414,9 +438,19 @@
       "fontSizes": 0,
       "radii": 1
     },
+    "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx": {
+      "colors": 0,
+      "fontSizes": 4,
+      "radii": 2
+    },
     "src/tracker/organisms/WorkGraph/WorkGraph.tsx": {
       "colors": 0,
       "fontSizes": 17,
+      "radii": 1
+    },
+    "src/tracker/organisms/shared/DisclosureButton.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
       "radii": 1
     },
     "src/tracker/organisms/shared/RowToggle.tsx": {

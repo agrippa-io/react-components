@@ -4,6 +4,8 @@ The Epic Tracker's panels, moved in from `react-epic-tracker` (design-system-tra
 
 ## Overview
 
+Session (4.4): `SessionHeader`, `SessionsPanel` (the epic → stage → step tree), `SessionTranscript` with `ToolCallItem`, `SessionComposer`, `SessionCredentialsPanel` and `SessionTerminalFrame`.
+
 Dashboard and proposals (4.7):
 
 | Organism                              | What it shows                                                                 | Data in                                                       | Out                                                       |
@@ -18,6 +20,15 @@ Dashboard and proposals (4.7):
 | `ProposalCompare`, `ProposalDiffView` | "Compare with": pick another proposal and read what changed                   | `current`, `proposals`, `otherId`, `diff`, `loading`, `error` | `onOtherChange(id)`                                       |
 
 Epic page (4.1): `EpicList` (with `summariseEpics`), `StagesCard` (with `placeFollowUps`), `SliceRow`, `SliceItemsTable`, `EpicUserActions` (with `USER_ACTIONS_ANCHOR`) and `ActiveRuns`. `ActiveRuns` takes `now` as an ISO string; `EpicUserActions` takes display-ready titles and readiness labels (the container strips the `(user)` prefix and decides "Waiting on 2.1"). The run helpers they use are in `../runs`.
+Session panels (4.4): `SessionHeader`, `SessionsPanel` (the epic → stage → step tree), `SessionTranscript` with `ToolCallItem`, `SessionComposer`, `SessionCredentialsPanel`, and `SessionTerminalFrame`.
+
+Links go through the provider's `linkComponent` (`to` is an href the app built). Colours come from `theme.tokens`. The app maps its API types to the view models (D3) and keeps the label and status logic that needs the API shape.
+
+## Use cases
+
+- A session page: `SessionHeader`, `SessionTranscript`, `SessionComposer` and the terminal.
+- The sessions of an epic, stage or step: `SessionsPanel`.
+- Which credential a session would get: `SessionCredentialsPanel`.
 
 ## Usage
 
@@ -41,3 +52,17 @@ import { WorkGraph } from '@agrippa-io/react-components/tracker'
 `dashboard.story.tsx` and `proposals.story.tsx` show each organism and its states in the `epic-tracker` theme. They are tagged `!visual` until their screenshot baselines are captured (`yarn test:visual:update`, needs Docker).
 
 `epic.story.tsx` (4.1) shows each epic-page panel and its states (empty, loading, failed); those carry the global `visual` tag.
+
+## Session panels (4.4)
+
+```tsx
+import { SessionTranscript, SessionTerminalFrame } from '@agrippa-io/react-components/tracker'
+
+<SessionTranscript entries={entries} renderMarkdown={(text) => <MyMarkdown text={text} />} />
+<SessionTerminalFrame {...frame} surface={<XtermHost />} />
+```
+
+- `SessionTranscript` draws markdown with the library's `MarkdownView` unless `renderMarkdown` is given.
+- `SessionHeader` takes a `liveIndicator` slot until the live indicator moves to the library (4.8).
+- `SessionTerminalFrame` is the terminal's frame (D6): mode tabs, toolbar, status, notice and the step-up dialog. The app mounts xterm, the WebSocket relay and step-up into `surface`; the library has no xterm dependency.
+- `session.story.tsx` shows each session panel under `Organisms/Tracker/Session`, tagged `!visual` until its screenshot baselines are captured.
