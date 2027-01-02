@@ -1,0 +1,57 @@
+# Dependabot (merge-drift-1 5.1): grouped, weekly, few PRs.
+# One group per ecosystem, so three pending bumps are one PR, not three.
+# @agrippa-io/* is in its own group (shared-libs-1): those versions are already
+# approved by a maintainer with 2FA, so they skip the release-age cooldown.
+# open-pull-requests-limit keeps the number of open PRs per ecosystem at the
+# number of groups it has. The runner's bot lane (5.3) checks and merges them.
+# Needs the org *Dependabot* secret NPM_TOKEN. See
+# github-actions/MIGRATION.md -> "Consuming private @agrippa-io libraries".
+version: 2
+registries:
+  npm-agrippa:
+    type: npm-registry
+    url: https://registry.npmjs.org
+    token: ${{ secrets.NPM_TOKEN }}
+    replaces-base: true
+updates:
+  - package-ecosystem: npm
+    directory: /
+    target-branch: develop
+    registries: [npm-agrippa]
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 2
+    cooldown:
+      default-days: 3
+      exclude:
+        - '@agrippa-io/*'
+    groups:
+      agrippa:
+        patterns: ['@agrippa-io/*']
+      npm:
+        patterns: ['*']
+        exclude-patterns: ['@agrippa-io/*']
+    commit-message:
+      prefix: deps
+  - package-ecosystem: github-actions
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 1
+    groups:
+      github-actions:
+        patterns: ['*']
+    commit-message:
+      prefix: ci
+  - package-ecosystem: docker
+    directory: /
+    target-branch: develop
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 1
+    groups:
+      docker:
+        patterns: ['*']
+    commit-message:
+      prefix: deps
