@@ -15,7 +15,7 @@ const plain = (value: unknown): unknown => JSON.parse(JSON.stringify(value))
 
 describe('tracker group B fixtures', () => {
   it('exports every builder', () => {
-    expect(builders).toHaveLength(51)
+    expect(builders).toHaveLength(53)
   })
 
   it.each(builders)('%s builds, lists, overrides and resets', (_name, build) => {
@@ -43,5 +43,7 @@ describe('tracker group B fixtures', () => {
     d.onClose()
     fx.buildWorkGraphProps().onReorder?.([])
     fx.buildProposalCompareProps().onOtherChange('x')
+    fx.buildMergeEdgesSectionProps().onAdd('a', 'b')
+    fx.buildMergeEdgesSectionProps().onRemove('a', 'b')
   })
 })

@@ -8,10 +8,12 @@
       "src/components/molecules/Chat/MessageList/MessageItem.tsx",
       "src/components/molecules/MarkdownView/MarkdownView.tsx",
       "src/components/molecules/ScoreBar/ScoreBar.tsx",
-      "src/tracker/molecules/EpicPriorityList/EpicPriorityList.tsx"
+      "src/tracker/molecules/EpicPriorityList/EpicPriorityList.tsx",
+      "src/tracker/organisms/JobDetail/JobDetail.tsx"
     ],
     "palette.action.selected": [
-      "src/components/organisms/DataTable/DataTable.tsx"
+      "src/components/organisms/DataTable/DataTable.tsx",
+      "src/tracker/organisms/RunGraph/RunGraph.tsx"
     ],
     "palette.background.default": [
       "src/components/molecules/CopyableCode/CopyableCode.tsx",
@@ -26,6 +28,9 @@
       "src/components/molecules/Chat/ConversationList/ConversationList.tsx",
       "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
       "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
+      "src/tracker/organisms/JobDetail/JobDetail.tsx",
+      "src/tracker/organisms/RunGraph/RunGraph.tsx",
+      "src/tracker/organisms/RunsTable/RunsTable.tsx",
       "src/tracker/organisms/WorkGraph/WorkGraph.tsx"
     ],
     "palette.divider": [
@@ -40,8 +45,13 @@
       "src/tracker/molecules/EpicPriorityList/EpicPriorityList.tsx",
       "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
       "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx",
+      "src/tracker/organisms/CiQueuePanel/CiQueuePanel.tsx",
       "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx",
-      "src/tracker/organisms/EstimateChart/EstimateChart.tsx"
+      "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
+      "src/tracker/organisms/JobDetail/JobDetail.tsx",
+      "src/tracker/organisms/MergeQueuePanel/MergeQueuePanel.tsx",
+      "src/tracker/organisms/RunGraph/RunGraph.tsx",
+      "src/tracker/organisms/RunsTable/RunsTable.tsx"
     ],
     "palette.error": [
       "src/components/molecules/Chat/Composer/Composer.tsx",
@@ -55,6 +65,7 @@
       "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
       "src/tracker/molecules/ProposalCard/ProposalCard.tsx",
       "src/tracker/organisms/CredentialsPanel/CredentialsPanel.tsx",
+      "src/tracker/organisms/JobDetail/JobDetail.tsx",
       "src/tracker/organisms/PlayAllDialog/PlayAllDialog.tsx"
     ],
     "palette.error.light": [
@@ -88,7 +99,8 @@
       "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx"
     ],
     "palette.text.disabled": [
-      "src/components/molecules/EmptyState/EmptyState.tsx"
+      "src/components/molecules/EmptyState/EmptyState.tsx",
+      "src/tracker/organisms/CiQueuePanel/CiQueuePanel.tsx"
     ],
     "palette.text.primary": [
       "src/components/molecules/CopyableCode/CopyableCode.tsx",
@@ -131,14 +143,21 @@
       "src/tracker/molecules/StageRefList/StageRefList.tsx",
       "src/tracker/molecules/StepRefList/StepRefList.tsx",
       "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx",
+      "src/tracker/organisms/CiQueuePanel/CiQueuePanel.tsx",
       "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx",
       "src/tracker/organisms/CredentialsPanel/CredentialsPanel.tsx",
       "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
       "src/tracker/organisms/EstimateSummary/EstimateSummary.tsx",
+      "src/tracker/organisms/JobDetail/JobDetail.tsx",
+      "src/tracker/organisms/MergeEdgesSection/MergeEdgesSection.tsx",
+      "src/tracker/organisms/MergeQueuePanel/MergeQueuePanel.tsx",
       "src/tracker/organisms/PhasePlan/PhasePlan.tsx",
       "src/tracker/organisms/PlayAllDialog/PlayAllDialog.tsx",
       "src/tracker/organisms/ProposalCompare/ProposalCompare.tsx",
       "src/tracker/organisms/ProposalReport/ProposalReport.tsx",
+      "src/tracker/organisms/RunGraph/RunGraph.tsx",
+      "src/tracker/organisms/RunShellList/RunShellList.tsx",
+      "src/tracker/organisms/RunsTable/RunsTable.tsx",
       "src/tracker/organisms/SessionComposer/SessionComposer.tsx",
       "src/tracker/organisms/SessionCredentialsPanel/SessionCredentialsPanel.tsx",
       "src/tracker/organisms/SessionHeader/SessionHeader.tsx",
@@ -374,6 +393,11 @@
       "fontSizes": 1,
       "radii": 0
     },
+    "src/tracker/organisms/CiQueuePanel/CiQueuePanel.tsx": {
+      "colors": 0,
+      "fontSizes": 3,
+      "radii": 2
+    },
     "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx": {
       "colors": 0,
       "fontSizes": 1,
@@ -389,10 +413,35 @@
       "fontSizes": 1,
       "radii": 0
     },
+    "src/tracker/organisms/JobDetail/JobDetail.tsx": {
+      "colors": 0,
+      "fontSizes": 6,
+      "radii": 2
+    },
+    "src/tracker/organisms/MergeQueuePanel/MergeQueuePanel.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
+    },
     "src/tracker/organisms/ProposalReport/ProposalReport.tsx": {
       "colors": 0,
       "fontSizes": 4,
       "radii": 0
+    },
+    "src/tracker/organisms/RunGraph/RunGraph.tsx": {
+      "colors": 0,
+      "fontSizes": 4,
+      "radii": 2
+    },
+    "src/tracker/organisms/RunShellList/RunShellList.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/tracker/organisms/RunsTable/RunsTable.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 2
     },
     "src/tracker/organisms/SessionComposer/SessionComposer.tsx": {
       "colors": 0,
@@ -428,6 +477,11 @@
       "colors": 0,
       "fontSizes": 1,
       "radii": 1
+    },
+    "src/tracker/organisms/shared/TestCount.tsx": {
+      "colors": 1,
+      "fontSizes": 1,
+      "radii": 0
     }
   }
 }

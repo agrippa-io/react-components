@@ -62,3 +62,43 @@ export function since(iso: string, now = Date.now()): string {
   if (m < 48 * 60) return `${Math.floor(m / 60)}h ago`
   return `${Math.floor(m / 1440)}d ago`
 }
+
+/** "45s", "12m", "1h 05m", "2d 3h": coarse, for a table. */
+export function formatRunDuration(ms: number): string {
+  const s = Math.max(0, Math.floor(ms / 1000))
+  if (s < 60) return `${s}s`
+  const m = Math.floor(s / 60)
+  if (m < 60) return `${m}m`
+  const h = Math.floor(m / 60)
+  if (h < 24) return `${h}h ${String(m % 60).padStart(2, '0')}m`
+  return `${Math.floor(h / 24)}d ${h % 24}h`
+}
+
+/** "40 s", "12 min", "1 h 05 min": a length of time to read at a glance. */
+export function formatSpan(totalSeconds: number): string {
+  const s = Math.max(0, Math.round(totalSeconds))
+  if (s < 60) return `${s} s`
+  const m = Math.round(s / 60)
+  if (m < 60) return `${m} min`
+  return `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, '0')} min`
+}
+
+/** "3/7 jobs finished · 1 running · 1 failed": only the counts that are not zero after the first. */
+export function jobSummary(jobs: {
+  pending: number
+  running: number
+  finished: number
+  failed: number
+}): string {
+  const { pending, running, finished, failed } = jobs
+  const total = pending + running + finished + failed
+  if (!total) return 'No jobs yet'
+  return [
+    `${finished}/${total} jobs finished`,
+    running && `${running} running`,
+    failed && `${failed} failed`,
+    pending && `${pending} pending`,
+  ]
+    .filter(Boolean)
+    .join(' · ')
+}
