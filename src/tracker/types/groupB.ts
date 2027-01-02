@@ -331,8 +331,10 @@ export interface ContributionRange {
   /** Inclusive local calendar days, YYYY-MM-DD. */
   from: string
   to: string
-  /** "2026 so far", "November 2026", "Week of Nov 15, 2026". */
+  /** "2026 so far", "the last 12 months", "2025", "November 2026", "Week of Nov 15, 2026". */
   label: string
+  /** The calendar year a `year` range covers; absent when it is the last 12 months. */
+  year?: number
 }
 
 /** One day's count; `kinds` may be missing from a service that predates the breakdown. */
@@ -354,9 +356,12 @@ export interface ContributionGraphProps {
   range: ContributionRange
   days: ContributionDayItem[]
   limitDays?: ContributionLimitDayItem[]
+  /** The calendar years with contributions: the Year menu lists these after the last 12 months. */
+  years?: readonly number[]
   /** YYYY-MM-DD or ISO; the last day that counts, later ones are faded. */
   today: string
-  onRangeChange: (kind: ContributionRangeKind) => void
+  /** `year` comes only with `'year'`: the calendar year picked, or undefined for the last 12 months. */
+  onRangeChange: (kind: ContributionRangeKind, year?: number) => void
   loading?: boolean
   className?: string
 }
