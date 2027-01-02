@@ -485,8 +485,8 @@
     },
     "src/tracker/organisms/InputInbox/InputInbox.tsx": {
       "colors": 0,
-      "fontSizes": 1,
-      "radii": 0
+      "fontSizes": 2,
+      "radii": 1
     },
     "src/tracker/organisms/InputRequestCard/InputRequestCard.tsx": {
       "colors": 0,

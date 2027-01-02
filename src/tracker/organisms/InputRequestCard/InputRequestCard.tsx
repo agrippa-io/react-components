@@ -16,9 +16,8 @@ import {
 import { DeniedNote } from '../../../components/atoms/DeniedNote'
 import { TonePill } from '../../../components/atoms/TonePill'
 import { InlineMarkdown } from '../../../components/molecules/InlineMarkdown'
-import { MarkdownBlock } from '../../../components/molecules/MarkdownBlock'
 import { formatDateTime } from '../../format'
-import { TrackerLink, monoFont } from '../../molecules/shared'
+import { PILL_SX, TrackerLink, monoFont } from '../../molecules/shared'
 import type { InputRequestCardProps, InputRequestItem } from '../../types'
 import {
   INPUT_KIND,
@@ -32,6 +31,7 @@ import {
   type InputDraft,
 } from '../inputLogic'
 import { useTick } from '../useTick'
+import { ContextBlock } from './ContextBlock'
 
 /** Epic › stage › step, each linking to its page. */
 function ScopeBreadcrumb({ request: r }: { request: InputRequestItem }) {
@@ -97,15 +97,19 @@ export function InputRequestCard({
       sx={{ p: 2.5, display: 'flex', flexDirection: 'column', gap: 1.25 }}
     >
       <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
-        <TonePill tone={tone} label={label} />
+        <TonePill sx={PILL_SX} tone={tone} label={label} />
         <Typography variant="caption" color="text.secondary">
           {INPUT_KIND[r.kind]}
         </Typography>
-        {r.blocking && open && <TonePill tone="blocked" label="Blocking" />}
-        {r.urgency === 'high' && open && <TonePill tone="out" label="Urgent" />}
+        {r.blocking && open && <TonePill sx={PILL_SX} tone="blocked" label="Blocking" />}
+        {r.urgency === 'high' && open && <TonePill sx={PILL_SX} tone="out" label="Urgent" />}
         {r.requiresPersonLabel && (
           <span title="Only a person may settle this: it never takes a recommended answer">
-            <TonePill tone="review" label={`Needs a person: ${r.requiresPersonLabel}`} />
+            <TonePill
+              sx={PILL_SX}
+              tone="review"
+              label={`Needs a person: ${r.requiresPersonLabel}`}
+            />
           </span>
         )}
         {open && left !== null && (
@@ -140,7 +144,7 @@ export function InputRequestCard({
           </Typography>
         )}
       </Stack>
-      <MarkdownBlock source={r.context} />
+      <ContextBlock text={r.context} />
       {r.recommendation && (
         <Typography variant="body2" data-testid="recommendation">
           <strong>Recommended:</strong> {r.recommendation}

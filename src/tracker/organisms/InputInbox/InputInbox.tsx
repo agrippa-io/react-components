@@ -1,8 +1,7 @@
 import React, { useId } from 'react'
-import { Paper, Stack, Typography } from '@mui/material'
+import { Box, Paper, Stack, Typography } from '@mui/material'
 
-import { TonePill } from '../../../components/atoms/TonePill'
-import { TrackerLink, monoFont } from '../../molecules/shared'
+import { TrackerLink, monoFont, statusTone } from '../../molecules/shared'
 import type { InputInboxProps } from '../../types'
 import { describeOpenCount, groupByEpic, type InboxEpic } from '../inputLogic'
 import { InputRequestGroups } from '../InputRequestsPanel'
@@ -11,12 +10,30 @@ import { InputRequestGroups } from '../InputRequestsPanel'
 function OpenBadge({ open, blocking }: { open: number; blocking: number }) {
   const label = describeOpenCount(open, blocking)
   return (
-    <span title={label} data-testid="open-inputs-badge">
-      <TonePill
-        tone={blocking ? 'blocked' : 'review'}
-        label={`${open} open${blocking ? ` · ${blocking} blocking` : ''}`}
-      />
-    </span>
+    <Box
+      component="span"
+      title={label}
+      data-testid="open-inputs-badge"
+      data-tone={blocking ? 'blocked' : 'review'}
+      sx={(t) => {
+        const c = statusTone(t, blocking ? 'blocked' : 'review')
+        return {
+          display: 'inline-block',
+          px: 1,
+          py: 0.5,
+          borderRadius: 999,
+          whiteSpace: 'nowrap',
+          textAlign: 'center',
+          fontSize: 12,
+          fontWeight: 600,
+          lineHeight: 1,
+          color: c.fg,
+          backgroundColor: c.bg,
+        }
+      }}
+    >
+      {`${open} open${blocking ? ` · ${blocking} blocking` : ''}`}
+    </Box>
   )
 }
 
