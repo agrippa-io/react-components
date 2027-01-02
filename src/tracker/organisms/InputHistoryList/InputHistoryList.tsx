@@ -4,7 +4,7 @@ import { Button, Chip, MenuItem, Stack, TextField, Typography } from '@mui/mater
 import { TonePill } from '../../../components/atoms/TonePill'
 import { SectionPanel } from '../../../components/molecules/SectionPanel'
 import { formatDateTime } from '../../format'
-import { TrackerLink, monoFont } from '../../molecules/shared'
+import { PILL_SX, TrackerLink, monoFont } from '../../molecules/shared'
 import type { InputHistoryItem, InputHistoryListProps, InputKindGroupKey } from '../../types'
 import { INPUT_HISTORY_KIND, INPUT_KIND_GROUPS, shortSession } from '../inputLogic'
 
@@ -161,6 +161,7 @@ export function InputHistoryList({
               >
                 <Stack direction="row" gap={1} alignItems="center" flexWrap="wrap">
                   <TonePill
+                    sx={PILL_SX}
                     tone={INPUT_HISTORY_KIND[i.kind].tone}
                     label={INPUT_HISTORY_KIND[i.kind].label}
                   />
