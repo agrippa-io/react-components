@@ -329,7 +329,7 @@
     {
       "name": "tracker.es.js, the /tracker entry file (brotli)",
       "path": "dist/tracker.es.js",
-      "limit": "64 kB"
+      "limit": "72 kB"
     },
     {
       "name": "provider.es.js, the /provider entry file (brotli)",

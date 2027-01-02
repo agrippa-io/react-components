@@ -1,0 +1,1 @@
+export { SliceItemsTable } from './SliceItemsTable'
