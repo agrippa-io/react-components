@@ -55,7 +55,10 @@
       "src/tracker/organisms/RunsTable/RunsTable.tsx",
       "src/tracker/organisms/StageCommands/StageCommands.tsx",
       "src/tracker/organisms/StageRunsPanel/StageRunsPanel.tsx",
-      "src/tracker/organisms/StageStepsTable/StageStepsTable.tsx"
+      "src/tracker/organisms/StageStepsTable/StageStepsTable.tsx",
+      "src/tracker/organisms/StepChangesTable/StepChangesTable.tsx",
+      "src/tracker/organisms/StepTestsTable/StepTestsTable.tsx",
+      "src/tracker/organisms/StepTimeline/StepTimeline.tsx"
     ],
     "palette.error": [
       "src/components/molecules/Chat/Composer/Composer.tsx",
@@ -153,6 +156,8 @@
       "src/tracker/organisms/CredentialsPanel/CredentialsPanel.tsx",
       "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
       "src/tracker/organisms/EstimateSummary/EstimateSummary.tsx",
+      "src/tracker/organisms/GuideRunner/GuideRunner.tsx",
+      "src/tracker/organisms/GuideRunner/GuideSectionContent.tsx",
       "src/tracker/organisms/JobDetail/JobDetail.tsx",
       "src/tracker/organisms/MergeEdgesSection/MergeEdgesSection.tsx",
       "src/tracker/organisms/MergeQueuePanel/MergeQueuePanel.tsx",
@@ -174,14 +179,20 @@
       "src/tracker/organisms/StageCommands/StageCommands.tsx",
       "src/tracker/organisms/StagePlan/StagePlan.tsx",
       "src/tracker/organisms/StageRunsPanel/StageRunsPanel.tsx",
+      "src/tracker/organisms/StepLinksPanel/StepLinksPanel.tsx",
+      "src/tracker/organisms/StepProgressPanel/StepProgressPanel.tsx",
+      "src/tracker/organisms/StepTimeline/StepTimeline.tsx",
       "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx",
       "src/tracker/organisms/UserActionsPanel/UserActionsPanel.tsx",
+      "src/tracker/organisms/WalkthroughBar/WalkthroughBar.tsx",
       "src/tracker/organisms/WorkGraph/WorkGraph.tsx",
-      "src/tracker/organisms/shared/DisclosureButton.tsx"
+      "src/tracker/organisms/shared/DisclosureButton.tsx",
+      "src/tracker/organisms/shared/ExpandTrigger.tsx"
     ],
     "palette.warning": [
       "src/tracker/molecules/SessionControls/SessionControls.tsx",
-      "src/tracker/organisms/SessionComposer/SessionComposer.tsx"
+      "src/tracker/organisms/SessionComposer/SessionComposer.tsx",
+      "src/tracker/organisms/WalkthroughBar/WalkthroughBar.tsx"
     ],
     "palette.warning.main": [
       "src/components/atoms/HealthStatusIcon/HealthStatusIcon.tsx",
@@ -407,6 +418,11 @@
       "fontSizes": 1,
       "radii": 1
     },
+    "src/tracker/organisms/AcceptanceCriteriaList/AcceptanceCriteriaList.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
     "src/tracker/organisms/AttentionPanel/AttentionPanel.tsx": {
       "colors": 0,
       "fontSizes": 1,
@@ -431,6 +447,11 @@
       "colors": 0,
       "fontSizes": 1,
       "radii": 0
+    },
+    "src/tracker/organisms/GuideRunner/GuideRunner.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
     },
     "src/tracker/organisms/JobDetail/JobDetail.tsx": {
       "colors": 0,
@@ -507,6 +528,31 @@
       "fontSizes": 1,
       "radii": 1
     },
+    "src/tracker/organisms/StepChangesTable/StepChangesTable.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/tracker/organisms/StepLinksPanel/StepLinksPanel.tsx": {
+      "colors": 0,
+      "fontSizes": 3,
+      "radii": 0
+    },
+    "src/tracker/organisms/StepProgressPanel/StepProgressPanel.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/tracker/organisms/StepTestsTable/StepTestsTable.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/tracker/organisms/StepTimeline/StepTimeline.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
     "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx": {
       "colors": 0,
       "fontSizes": 4,
@@ -517,6 +563,11 @@
       "fontSizes": 1,
       "radii": 1
     },
+    "src/tracker/organisms/WalkthroughBar/WalkthroughBar.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
     "src/tracker/organisms/WorkGraph/WorkGraph.tsx": {
       "colors": 0,
       "fontSizes": 17,
@@ -526,6 +577,16 @@
       "colors": 0,
       "fontSizes": 1,
       "radii": 1
+    },
+    "src/tracker/organisms/shared/ExpandTrigger.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/tracker/organisms/shared/StepCell.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
     },
     "src/tracker/organisms/shared/TestCount.tsx": {
       "colors": 1,

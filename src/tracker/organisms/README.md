@@ -59,6 +59,20 @@ import { WorkGraph } from '@agrippa-io/react-components/tracker'
 - `orderComparison(current, other)` (from `ProposalCompare`) says which of two proposals is the baseline; the container uses it to ask for the right diff.
 - `WorkGraph` keeps its pointer-drag reorder. It reports the new arrangement (`string[][]`, stages of node keys) through `onReorder` and shows the reason for a refused drop itself.
 
+Step panels (4.3): `AcceptanceCriteriaList`, `StepChangesTable`, `StepLinksPanel`, `StepProgressPanel`, `StepTestsTable`, `StepTimeline`, `GuideRunner` and `WalkthroughBar`.
+
+```tsx
+import { StepChangesTable } from '@agrippa-io/react-components/tracker'
+
+<StepChangesTable changes={[{ file: 'src/a.ts', symbol: 'a', status: 'done', description: 'Adds `a`.' }]} />
+```
+
+- `showStep` on `StepChangesTable` and `StepTestsTable` adds the Step column of the stage page; a row without `step` reads "stage".
+- `StepLinksPanel` shows a `ciRun` (`{ number, href }`) on a PR row; the app decides which run belongs to the PR's head commit.
+- `GuideRunner` owns the form values and checks them like the service does (D14: `handBackErrors`, `secretShape`, also exported) before `onHandBack`. `inline` puts content at the top of a section by id. It reads only when the step is closed or `deniedReason` is set.
+- `WalkthroughBar` takes the running session's `href` and the denial's `sessionHref`.
+- `StepProgressPanel` keeps its own headline figure and tally bar instead of the library's `ProgressFigure` (the tracker sets the value in the condensed face), and `GuideRunner` its own accordion trigger (`shared/ExpandTrigger`), so the page does not move.
+
 ## Stories
 
 `dashboard.story.tsx`, `proposals.story.tsx` and `settings.story.tsx` show each organism and its states in the `epic-tracker` theme. They are tagged `!visual` until their screenshot baselines are captured (`yarn test:visual:update`, needs Docker).
