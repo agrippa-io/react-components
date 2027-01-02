@@ -405,3 +405,101 @@ describe('WaitingOnYouPanel', () => {
     expect(screen.getByText('2 user actions ready')).toBeTruthy()
   })
 })
+
+describe('edge cases', () => {
+  it('answers No and Deny, and starts the emphasis on a false default', () => {
+    const onAnswer = vi.fn()
+    const { unmount } = clocked(
+      <InputRequestCard request={req({ defaultValue: false })} onAnswer={onAnswer} />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'No' }))
+    expect(onAnswer).toHaveBeenLastCalledWith({ answer: false })
+    unmount()
+    clocked(<InputRequestCard request={req({ kind: 'approval' })} onAnswer={onAnswer} />)
+    fireEvent.click(screen.getByRole('button', { name: 'Approve' }))
+    expect(onAnswer).toHaveBeenLastCalledWith({ answer: true })
+    fireEvent.click(screen.getByRole('button', { name: 'Deny' }))
+    expect(onAnswer).toHaveBeenLastCalledWith({ answer: false })
+  })
+
+  it('falls back when the session has no link, and for a cancelled request with no answerer', () => {
+    const { unmount } = clocked(
+      <InputRequestCard request={req({ sessionHref: null })} onAnswer={vi.fn()} />,
+    )
+    expect(screen.getByTestId('asking-session').querySelector('a')?.getAttribute('href')).toBe('#')
+    unmount()
+    clocked(
+      <InputRequestCard
+        request={req({ state: 'cancelled', answeredAt: '2026-11-21T09:30:00Z' })}
+        onAnswer={vi.fn()}
+      />,
+    )
+    expect(screen.queryByTestId('answer')).toBeNull()
+    expect(screen.getByText(/Cancelled · /)).toBeTruthy()
+  })
+
+  it("heads stage and step groups even without links, passes errors, and shows a stage page's own group", () => {
+    const noLinks = buildInputRequestScope({ stageHref: null, stepHref: null }, 1)
+    const stageOnly = buildInputRequestScope({ itemKey: null, stepHref: null, stageHref: null }, 1)
+    clocked(
+      <InputRequestsPanel
+        level="stage"
+        onAnswer={vi.fn()}
+        errors={{ [req({}, 1).id]: 'Boom' }}
+        requests={[req({ scope: noLinks }, 1), req({ scope: stageOnly }, 2)]}
+      />,
+    )
+    expect(screen.getByText('On this stage')).toBeTruthy()
+    expect(screen.getByRole('link', { name: 'Step 1.1' }).getAttribute('href')).toBe('#')
+    expect(screen.getByRole('alert').textContent).toContain('Boom')
+  })
+
+  it('says "1 epic" for one epic with nothing blocking', () => {
+    clocked(<InputInbox onAnswer={vi.fn()} requests={[req({ blocking: false })]} />)
+    expect(screen.getByText('1 open across 1 epic')).toBeTruthy()
+  })
+
+  it('history: entries with no links, a session without a link, and the session picker', () => {
+    const onSessionChange = vi.fn()
+    const props = buildInputHistoryListProps({}, 1)
+    renderThemed(
+      <InputHistoryList
+        {...props}
+        onSessionChange={onSessionChange}
+        sessions={['abcdefghijkl']}
+        inputs={[
+          buildInputHistoryItem(
+            { scope: null, requestHref: null, sessionId: null, sessionHref: null },
+            1,
+          ),
+          buildInputHistoryItem({ scope: null, requestHref: null, sessionHref: null }, 2),
+        ]}
+      />,
+    )
+    expect(screen.getAllByRole('listitem')[1]!.querySelector('a')?.getAttribute('href')).toBe('#')
+    expect(screen.getAllByRole('listitem')[0]!.querySelector('a')).toBeNull()
+    fireEvent.mouseDown(screen.getByRole('combobox'))
+    fireEvent.click(screen.getByRole('option', { name: 'abcdefgh' }))
+    expect(onSessionChange).toHaveBeenCalledWith('abcdefghijkl')
+  })
+
+  it('history: choosing all sessions clears the session', () => {
+    const onSessionChange = vi.fn()
+    renderThemed(
+      <InputHistoryList
+        {...buildInputHistoryListProps({}, 1)}
+        session="abcdefghijkl"
+        sessions={['abcdefghijkl']}
+        onSessionChange={onSessionChange}
+      />,
+    )
+    fireEvent.mouseDown(screen.getByRole('combobox'))
+    fireEvent.click(screen.getByRole('option', { name: 'All sessions' }))
+    expect(onSessionChange).toHaveBeenLastCalledWith(undefined)
+  })
+
+  it('history: shows loading in the header', () => {
+    renderThemed(<InputHistoryList {...buildInputHistoryListProps({}, 1)} inputs={[]} loading />)
+    expect(screen.getByText('loading…')).toBeTruthy()
+  })
+})
