@@ -1,0 +1,3 @@
+# PriceTable
+
+The price list as an editable table: the price on sale, a field for the draft and a mark on every changed row, with the before and after price. Amounts are typed in major units (`19.99`) and reported in cents through `onChange` once valid; an invalid text shows a message and reports nothing. Two-decimal currencies only. Props: `rows`, `currency`, `locale`, `onChange`, `readOnly`, `disabled`, `labels`, `sx`, `className`. Limits and permissions stay in the app: pass `error` on a row and `disabled` or `readOnly`. Level: molecules. Story title: `Molecules/PriceTable`. Carries `data-ui` (`price-table`, `price-table-row`, `price-table-input`) and `data-status` (`changed`, `unchanged`) on rows.
