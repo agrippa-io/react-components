@@ -22,7 +22,8 @@
       "src/components/molecules/Mermaid/Mermaid.tsx",
       "src/components/templates/AppShellTemplate/AppShellTemplate.tsx",
       "src/components/templates/AuthTemplate/AuthTemplate.tsx",
-      "src/tracker/organisms/SettingsDrawer/SettingsDrawer.tsx"
+      "src/tracker/organisms/SettingsDrawer/SettingsDrawer.tsx",
+      "src/tracker/organisms/StageRunsPanel/StageRunsPanel.tsx"
     ],
     "palette.background.paper": [
       "src/components/molecules/Chat/ConversationList/ConversationList.tsx",
@@ -51,7 +52,10 @@
       "src/tracker/organisms/JobDetail/JobDetail.tsx",
       "src/tracker/organisms/MergeQueuePanel/MergeQueuePanel.tsx",
       "src/tracker/organisms/RunGraph/RunGraph.tsx",
-      "src/tracker/organisms/RunsTable/RunsTable.tsx"
+      "src/tracker/organisms/RunsTable/RunsTable.tsx",
+      "src/tracker/organisms/StageCommands/StageCommands.tsx",
+      "src/tracker/organisms/StageRunsPanel/StageRunsPanel.tsx",
+      "src/tracker/organisms/StageStepsTable/StageStepsTable.tsx"
     ],
     "palette.error": [
       "src/components/molecules/Chat/Composer/Composer.tsx",
@@ -143,6 +147,7 @@
       "src/tracker/molecules/StageRefList/StageRefList.tsx",
       "src/tracker/molecules/StepRefList/StepRefList.tsx",
       "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx",
+      "src/tracker/molecules/shared/TrackerExpandButton.tsx",
       "src/tracker/organisms/CiQueuePanel/CiQueuePanel.tsx",
       "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx",
       "src/tracker/organisms/CredentialsPanel/CredentialsPanel.tsx",
@@ -166,7 +171,11 @@
       "src/tracker/organisms/SessionsPanel/SessionsPanel.tsx",
       "src/tracker/organisms/SettingsDrawer/SettingsDrawer.tsx",
       "src/tracker/organisms/SettingsPanel/SettingsPanel.tsx",
+      "src/tracker/organisms/StageCommands/StageCommands.tsx",
+      "src/tracker/organisms/StagePlan/StagePlan.tsx",
+      "src/tracker/organisms/StageRunsPanel/StageRunsPanel.tsx",
       "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx",
+      "src/tracker/organisms/UserActionsPanel/UserActionsPanel.tsx",
       "src/tracker/organisms/WorkGraph/WorkGraph.tsx",
       "src/tracker/organisms/shared/DisclosureButton.tsx"
     ],
@@ -393,6 +402,16 @@
       "fontSizes": 1,
       "radii": 0
     },
+    "src/tracker/molecules/shared/TrackerExpandButton.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/tracker/organisms/AttentionPanel/AttentionPanel.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
     "src/tracker/organisms/CiQueuePanel/CiQueuePanel.tsx": {
       "colors": 0,
       "fontSizes": 3,
@@ -463,10 +482,40 @@
       "fontSizes": 3,
       "radii": 1
     },
+    "src/tracker/organisms/StageCommands/StageCommands.tsx": {
+      "colors": 0,
+      "fontSizes": 2,
+      "radii": 1
+    },
+    "src/tracker/organisms/StagePlan/StagePlan.tsx": {
+      "colors": 0,
+      "fontSizes": 2,
+      "radii": 1
+    },
+    "src/tracker/organisms/StageProgressPanel/StageProgressPanel.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
+    },
+    "src/tracker/organisms/StageRunsPanel/StageRunsPanel.tsx": {
+      "colors": 0,
+      "fontSizes": 3,
+      "radii": 1
+    },
+    "src/tracker/organisms/StageStepsTable/StageStepsTable.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
     "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx": {
       "colors": 0,
       "fontSizes": 4,
       "radii": 2
+    },
+    "src/tracker/organisms/UserActionsPanel/UserActionsPanel.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
     },
     "src/tracker/organisms/WorkGraph/WorkGraph.tsx": {
       "colors": 0,

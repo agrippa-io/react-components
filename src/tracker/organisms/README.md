@@ -29,23 +29,23 @@ Links go through the provider's `linkComponent` (`to` is an href the app built).
 - The sessions of an epic, stage or step: `SessionsPanel`.
 - Which credential a session would get: `SessionCredentialsPanel`.
 
-
 Settings and live (4.8):
 
-| Organism | What it shows | Data in | Out |
-|---|---|---|---|
-| `SettingsPanel` | Every setting of one scope: the auto-merge card, then the groups by topic, and the stored rows the service skipped | `view`, `loading`, `loadError`, `pendingKey`, `error`, `deniedReason`, `globalSettingsHref` | `onSet`, `onUnset` |
-| `SettingsDrawer` | The per-epic and per-slice settings in a drawer, with a link to the tracker-wide ones | `open`, `title`, `children`, `globalSettingsHref` | `onClose` |
-| `CredentialsPanel` | One owner's credentials (metadata only) with Connect / Replace / Remove | `providers`, `credentials` (display-ready `connectionText`), `ownerText` | `onSave`, `onRemove` (promises) |
-| `LiveIndicator` | Whether the page receives live updates, and when the epic last changed | `state`, `updatedAt` | none |
+| Organism           | What it shows                                                                                                      | Data in                                                                                     | Out                             |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------- | ------------------------------- |
+| `SettingsPanel`    | Every setting of one scope: the auto-merge card, then the groups by topic, and the stored rows the service skipped | `view`, `loading`, `loadError`, `pendingKey`, `error`, `deniedReason`, `globalSettingsHref` | `onSet`, `onUnset`              |
+| `SettingsDrawer`   | The per-epic and per-slice settings in a drawer, with a link to the tracker-wide ones                              | `open`, `title`, `children`, `globalSettingsHref`                                           | `onClose`                       |
+| `CredentialsPanel` | One owner's credentials (metadata only) with Connect / Replace / Remove                                            | `providers`, `credentials` (display-ready `connectionText`), `ownerText`                    | `onSave`, `onRemove` (promises) |
+| `LiveIndicator`    | Whether the page receives live updates, and when the epic last changed                                             | `state`, `updatedAt`                                                                        | none                            |
 
 `groupSettings`, `describeAutoMerge` and `AUTO_MERGE_KEYS` (from `SettingsPanel`) say how the rows are arranged and what auto-merge does at a scope.
+
+Stage (4.2): `AttentionPanel`, `StagePlan`, `StageProgressPanel`, `StageRunsPanel`, `StageStepsTable`, `StageCommands`, `UserActionsPanel` (and `USER_ACTIONS_ANCHOR`). `StageRunsPanel` and `StageStepsTable` take `now` as an ISO time, else the provider's clock; `UserActionsPanel` shows the actions in the order given, and its `renderGuide` gets the row's `UserActionItem`. Pills pass `PILL_SX` (`molecules/shared`) so they keep the tracker's height.
 
 ## Usage
 
 ```tsx
 import { WorkGraph } from '@agrippa-io/react-components/tracker'
-
 ;<WorkGraph
   graph={graph}
   hrefs={{ '01': '/stages/demo:01' }}
