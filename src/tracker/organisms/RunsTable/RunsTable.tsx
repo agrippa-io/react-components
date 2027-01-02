@@ -72,7 +72,12 @@ export function RunsTable({ runs, now, className }: RunsTableProps) {
           {runs.map((run) => (
             <TableRow key={run.id}>
               <TableCell sx={{ whiteSpace: 'nowrap' }}>
-                <TrackerLink to={`/runs/${run.id}`} aria-label={`Run ${run.id}`} sx={monoCell}>
+                <TrackerLink
+                  to={`/runs/${run.id}`}
+                  underline="always"
+                  aria-label={`Run ${run.id}`}
+                  sx={monoCell}
+                >
                   {run.id.slice(0, 8)}
                 </TrackerLink>
                 {run.unblockOnReview && (
@@ -84,7 +89,7 @@ export function RunsTable({ runs, now, className }: RunsTableProps) {
               <TableCell>
                 <Stack direction="row" gap={1} flexWrap="wrap">
                   {run.epics.map((key) => (
-                    <TrackerLink key={key} to={`/epics/${key}`} variant="body2">
+                    <TrackerLink key={key} to={`/epics/${key}`} underline="always" variant="body2">
                       {key}
                     </TrackerLink>
                   ))}
