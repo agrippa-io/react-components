@@ -36,6 +36,18 @@ export const KIND_LABEL: Record<Kind, string> = {
 export const noKinds = (): KindCounts => Object.fromEntries(KINDS.map((k) => [k, 0])) as KindCounts
 
 /** The periods the contribution graph can span. */
+/** The Year period's default choice: the 12 months up to today, not a calendar year. */
+export const ROLLING_LABEL = 'Last 12 months'
+
+/**
+ * The calendar years the Year menu offers, newest first: the ones with
+ * contributions, never one after today's, plus the year on screen.
+ */
+export function yearChoices(years: readonly number[], today: Date, selected?: number): number[] {
+  const known = years.filter((y) => Number.isInteger(y) && y <= today.getFullYear())
+  return [...new Set(selected === undefined ? known : [...known, selected])].sort((a, b) => b - a)
+}
+
 export const RANGES = ['ytd', 'year', 'month', 'week'] as const
 export type RangeKind = ContributionRangeKind
 

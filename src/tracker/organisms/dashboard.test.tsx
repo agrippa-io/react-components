@@ -172,6 +172,29 @@ describe('ContributionGraph', () => {
     expect(onRangeChange).toHaveBeenCalledWith('week')
   })
 
+  it('opens a Year menu: the last 12 months or a calendar year that has contributions', () => {
+    const onRangeChange = vi.fn()
+    renderThemed(
+      <ContributionGraph
+        {...buildContributionGraphProps({
+          onRangeChange,
+          years: [2025, 2026, 2030],
+          today: '2026-06-15',
+          days: [],
+          limitDays: [],
+        })}
+      />,
+    )
+    fireEvent.click(screen.getByRole('button', { name: 'Year' }))
+    // A year after today's is not offered.
+    expect(screen.queryByRole('menuitem', { name: '2030' })).toBeNull()
+    fireEvent.click(screen.getByRole('menuitem', { name: '2025' }))
+    expect(onRangeChange).toHaveBeenLastCalledWith('year', 2025)
+    fireEvent.click(screen.getByRole('button', { name: 'Year' }))
+    fireEvent.click(screen.getByRole('menuitem', { name: 'Last 12 months' }))
+    expect(onRangeChange).toHaveBeenLastCalledWith('year', undefined)
+  })
+
   it('reads a full ISO time as the local day', () => {
     const { container } = renderThemed(
       <ContributionGraph

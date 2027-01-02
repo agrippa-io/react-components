@@ -4,6 +4,8 @@ import {
   AccordionDetails,
   AccordionSummary,
   Box,
+  Menu,
+  MenuItem,
   Paper,
   Popper,
   Stack,
@@ -27,6 +29,8 @@ import {
   longDate,
   RANGE_LABEL,
   RANGES,
+  ROLLING_LABEL,
+  yearChoices,
   type Cell,
   type RangeKind,
 } from './grid'
@@ -40,9 +44,9 @@ const TOP = 16
 const OPACITY = [0, 0.3, 0.55, 0.8, 1]
 const count = (n: number) => n.toLocaleString('en-US')
 
-/** A chevron for the accordion (the app ships no icon package). */
-const Chevron = () => (
-  <svg width={16} height={16} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+/** A chevron for the accordion and the Year menu (the app ships no icon package). */
+const Chevron = ({ size = 16 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 16 16" aria-hidden="true" focusable="false">
     <path
       d="M3.5 6l4.5 4.5L12.5 6"
       fill="none"
@@ -119,6 +123,7 @@ export function ContributionGraph({
   range,
   days,
   limitDays = [],
+  years = [],
   today,
   onRangeChange,
   loading = false,
@@ -132,6 +137,13 @@ export function ContributionGraph({
   const height = TOP + 7 * step
   const scroller = useRef<HTMLDivElement>(null)
   const [hover, setHover] = useState<{ cell: Cell; anchor: SVGRectElement } | null>(null)
+  const [yearMenu, setYearMenu] = useState<HTMLElement | null>(null)
+  const yearPicked =
+    range.kind === 'year' ? (range.year === undefined ? ROLLING_LABEL : String(range.year)) : null
+  const pickYear = (year?: number) => {
+    setYearMenu(null)
+    onRangeChange('year', year)
+  }
   // Like GitHub: on a narrow screen, show the most recent weeks first.
   useLayoutEffect(() => {
     if (scroller.current) scroller.current.scrollLeft = scroller.current.scrollWidth
@@ -187,12 +199,49 @@ export function ContributionGraph({
             if (v) onRangeChange(v)
           }}
         >
-          {RANGES.map((k) => (
-            <ToggleButton key={k} value={k}>
-              {RANGE_LABEL[k]}
-            </ToggleButton>
-          ))}
+          {RANGES.map((k) =>
+            k === 'year' ? (
+              // Opens the menu instead of switching: preventDefault keeps the group's onChange out of it.
+              <ToggleButton
+                key={k}
+                value={k}
+                id="contributions-year-button"
+                aria-label={yearPicked ? `${RANGE_LABEL.year}: ${yearPicked}` : RANGE_LABEL.year}
+                aria-haspopup="menu"
+                aria-controls={yearMenu ? 'contributions-year-menu' : undefined}
+                aria-expanded={yearMenu ? 'true' : undefined}
+                onClick={(e) => {
+                  e.preventDefault()
+                  setYearMenu(e.currentTarget)
+                }}
+                sx={{ gap: 0.25 }}
+              >
+                {yearPicked ?? RANGE_LABEL.year}
+                <Chevron size={14} />
+              </ToggleButton>
+            ) : (
+              <ToggleButton key={k} value={k}>
+                {RANGE_LABEL[k]}
+              </ToggleButton>
+            ),
+          )}
         </ToggleButtonGroup>
+        <Menu
+          id="contributions-year-menu"
+          anchorEl={yearMenu}
+          open={yearMenu !== null}
+          onClose={() => setYearMenu(null)}
+          MenuListProps={{ 'aria-labelledby': 'contributions-year-button', dense: true }}
+        >
+          <MenuItem selected={yearPicked === ROLLING_LABEL} onClick={() => pickYear()}>
+            {ROLLING_LABEL}
+          </MenuItem>
+          {yearChoices(years, localDay(today), range.kind === 'year' ? range.year : undefined).map((y) => (
+            <MenuItem key={y} selected={range.kind === 'year' && range.year === y} onClick={() => pickYear(y)}>
+              {y}
+            </MenuItem>
+          ))}
+        </Menu>
       </Stack>
       <Box ref={scroller} sx={{ overflowX: 'auto', pb: 0.5 }} onMouseLeave={() => setHover(null)}>
         <svg
