@@ -2,12 +2,7 @@ import React from 'react'
 
 import { StatusPill } from '../../../components/atoms/StatusPill'
 import type { ToneKey } from '../../types'
-
-/**
- * The tracker's pill is a borderless inline-block; `TonePill` adds a 1px border and is
- * inline-flex, which is 2px taller. Every tracker pill passes this so a page does not move.
- */
-export const PILL_SX = { display: 'inline-block', border: 0 } as const
+import { PILL_SX } from './SessionStatePill'
 
 /** A state as a pill, labelled and toned from one of the label maps (`RUN_STATE_LABEL`, …). */
 export function LabelPill<K extends string>({
