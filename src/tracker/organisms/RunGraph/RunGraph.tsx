@@ -386,7 +386,9 @@ export function RunGraph({ graphs, runId, selectedJobId, className }: RunGraphPr
       {graphs.map((g) => (
         <Stack key={g.epicKey} component="section" aria-label={`Jobs for ${g.epicKey}`} gap={1.5}>
           <Typography variant="h3" sx={{ fontSize: 18 }}>
-            <TrackerLink to={`/epics/${g.epicKey}`}>{g.epicKey}</TrackerLink>
+            <TrackerLink to={`/epics/${g.epicKey}`} underline="always">
+              {g.epicKey}
+            </TrackerLink>
           </Typography>
           {g.columns.length ? (
             <EpicColumns graph={g} runId={runId} selectedJobId={selectedJobId} />

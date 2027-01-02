@@ -46,7 +46,7 @@ function Facts({ job }: { job: JobDetailModel }) {
   const rows: [string, ReactNode][] = [
     [
       'Epic',
-      <TrackerLink key="epic" to={`/epics/${job.epicKey}`}>
+      <TrackerLink key="epic" to={`/epics/${job.epicKey}`} underline="always">
         {job.epicKey}
       </TrackerLink>,
     ],
@@ -220,7 +220,7 @@ function Attempts({ attempts, now }: { attempts: JobAttemptItem[]; now: number }
  */
 export function JobDetail({ runId, job, attempts, target, now, className }: JobDetailProps) {
   const close = (
-    <TrackerLink to={`/runs/${runId}`} variant="body2">
+    <TrackerLink to={`/runs/${runId}`} underline="always" variant="body2">
       Close
     </TrackerLink>
   )
