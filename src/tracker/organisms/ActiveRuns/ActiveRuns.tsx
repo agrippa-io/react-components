@@ -5,7 +5,9 @@ import { Eyebrow } from '../../../components/atoms/Eyebrow'
 import { TonePill } from '../../../components/atoms/TonePill'
 import { formatDateTime } from '../../format'
 import { TrackerLink, monoFont } from '../../molecules/shared'
-import { RUN_STATE_LABEL, jobSummary, runDuration } from '../../runs'
+import { RUN_STATE_LABEL } from '../../labels'
+import { jobSummary } from '../../format'
+import { runDuration } from '../../runs'
 import type { ActiveRunsProps } from '../../types'
 
 /**
@@ -59,7 +61,7 @@ export function ActiveRuns({ epicKey, runs, now, className }: ActiveRunsProps) {
               >
                 Run {run.id.slice(0, 8)}
               </TrackerLink>
-              <Typography variant="body2">{jobSummary(run)}</Typography>
+              <Typography variant="body2">{jobSummary(run.jobs)}</Typography>
             </Stack>
             <Typography variant="body2" color="text.secondary" sx={{ mt: 0.5 }}>
               Started <time dateTime={run.createdAt}>{formatDateTime(run.createdAt)}</time> by{' '}

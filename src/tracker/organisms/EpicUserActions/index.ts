@@ -1,1 +1,1 @@
-export { EpicUserActions, USER_ACTIONS_ANCHOR } from './EpicUserActions'
+export { EpicUserActions } from './EpicUserActions'

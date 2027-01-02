@@ -4,7 +4,7 @@ import { describe, expect, it } from 'vitest'
 
 import { buildRunRow } from '../../fixtures'
 import { renderThemed } from '../../molecules/renderThemed'
-import { jobSummary, runDuration } from '../../runs'
+import { runDuration } from '../../runs'
 import { ActiveRuns } from './ActiveRuns'
 
 const at = '2026-11-22T10:00:00.000Z'
@@ -63,12 +63,6 @@ describe('ActiveRuns', () => {
 
 describe('run helpers', () => {
   it('summarises jobs and measures durations', () => {
-    expect(jobSummary({ jobs: { pending: 0, running: 0, finished: 0, failed: 0 } })).toBe(
-      'No jobs yet',
-    )
-    expect(jobSummary({ jobs: { pending: 1, running: 1, finished: 1, failed: 1 } })).toBe(
-      '1/4 jobs finished · 1 running · 1 failed · 1 pending',
-    )
     expect(runDuration({ createdAt: at, finishedAt: '2026-11-22T11:05:00.000Z' }, now)).toBe(
       '1h 05m',
     )

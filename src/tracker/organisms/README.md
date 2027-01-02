@@ -19,7 +19,7 @@ Dashboard and proposals (4.7):
 | `ProposalReport`                      | Scores, recommendations by priority, the audit matrix by repo                 | `report`                                                      | none                                                      |
 | `ProposalCompare`, `ProposalDiffView` | "Compare with": pick another proposal and read what changed                   | `current`, `proposals`, `otherId`, `diff`, `loading`, `error` | `onOtherChange(id)`                                       |
 
-Epic page (4.1): `EpicList` (with `summariseEpics`), `StagesCard` (with `placeFollowUps`), `SliceRow`, `SliceItemsTable`, `EpicUserActions` (with `USER_ACTIONS_ANCHOR`) and `ActiveRuns`. `ActiveRuns` takes `now` as an ISO string; `EpicUserActions` takes display-ready titles and readiness labels (the container strips the `(user)` prefix and decides "Waiting on 2.1"). The run helpers they use are in `../runs`.
+Epic page (4.1): `EpicList` (with `summariseEpics`), `StagesCard` (with `placeFollowUps`), `SliceRow`, `SliceItemsTable`, `EpicUserActions` and `ActiveRuns`. `ActiveRuns` takes `now` as an ISO string; `EpicUserActions` takes display-ready titles and readiness labels (the container strips the `(user)` prefix and decides "Waiting on 2.1"). `runDuration` is in `../runs`.
 Session panels (4.4): `SessionHeader`, `SessionsPanel` (the epic → stage → step tree), `SessionTranscript` with `ToolCallItem`, `SessionComposer`, `SessionCredentialsPanel`, and `SessionTerminalFrame`.
 
 Links go through the provider's `linkComponent` (`to` is an href the app built). Colours come from `theme.tokens`. The app maps its API types to the view models (D3) and keeps the label and status logic that needs the API shape.
@@ -65,7 +65,9 @@ Step panels (4.3): `AcceptanceCriteriaList`, `StepChangesTable`, `StepLinksPanel
 ```tsx
 import { StepChangesTable } from '@agrippa-io/react-components/tracker'
 
-<StepChangesTable changes={[{ file: 'src/a.ts', symbol: 'a', status: 'done', description: 'Adds `a`.' }]} />
+;<StepChangesTable
+  changes={[{ file: 'src/a.ts', symbol: 'a', status: 'done', description: 'Adds `a`.' }]}
+/>
 ```
 
 - `showStep` on `StepChangesTable` and `StepTestsTable` adds the Step column of the stage page; a row without `step` reads "stage".
@@ -97,6 +99,7 @@ import { SessionTranscript, SessionTerminalFrame } from '@agrippa-io/react-compo
 ## Runs and queues (4.6)
 
 `RunsTable`, `RunGraph` (SVG edges measured with a `ResizeObserver`), `RunShellList`, `JobDetail`, `CiQueuePanel`, `MergeQueuePanel` and `MergeEdgesSection` (the step page's "Merge order"; the graph drawing comes in as `graph`). Links go through the provider's `linkComponent` (`/runs/<id>?job=<job>` carries a query the host's link must turn into search). Label maps (`RUN_STATE_LABEL`, `JOB_STATE_LABEL`, `MERGE_STATE_LABEL`) and formatters (`since`, `formatRunDuration`, `formatSpan`, `jobSummary`) are exported with them. Stories `runs.story.tsx` and `queues.story.tsx` are tagged `!visual` until baselines are generated (needs Docker).
+
 ## Inputs
 
 Inputs (4.5): `InputRequestCard`, `InputRequestsPanel` (with `InputRequestGroups`), `InputInbox`, `InputHistoryList` and `WaitingOnYouPanel`.

@@ -6,9 +6,7 @@ import { InlineMarkdown } from '../../../components/molecules/InlineMarkdown'
 import { SectionPanel } from '../../../components/molecules/SectionPanel'
 import { TrackerLink, monoFont } from '../../molecules/shared'
 import type { EpicUserActionItem, EpicUserActionsProps } from '../../types'
-
-/** The anchor of the card, and of each stage's own User Actions panel. */
-export const USER_ACTIONS_ANCHOR = 'user-actions'
+import { USER_ACTIONS_ANCHOR } from '../UserActionsPanel/UserActionsPanel'
 
 function Row({ action: a }: { action: EpicUserActionItem }) {
   const progress =

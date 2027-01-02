@@ -27,4 +27,4 @@ The tracker's domain molecules live in `src/tracker/molecules` and are exported 
 
 Organisms (design-system-tracker-1 4.7, `src/tracker/organisms`, exported here): `ContributionGraph`, `EstimateChart`, `EstimateSummary`, `PhasePlan`, `PlayAllButton`, `PlayAllDialog`, `WorkGraph`, `ProposalReport`, `ProposalCompare`, `ProposalDiffView`; see `organisms/README.md`.
 
-Epic page organisms (4.1): `EpicList`, `StagesCard`, `SliceRow`, `SliceItemsTable`, `EpicUserActions`, `ActiveRuns`. The run helpers (`RUN_STATE_LABEL`, `jobSummary`, `runDuration`, `formatRunDuration`) are in `runs.ts`.
+Epic page organisms (4.1): `EpicList`, `StagesCard`, `SliceRow`, `SliceItemsTable`, `EpicUserActions`, `ActiveRuns`. `runDuration` is in `runs.ts`.
