@@ -30,6 +30,18 @@ Links go through the provider's `linkComponent` (`to` is an href the app built).
 - The sessions of an epic, stage or step: `SessionsPanel`.
 - Which credential a session would get: `SessionCredentialsPanel`.
 
+
+Settings and live (4.8):
+
+| Organism | What it shows | Data in | Out |
+|---|---|---|---|
+| `SettingsPanel` | Every setting of one scope: the auto-merge card, then the groups by topic, and the stored rows the service skipped | `view`, `loading`, `loadError`, `pendingKey`, `error`, `deniedReason`, `globalSettingsHref` | `onSet`, `onUnset` |
+| `SettingsDrawer` | The per-epic and per-slice settings in a drawer, with a link to the tracker-wide ones | `open`, `title`, `children`, `globalSettingsHref` | `onClose` |
+| `CredentialsPanel` | One owner's credentials (metadata only) with Connect / Replace / Remove | `providers`, `credentials` (display-ready `connectionText`), `ownerText` | `onSave`, `onRemove` (promises) |
+| `LiveIndicator` | Whether the page receives live updates, and when the epic last changed | `state`, `updatedAt` | none |
+
+`groupSettings`, `describeAutoMerge` and `AUTO_MERGE_KEYS` (from `SettingsPanel`) say how the rows are arranged and what auto-merge does at a scope.
+
 ## Usage
 
 ```tsx
@@ -49,7 +61,7 @@ import { WorkGraph } from '@agrippa-io/react-components/tracker'
 
 ## Stories
 
-`dashboard.story.tsx` and `proposals.story.tsx` show each organism and its states in the `epic-tracker` theme. They are tagged `!visual` until their screenshot baselines are captured (`yarn test:visual:update`, needs Docker).
+`dashboard.story.tsx`, `proposals.story.tsx` and `settings.story.tsx` show each organism and its states in the `epic-tracker` theme. They are tagged `!visual` until their screenshot baselines are captured (`yarn test:visual:update`, needs Docker).
 
 `epic.story.tsx` (4.1) shows each epic-page panel and its states (empty, loading, failed); those carry the global `visual` tag.
 
