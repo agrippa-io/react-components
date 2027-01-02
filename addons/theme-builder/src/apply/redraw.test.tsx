@@ -23,6 +23,12 @@ const BUDGET_MS = 100
 
 /** The budget holds on an idle machine; a machine busier than its cores gets it stretched by that load. */
 const loadFactor = () => Math.max(1, os.loadavg()[0] / os.cpus().length)
+
+/**
+ * The epic sets the budget for the development machine, where `ci-local` runs this test on every push. GitHub's
+ * small shared runners are several times slower (100 to 175 ms), so there it only catches a large regression.
+ */
+const RUNNER_FACTOR = process.env.GITHUB_ACTIONS === 'true' ? 5 : 1
 const COPIES = 2
 const colors = ['primary', 'secondary', 'error', 'warning', 'info', 'success'] as const
 
@@ -100,7 +106,7 @@ describe('redraw of the atoms sheet', () => {
     const measured = Math.min(...times)
     // eslint-disable-next-line no-console
     console.info(`atoms sheet redraw: ${times.map((t) => t.toFixed(1)).join(', ')} ms`)
-    expect(measured).toBeLessThan(BUDGET_MS * loadFactor())
+    expect(measured).toBeLessThan(BUDGET_MS * loadFactor() * RUNNER_FACTOR)
   })
 })
 
