@@ -512,4 +512,14 @@ describe('ContextBlock', () => {
       { kind: 'ul', items: ['a', 'b'] },
     ])
   })
+
+  it('renders paragraphs and list items, and nothing for no text', async () => {
+    const { ContextBlock } = await import('./InputRequestCard/ContextBlock')
+    const { container } = renderThemed(<ContextBlock text={'Intro\n\n- first\n- second'} />)
+    expect(screen.getByText('Intro')).toBeTruthy()
+    expect(screen.getAllByRole('listitem').map((li) => li.textContent)).toEqual(['first', 'second'])
+    const none = renderThemed(<ContextBlock text={null} />)
+    expect(none.container.textContent).toBe('')
+    expect(container).toBeTruthy()
+  })
 })
