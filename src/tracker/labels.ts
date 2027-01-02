@@ -96,3 +96,14 @@ export function mergeModeNotice(mode: 'on' | 'observe' | 'off'): string | null {
     return 'mergeGraph is off: the runner does not build this queue, so what is shown may be missing or old.'
   return null
 }
+
+/** A test case's result label and tone. */
+export const TEST_STATUS_LABEL: Record<
+  'passing' | 'failing' | 'planned' | 'skipped',
+  { label: string; tone: ToneKey }
+> = {
+  passing: { label: 'Passing', tone: 'done' },
+  failing: { label: 'Failing', tone: 'blocked' },
+  planned: { label: 'Planned', tone: 'plan' },
+  skipped: { label: 'Skipped', tone: 'out' },
+}

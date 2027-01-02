@@ -591,6 +591,8 @@ export interface StepChangesTableProps {
 /** One link row of the links panel; `step` names the owner on the stage page. */
 export interface StepLinkRow extends LinkItem {
   step?: StepLinkRef | null
+  /** The ci-ok run of this PR's head commit, when the tracker has one. */
+  ciRun?: { number: number; href: string } | null
 }
 
 export interface StepLinksPanelProps {
