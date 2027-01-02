@@ -2,7 +2,11 @@ import React from 'react'
 import { screen, within } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 
-import { buildEpicUserActionsSummary, buildUserActionGroup } from '../../fixtures'
+import {
+  buildEpicUserActionItem,
+  buildEpicUserActionsSummary,
+  buildUserActionGroup,
+} from '../../fixtures'
 import { renderThemed } from '../../molecules/renderThemed'
 import { EpicUserActions } from './EpicUserActions'
 
@@ -43,6 +47,27 @@ describe('EpicUserActions', () => {
     expect(within(rows[0]!).getByRole('link').getAttribute('href')).toMatch(/^\/steps\//)
     expect(within(rows[0]!).getByLabelText(/^Guide progress: \d of 4 sections$/)).toBeTruthy()
     expect(within(rows[0]!).getByText('Ready')).toBeTruthy()
+  })
+
+  it('shows no guide progress without guide sections', () => {
+    const group = buildUserActionGroup(
+      {
+        actions: [
+          buildEpicUserActionItem({ guideProgress: null }, 1),
+          buildEpicUserActionItem({ guideProgress: { done: 0, total: 0 } }, 2),
+        ],
+      },
+      1,
+    )
+    renderThemed(<EpicUserActions summary={summary} groups={[group]} />)
+    expect(screen.queryByLabelText(/^Guide progress/)).toBeNull()
+  })
+
+  it('leaves the ready part out of a stage with none ready', () => {
+    renderThemed(
+      <EpicUserActions summary={summary} groups={[buildUserActionGroup({ ready: 0 }, 1)]} />,
+    )
+    expect(screen.getByText('2 open')).toBeTruthy()
   })
 
   it('leaves out the parts of the aside that are zero', () => {

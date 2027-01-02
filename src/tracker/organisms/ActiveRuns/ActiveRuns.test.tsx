@@ -66,6 +66,9 @@ describe('run helpers', () => {
     expect(jobSummary({ jobs: { pending: 0, running: 0, finished: 0, failed: 0 } })).toBe(
       'No jobs yet',
     )
+    expect(jobSummary({ jobs: { pending: 1, running: 1, finished: 1, failed: 1 } })).toBe(
+      '1/4 jobs finished · 1 running · 1 failed · 1 pending',
+    )
     expect(runDuration({ createdAt: at, finishedAt: '2026-11-22T11:05:00.000Z' }, now)).toBe(
       '1h 05m',
     )

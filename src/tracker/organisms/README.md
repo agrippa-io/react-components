@@ -23,7 +23,6 @@ Epic page (4.1): `EpicList` (with `summariseEpics`), `StagesCard` (with `placeFo
 
 ```tsx
 import { WorkGraph } from '@agrippa-io/react-components/tracker'
-
 ;<WorkGraph
   graph={graph}
   hrefs={{ '01': '/stages/demo:01' }}
