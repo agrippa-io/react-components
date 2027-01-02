@@ -68,7 +68,7 @@ describe('ContributionGraph states', () => {
     fireEvent.mouseEnter(square('2026-01-20'))
     expect(screen.getByText('Upcoming')).toBeTruthy()
     expect(square('2026-01-20').getAttribute('stroke')).not.toBe('none')
-    fireEvent.mouseLeave(container.querySelector('svg')!.parentElement!)
+    fireEvent.mouseLeave(screen.getByRole('img').parentElement!)
     expect(screen.queryByText('Upcoming')).toBeNull()
   })
 
