@@ -20,8 +20,11 @@ const step: StepRefItem = { key: '1.1', title: 'Step', status: 'done' }
 Rules: no API or generated type, no import from an app; display-ready values where the component only displays, raw ISO times where it computes; controlled props and callbacks instead of store access.
 
 Molecules (design-system-tracker-1 3.4, `src/tracker/molecules`, exported here): `AccountControls`, `EpicFilters`, `RunFilters`, `EpicPlayButton`, `EstimateControls`, `RunControls`, `SessionActions`, `SessionControls`, `SettingRow`. The setting-control rules (`settingControl`, `parseSettingInput`, `formatSettingValue`) and the session-action rules (`sessionActions`, `commandRefusal`) are exported with them.
+
 ## Molecules (slice 03)
 
 The tracker's domain molecules live in `src/tracker/molecules` and are exported from `/tracker`: `StepRefList`, `StageRefList`, `StepUpDialog`, `CredentialDialog`, `EpicPriorityList` (with its arrangement functions) and `LiveSessionsMenu`. They take view models and callbacks, never a store or a router: links come as `href`s and render through the host's link component (`DesignSystemProvider`).
 
-Organisms (design-system-tracker-1 slice 04, `src/tracker/organisms`, exported here): see its README. The run helpers (`RUN_STATE_LABEL`, `jobSummary`, `runDuration`, `formatRunDuration`) are in `runs.ts`.
+Organisms (design-system-tracker-1 4.7, `src/tracker/organisms`, exported here): `ContributionGraph`, `EstimateChart`, `EstimateSummary`, `PhasePlan`, `PlayAllButton`, `PlayAllDialog`, `WorkGraph`, `ProposalReport`, `ProposalCompare`, `ProposalDiffView`; see `organisms/README.md`.
+
+Epic page organisms (4.1): `EpicList`, `StagesCard`, `SliceRow`, `SliceItemsTable`, `EpicUserActions`, `ActiveRuns`. The run helpers (`RUN_STATE_LABEL`, `jobSummary`, `runDuration`, `formatRunDuration`) are in `runs.ts`.

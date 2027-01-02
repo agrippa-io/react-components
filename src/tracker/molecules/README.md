@@ -15,7 +15,15 @@ The Epic Tracker's domain cards: `EpicCard`, `PhaseCard`, `ProposalCard` (with `
 ```tsx
 import { EpicCard } from '@agrippa-io/react-components/tracker'
 
-<EpicCard epic={{ key: 'demo', title: 'Demo', status: 'in_progress', updatedAt: '2026-11-21T10:00:00Z', slices: { total: 4, done: 1 } }} />
+;<EpicCard
+  epic={{
+    key: 'demo',
+    title: 'Demo',
+    status: 'in_progress',
+    updatedAt: '2026-11-21T10:00:00Z',
+    slices: { total: 4, done: 1 },
+  }}
+/>
 ```
 
 ## Stories
