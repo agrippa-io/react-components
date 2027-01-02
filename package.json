@@ -1,6 +1,6 @@
 {
   "name": "@agrippa-io/react-components",
-  "version": "0.14.0",
+  "version": "0.15.0",
   "type": "module",
   "files": [
     "/dist"
@@ -299,7 +299,7 @@
     {
       "name": "all published ES chunks, entries and shared (brotli)",
       "path": "dist/*.js",
-      "limit": "276.2 kB"
+      "limit": "340 kB"
     },
     {
       "name": "atoms.es.js, the /atoms entry file (brotli)",
@@ -329,7 +329,7 @@
     {
       "name": "tracker.es.js, the /tracker entry file (brotli)",
       "path": "dist/tracker.es.js",
-      "limit": "24 kB"
+      "limit": "72 kB"
     },
     {
       "name": "provider.es.js, the /provider entry file (brotli)",

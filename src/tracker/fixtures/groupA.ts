@@ -87,7 +87,7 @@ export const buildAttentionItem = defineFixture<AttentionItem>((i) => ({
   code: 'step_blocked',
   level: 'error',
   message: `Step ${stepKey(i)} is **blocked**`,
-  stepId: stepId(i),
+  href: `/steps/${stepId(i)}`,
 }))
 
 export const buildEpicCardItem = defineFixture<EpicCardItem>((i) => ({
@@ -300,6 +300,7 @@ export const buildStageJob = defineFixture<StageJobItem>(() => ({
 export const buildStepJob = defineFixture<StepJobItem>((i) => ({
   key: stepKey(i),
   stepId: stepId(i),
+  href: `/steps/${stepId(i)}`,
   state: 'running',
   attempts: 1,
   heartbeatAt: minutesAgo(1),
@@ -330,6 +331,7 @@ export const buildStageStepRow = defineFixture<StageStepRow>((i) => ({
   criteria: { done: 1, total: 3 },
   tests: { passing: 2, failing: 1, total: 3 },
   prs: 1,
+  ci: { text: 'run 4127: tests', failed: false, href: null, state: 'running' },
 }))
 
 export const buildStepChangeRow = defineFixture<StepChangeRow>((i) => ({
