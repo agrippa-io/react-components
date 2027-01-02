@@ -20,12 +20,18 @@
       "src/components/molecules/Mermaid/Mermaid.tsx",
       "src/components/templates/AppShellTemplate/AppShellTemplate.tsx",
       "src/components/templates/AuthTemplate/AuthTemplate.tsx",
-      "src/tracker/organisms/SettingsDrawer/SettingsDrawer.tsx"
+      "src/tracker/organisms/SettingsDrawer/SettingsDrawer.tsx",
+      "src/tracker/organisms/SliceItemsTable/SliceItemsTable.tsx",
+      "src/tracker/organisms/SliceRow/SliceRow.tsx",
+      "src/tracker/organisms/StagesCard/StagesCard.tsx"
     ],
     "palette.background.paper": [
       "src/components/molecules/Chat/ConversationList/ConversationList.tsx",
       "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
+      "src/tracker/organisms/ActiveRuns/ActiveRuns.tsx",
       "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
+      "src/tracker/organisms/SliceItemsTable/SliceItemsTable.tsx",
+      "src/tracker/organisms/StagesCard/StagesCard.tsx",
       "src/tracker/organisms/WorkGraph/WorkGraph.tsx"
     ],
     "palette.divider": [
@@ -41,7 +47,9 @@
       "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
       "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx",
       "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx",
-      "src/tracker/organisms/EstimateChart/EstimateChart.tsx"
+      "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
+      "src/tracker/organisms/SliceItemsTable/SliceItemsTable.tsx",
+      "src/tracker/organisms/StagesCard/StagesCard.tsx"
     ],
     "palette.error": [
       "src/components/molecules/Chat/Composer/Composer.tsx",
@@ -55,6 +63,7 @@
       "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
       "src/tracker/molecules/ProposalCard/ProposalCard.tsx",
       "src/tracker/organisms/CredentialsPanel/CredentialsPanel.tsx",
+      "src/tracker/organisms/EpicUserActions/EpicUserActions.tsx",
       "src/tracker/organisms/PlayAllDialog/PlayAllDialog.tsx"
     ],
     "palette.error.light": [
@@ -131,8 +140,11 @@
       "src/tracker/molecules/StageRefList/StageRefList.tsx",
       "src/tracker/molecules/StepRefList/StepRefList.tsx",
       "src/tracker/molecules/TimeSavedCard/TimeSavedCard.tsx",
+      "src/tracker/organisms/ActiveRuns/ActiveRuns.tsx",
       "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx",
       "src/tracker/organisms/CredentialsPanel/CredentialsPanel.tsx",
+      "src/tracker/organisms/EpicList/EpicList.tsx",
+      "src/tracker/organisms/EpicUserActions/EpicUserActions.tsx",
       "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
       "src/tracker/organisms/EstimateSummary/EstimateSummary.tsx",
       "src/tracker/organisms/PhasePlan/PhasePlan.tsx",
@@ -147,9 +159,11 @@
       "src/tracker/organisms/SessionsPanel/SessionsPanel.tsx",
       "src/tracker/organisms/SettingsDrawer/SettingsDrawer.tsx",
       "src/tracker/organisms/SettingsPanel/SettingsPanel.tsx",
+      "src/tracker/organisms/StagesCard/StagesCard.tsx",
       "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx",
       "src/tracker/organisms/WorkGraph/WorkGraph.tsx",
-      "src/tracker/organisms/shared/DisclosureButton.tsx"
+      "src/tracker/organisms/shared/DisclosureButton.tsx",
+      "src/tracker/organisms/shared/RowToggle.tsx"
     ],
     "palette.warning": [
       "src/tracker/molecules/SessionControls/SessionControls.tsx",
@@ -374,6 +388,11 @@
       "fontSizes": 1,
       "radii": 0
     },
+    "src/tracker/organisms/ActiveRuns/ActiveRuns.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
     "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx": {
       "colors": 0,
       "fontSizes": 1,
@@ -414,6 +433,21 @@
       "fontSizes": 3,
       "radii": 1
     },
+    "src/tracker/organisms/SliceItemsTable/SliceItemsTable.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/tracker/organisms/SliceRow/SliceRow.tsx": {
+      "colors": 0,
+      "fontSizes": 2,
+      "radii": 0
+    },
+    "src/tracker/organisms/StagesCard/StagesCard.tsx": {
+      "colors": 0,
+      "fontSizes": 0,
+      "radii": 1
+    },
     "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx": {
       "colors": 0,
       "fontSizes": 4,
@@ -425,6 +459,11 @@
       "radii": 1
     },
     "src/tracker/organisms/shared/DisclosureButton.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 1
+    },
+    "src/tracker/organisms/shared/RowToggle.tsx": {
       "colors": 0,
       "fontSizes": 1,
       "radii": 1
