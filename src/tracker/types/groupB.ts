@@ -3,6 +3,7 @@
 // component reads, not from an API type. Times are ISO strings; a component that
 // computes from a time takes `now` as an ISO string too.
 
+import type { ReactNode } from 'react'
 import type { StageRefItem, StatusKey, StepRefItem, TallyModel, ToneKey } from './common'
 
 // ---------------------------------------------------------------- runs
@@ -466,12 +467,50 @@ export interface MergeQueuePrItem {
   since: string
   /** The unmet preconditions it waits for. */
   waitsFor: string[]
+  /** Its ci-local run; `null` when there is nothing to say (no run and none is missed). */
+  ci?: MergeQueuePrCiModel | null
+}
+
+/** The ci-local run of a PR, shown under its row. */
+export interface MergeQueuePrCiModel {
+  /** `none`: the PR needs a run and nothing is working on one. */
+  state: 'running' | 'waiting' | 'none'
+  /** The machine the run is on; empty for `none`. */
+  host: string
+  /** "running for 4m, about 2m left": display-ready; empty for `none`. */
+  timing: string
+  /** How far along; null without an estimate. */
+  percent: number | null
+  overdue: boolean
+  /** Waiting, with runs ahead and not starting soon: the PR waits for the machine, not its checks. */
+  farBack: boolean
+  /** "next in line", "3rd in line"; empty unless waiting. */
+  place: string
+  /** Runs that get a slot first; 0 unless waiting. */
+  ahead: number
+  /** The whole state in words, for screen readers. */
+  words: string
+  /** Null while waiting, and for a run that reports none. */
+  tests: CiQueueTestsModel | null
+}
+
+/** What holds a lane, read from its head: a few words for its header and one sentence. */
+export interface MergeLaneHoldItem {
+  kind: 'no_run' | 'far_back' | 'checks' | 'edge' | 'failed'
+  /** The PR at the head of the lane, `owner/repo#n`. */
+  pr: string
+  label: string
+  text: string
+  /** `checks` is the queue working as it should; the others need a look. */
+  attention: boolean
 }
 
 /** One repository's PRs in merge order. */
 export interface MergeQueueLaneItem {
   repo: string
   prs: MergeQueuePrItem[]
+  /** What keeps the lane from merging; null when nothing does. */
+  hold?: MergeLaneHoldItem | null
 }
 
 export interface MergeQueueModel {
@@ -807,5 +846,55 @@ export interface ProposalCompareProps {
   diff?: ProposalDiffModel | null
   loading?: boolean
   error?: string | null
+  className?: string
+}
+
+// ---------------------------------------------------------------- merge edges (step page)
+
+/** A PR or package at the other end of an edge. */
+export interface MergeEdgeRefItem {
+  /** The ref without `agrippa-io/`. */
+  label: string
+  /** Where it opens; null for a package or a PR the runner does not know. */
+  url: string | null
+  /** Null when the runner has no node for it. */
+  state: MergeStateKey | 'unknown' | null
+}
+
+/** One edge of a PR: the ref at the other end and what is known of it. */
+export interface MergeEdgeItem {
+  /** The dependent PR, `owner/repo#n`: the argument of a removal. */
+  dependent: string
+  /** The precondition, as typed in an add. */
+  precondition: string
+  other: MergeEdgeRefItem
+  met: boolean
+  /** "manual", "pr body": where the edge came from, display-ready. */
+  source: string
+  verified: boolean
+}
+
+/** One PR of the step with the edges it waits on and holds back. */
+export interface MergeEdgesPrItem {
+  /** `owner/repo#n`. */
+  ref: string
+  self: MergeEdgeRefItem
+  reason: string
+  waits: MergeEdgeItem[]
+  holds: MergeEdgeItem[]
+}
+
+export interface MergeEdgesSectionProps {
+  prs: MergeEdgesPrItem[]
+  /** The graph drawing of the step's chains (the app passes its own drawing). */
+  graph?: ReactNode
+  /** Why the user may not add or remove edges; every control is off and the tooltip says it. */
+  deniedReason?: string | null
+  /** An add or remove is running. */
+  pending?: boolean
+  error?: string | null
+  /** Resolves once the edge is added; the form then clears. */
+  onAdd: (pr: string, target: string) => Promise<unknown> | void
+  onRemove: (pr: string, target: string) => void
   className?: string
 }

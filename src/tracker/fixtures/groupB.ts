@@ -18,6 +18,8 @@ import type {
   MergeGraphProps,
   MergeGraphViewModel,
   MergeGraphViewProps,
+  MergeEdgesPrItem,
+  MergeEdgesSectionProps,
   MergeQueueLaneItem,
   MergeQueueModel,
   MergeQueuePanelProps,
@@ -346,11 +348,27 @@ export const buildMergeQueuePr = defineFixture<MergeQueuePrItem>((i) => ({
   position: i === 1 ? 1 : null,
   since: minutesAgo(10 * i),
   waitsFor: i === 1 ? [] : [`agrippa-io/react-components#${200 + i - 1}`],
+  ci:
+    i === 1
+      ? {
+          state: 'running',
+          host: 'dev-laptop',
+          timing: '4 min so far · about 2 min left',
+          percent: 60,
+          overdue: false,
+          farBack: false,
+          place: '',
+          ahead: 0,
+          words: 'ci-local running on dev-laptop, 4 min so far, about 2 min left',
+          tests: { passed: 120, failed: 1, skipped: 2, done: 123, total: 200 },
+        }
+      : null,
 }))
 
 export const buildMergeQueueLane = defineFixture<MergeQueueLaneItem>(() => ({
   repo: 'agrippa-io/react-components',
   prs: buildMergeQueuePr.list(2),
+  hold: null,
 }))
 
 export const buildMergeQueueModel = defineFixture<MergeQueueModel>(() => ({
@@ -617,4 +635,46 @@ export const buildProposalCompareProps = defineFixture<ProposalCompareProps>(() 
   diff: buildProposalDiffModel({}, 1),
   loading: false,
   error: null,
+}))
+
+// ---------------------------------------------------------------- merge edges (step page)
+
+export const buildMergeEdgesPr = defineFixture<MergeEdgesPrItem>((i) => ({
+  ref: `agrippa-io/react-components#${200 + i}`,
+  self: {
+    label: `react-components#${200 + i}`,
+    url: `https://example.test/pr/${200 + i}`,
+    state: 'blocked',
+  },
+  reason: `waits for #${199 + i}`,
+  waits: [
+    {
+      dependent: `agrippa-io/react-components#${200 + i}`,
+      precondition: `agrippa-io/react-components#${199 + i}`,
+      other: {
+        label: `react-components#${199 + i}`,
+        url: `https://example.test/pr/${199 + i}`,
+        state: 'next',
+      },
+      met: false,
+      source: 'pr body',
+      verified: true,
+    },
+  ],
+  holds: [
+    {
+      dependent: `agrippa-io/react-epic-tracker#${300 + i}`,
+      precondition: `agrippa-io/react-components#${200 + i}`,
+      other: { label: `react-epic-tracker#${300 + i}`, url: null, state: null },
+      met: false,
+      source: 'manual',
+      verified: false,
+    },
+  ],
+}))
+
+export const buildMergeEdgesSectionProps = defineFixture<MergeEdgesSectionProps>(() => ({
+  prs: buildMergeEdgesPr.list(2),
+  onAdd: () => undefined,
+  onRemove: () => undefined,
 }))

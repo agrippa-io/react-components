@@ -299,7 +299,7 @@
     {
       "name": "all published ES chunks, entries and shared (brotli)",
       "path": "dist/*.js",
-      "limit": "285 kB"
+      "limit": "292 kB"
     },
     {
       "name": "atoms.es.js, the /atoms entry file (brotli)",
@@ -329,7 +329,7 @@
     {
       "name": "tracker.es.js, the /tracker entry file (brotli)",
       "path": "dist/tracker.es.js",
-      "limit": "48 kB"
+      "limit": "50 kB"
     },
     {
       "name": "provider.es.js, the /provider entry file (brotli)",

@@ -78,3 +78,7 @@ import { SessionTranscript, SessionTerminalFrame } from '@agrippa-io/react-compo
 - `SessionHeader` takes a `liveIndicator` slot until the live indicator moves to the library (4.8).
 - `SessionTerminalFrame` is the terminal's frame (D6): mode tabs, toolbar, status, notice and the step-up dialog. The app mounts xterm, the WebSocket relay and step-up into `surface`; the library has no xterm dependency.
 - `session.story.tsx` shows each session panel under `Organisms/Tracker/Session`, tagged `!visual` until its screenshot baselines are captured.
+
+## Runs and queues (4.6)
+
+`RunsTable`, `RunGraph` (SVG edges measured with a `ResizeObserver`), `RunShellList`, `JobDetail`, `CiQueuePanel`, `MergeQueuePanel` and `MergeEdgesSection` (the step page's "Merge order"; the graph drawing comes in as `graph`). Links go through the provider's `linkComponent` (`/runs/<id>?job=<job>` carries a query the host's link must turn into search). Label maps (`RUN_STATE_LABEL`, `JOB_STATE_LABEL`, `MERGE_STATE_LABEL`) and formatters (`since`, `formatRunDuration`, `formatSpan`, `jobSummary`) are exported with them. Stories `runs.story.tsx` and `queues.story.tsx` are tagged `!visual` until baselines are generated (needs Docker).
