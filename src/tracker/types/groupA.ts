@@ -64,8 +64,8 @@ export interface AttentionItem {
   level: 'error' | 'warning' | 'info'
   /** Inline markdown. */
   message: string
-  /** The step the signal opens, when it has one. */
-  stepId?: string | null
+  /** The page of the step the signal opens, when it has one. */
+  href?: string | null
 }
 
 export interface AttentionPanelProps {
@@ -448,6 +448,8 @@ export interface StageWaveItem {
 export interface StagePlanStepItem {
   key: string
   stepId: string
+  /** The step's page. */
+  href: string
   title: string
   status: StatusKey
   /** Open, every prerequisite closed: what a stage shell starts next. */
@@ -502,6 +504,8 @@ export interface StageJobItem extends RunJobItem {
 export interface StepJobItem extends RunJobItem {
   key: string
   stepId: string
+  /** The step's page. */
+  href: string
 }
 
 /** One orchestrator run of the stage. */
@@ -522,10 +526,23 @@ export interface StageRunsPanelProps {
   className?: string
 }
 
+/** The latest CI run of a step, as its table cell reads it. */
+export interface StageStepCiItem {
+  /** Display-ready: "run 4127: tests" or "run 4127 failed at lint". */
+  text: string
+  failed: boolean
+  /** The run's page in the portal, when it has one (opens in a new tab). */
+  href?: string | null
+  /** The run's state, carried as `data-run-state`. */
+  state: string
+}
+
 /** One row of the stage's steps table. */
 export interface StageStepRow {
   key: string
   stepId: string
+  /** The step's page. */
+  href: string
   title: string
   status: StatusKey
   /** Nesting under a parent step. */
@@ -542,6 +559,8 @@ export interface StageStepRow {
   criteria: TallyModel
   tests: { passing: number; failing: number; total: number }
   prs: number
+  /** Its latest CI run; null shows a dash. */
+  ci: StageStepCiItem | null
 }
 
 export interface StageStepsTableProps {
@@ -572,6 +591,8 @@ export interface StepChangesTableProps {
 /** One link row of the links panel; `step` names the owner on the stage page. */
 export interface StepLinkRow extends LinkItem {
   step?: StepLinkRef | null
+  /** The ci-ok run of this PR's head commit, when the tracker has one. */
+  ciRun?: { number: number; href: string } | null
 }
 
 export interface StepLinksPanelProps {

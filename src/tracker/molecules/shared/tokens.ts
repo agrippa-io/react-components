@@ -31,3 +31,16 @@ export const lineColor = (t: Theme): string | undefined => tokens(t).line?.defau
 
 /** The condensed heading font (`tokens.font.condensed`). */
 export const condensedFont = (t: Theme): string | undefined => tokens(t).font?.condensed
+
+/** The colour of a status tone (`tokens.status[tone].main`); the muted text colour when the theme has no such tone. */
+export const statusColor = (t: Theme, tone: string): string =>
+  tokens(t).status?.[tone]?.main ?? t.palette.text.secondary
+
+/** The page surface (`tokens.surface.page`), the hover fill of a card. */
+export const pageSurface = (t: Theme): string | undefined => tokens(t).surface?.page
+
+/**
+ * The tracker's pill is a borderless inline-block; `TonePill` adds a 1px border and is inline-flex,
+ * which is 2px taller. Organisms pass this so a page does not move (the screenshots gate it).
+ */
+export const PILL_SX = { display: 'inline-block', border: 0 } as const

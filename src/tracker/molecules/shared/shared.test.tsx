@@ -1,7 +1,8 @@
 import React from 'react'
-import { screen } from '@testing-library/react'
+import { fireEvent, screen } from '@testing-library/react'
 
-import { accentColor, monoFont } from './tokens'
+import { accentColor, monoFont, pageSurface, statusColor } from './tokens'
+import { TrackerExpandButton } from './TrackerExpandButton'
 import { SESSION_STATE_PILL } from './sessionStates'
 import { renderTracker } from './renderTracker'
 import { STATUS_PILL } from '../../labels'
@@ -44,5 +45,34 @@ describe('tokens', () => {
 describe('SESSION_STATE_PILL', () => {
   it('labels every state', () => {
     expect(SESSION_STATE_PILL.waiting_input).toEqual({ label: 'Waiting on input', tone: 'blocked' })
+  })
+})
+
+describe('tokens: status and surface', () => {
+  it('reads a status tone and the page surface, falling back to muted text', () => {
+    const bare = createTheme()
+    expect(statusColor(bare, 'blocked')).toBe(bare.palette.text.secondary)
+    expect(pageSurface(bare)).toBeUndefined()
+    const themed = createTheme()
+    themed.tokens = { status: { blocked: { main: '#ff0000' } }, surface: { page: '#eeeeee' } }
+    expect(statusColor(themed, 'blocked')).toBe('#ff0000')
+    expect(statusColor(themed, 'nope')).toBe(themed.palette.text.secondary)
+    expect(pageSurface(themed)).toBe('#eeeeee')
+  })
+})
+
+describe('TrackerExpandButton', () => {
+  it('flips its state and names the region it controls', () => {
+    const onToggle = vi.fn()
+    renderTracker(
+      <TrackerExpandButton expanded={false} onToggle={onToggle} controls="g">
+        Open guide
+      </TrackerExpandButton>,
+    )
+    const button = screen.getByRole('button', { name: /Open guide/ })
+    expect(button).toHaveAttribute('aria-expanded', 'false')
+    expect(button).toHaveAttribute('aria-controls', 'g')
+    fireEvent.click(button)
+    expect(onToggle).toHaveBeenCalledTimes(1)
   })
 })
