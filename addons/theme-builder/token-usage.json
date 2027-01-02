@@ -49,6 +49,7 @@
       "src/tracker/organisms/CiQueuePanel/CiQueuePanel.tsx",
       "src/tracker/organisms/ContributionGraph/ContributionGraph.tsx",
       "src/tracker/organisms/EstimateChart/EstimateChart.tsx",
+      "src/tracker/organisms/InputHistoryList/InputHistoryList.tsx",
       "src/tracker/organisms/JobDetail/JobDetail.tsx",
       "src/tracker/organisms/MergeQueuePanel/MergeQueuePanel.tsx",
       "src/tracker/organisms/RunGraph/RunGraph.tsx",
@@ -72,6 +73,7 @@
       "src/tracker/molecules/LiveSessionsMenu/LiveSessionsMenu.tsx",
       "src/tracker/molecules/ProposalCard/ProposalCard.tsx",
       "src/tracker/organisms/CredentialsPanel/CredentialsPanel.tsx",
+      "src/tracker/organisms/InputRequestCard/InputRequestCard.tsx",
       "src/tracker/organisms/JobDetail/JobDetail.tsx",
       "src/tracker/organisms/PlayAllDialog/PlayAllDialog.tsx"
     ],
@@ -100,6 +102,7 @@
       "src/components/molecules/MarkdownView/MarkdownView.tsx"
     ],
     "palette.success": [
+      "src/tracker/organisms/InputRequestCard/InputRequestCard.tsx",
       "src/tracker/organisms/PlayAllDialog/PlayAllDialog.tsx"
     ],
     "palette.success.main": [
@@ -158,6 +161,10 @@
       "src/tracker/organisms/EstimateSummary/EstimateSummary.tsx",
       "src/tracker/organisms/GuideRunner/GuideRunner.tsx",
       "src/tracker/organisms/GuideRunner/GuideSectionContent.tsx",
+      "src/tracker/organisms/InputHistoryList/InputHistoryList.tsx",
+      "src/tracker/organisms/InputInbox/InputInbox.tsx",
+      "src/tracker/organisms/InputRequestCard/InputRequestCard.tsx",
+      "src/tracker/organisms/InputRequestsPanel/InputRequestsPanel.tsx",
       "src/tracker/organisms/JobDetail/JobDetail.tsx",
       "src/tracker/organisms/MergeEdgesSection/MergeEdgesSection.tsx",
       "src/tracker/organisms/MergeQueuePanel/MergeQueuePanel.tsx",
@@ -184,6 +191,7 @@
       "src/tracker/organisms/StepTimeline/StepTimeline.tsx",
       "src/tracker/organisms/ToolCallItem/ToolCallItem.tsx",
       "src/tracker/organisms/UserActionsPanel/UserActionsPanel.tsx",
+      "src/tracker/organisms/WaitingOnYouPanel/WaitingOnYouPanel.tsx",
       "src/tracker/organisms/WalkthroughBar/WalkthroughBar.tsx",
       "src/tracker/organisms/WorkGraph/WorkGraph.tsx",
       "src/tracker/organisms/shared/DisclosureButton.tsx",
@@ -452,6 +460,16 @@
       "colors": 0,
       "fontSizes": 0,
       "radii": 1
+    },
+    "src/tracker/organisms/InputInbox/InputInbox.tsx": {
+      "colors": 0,
+      "fontSizes": 1,
+      "radii": 0
+    },
+    "src/tracker/organisms/InputRequestCard/InputRequestCard.tsx": {
+      "colors": 0,
+      "fontSizes": 2,
+      "radii": 0
     },
     "src/tracker/organisms/JobDetail/JobDetail.tsx": {
       "colors": 0,
