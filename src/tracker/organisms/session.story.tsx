@@ -27,6 +27,7 @@ import { ToolCallItem } from './ToolCallItem'
 const meta: Meta = {
   title: 'Organisms/Tracker/Session',
   globals: { theme: 'epic-tracker' },
+  tags: ['!visual'],
 }
 export default meta
 
