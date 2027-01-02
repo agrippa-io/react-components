@@ -195,6 +195,44 @@ describe('ContributionGraph', () => {
     expect(onRangeChange).toHaveBeenLastCalledWith('year', undefined)
   })
 
+  it('shows the year picked on the Year button and marks it in the menu', () => {
+    const range = {
+      kind: 'year' as const,
+      from: '2025-01-01',
+      to: '2025-12-31',
+      label: '2025',
+      year: 2025,
+    }
+    const first = renderThemed(
+      <ContributionGraph
+        {...buildContributionGraphProps({ range, years: [2026], today: '2026-06-15', days: [] })}
+      />,
+    )
+    const button = screen.getByRole('button', { name: 'Year: 2025' })
+    fireEvent.click(button)
+    // The year on screen is offered even when the service lists no contributions for it.
+    expect(screen.getByRole('menuitem', { name: '2025' }).className).toMatch(/selected/)
+    fireEvent.keyDown(screen.getByRole('menu'), { key: 'Escape' })
+    const rolling = {
+      kind: 'year' as const,
+      from: '2025-06-16',
+      to: '2026-06-15',
+      label: 'the last 12 months',
+    }
+    first.unmount()
+    renderThemed(
+      <ContributionGraph
+        {...buildContributionGraphProps({
+          range: rolling,
+          years: [],
+          today: '2026-06-15',
+          days: [],
+        })}
+      />,
+    )
+    expect(screen.getByRole('button', { name: 'Year: Last 12 months' })).toBeTruthy()
+  })
+
   it('reads a full ISO time as the local day', () => {
     const { container } = renderThemed(
       <ContributionGraph
