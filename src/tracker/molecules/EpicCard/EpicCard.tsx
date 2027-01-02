@@ -1,12 +1,12 @@
 import React from 'react'
 import { Box, LinearProgress, Paper, Stack, Typography } from '@mui/material'
 
-import { AppLink } from '../../../components/atoms/AppLink'
 import { TonePill } from '../../../components/atoms/TonePill'
 import { InlineMarkdown } from '../../../components/molecules/InlineMarkdown'
 import { formatDate } from '../../format'
 import { STATUS_PILL } from '../../labels'
 import type { EpicCardProps } from '../../types'
+import { TrackerLink } from '../shared'
 
 /** One epic in the list: title (links to its report), status, description, slice progress. */
 export function EpicCard({ epic, className }: EpicCardProps) {
@@ -30,15 +30,11 @@ export function EpicCard({ epic, className }: EpicCardProps) {
         flexWrap="wrap"
       >
         <Stack gap={0.5} sx={{ minWidth: 0 }}>
-          <AppLink
-            to={href}
-            id={`epic-${epic.key}`}
-            style={{ textDecoration: 'none', color: 'inherit' }}
-          >
+          <TrackerLink to={href} id={`epic-${epic.key}`} underline="hover">
             <Typography variant="h3" component="span" sx={{ textWrap: 'balance' }}>
               {epic.title}
             </Typography>
-          </AppLink>
+          </TrackerLink>
           <Typography variant="caption" sx={{ fontFamily: (t) => t.tokens.font?.mono }}>
             {epic.key} · updated {formatDate(epic.updatedAt)}
           </Typography>
@@ -76,9 +72,9 @@ export function EpicCard({ epic, className }: EpicCardProps) {
       </Stack>
 
       <Box>
-        <AppLink to={href} aria-label={`Open the ${epic.title} report`}>
+        <TrackerLink to={href} variant="body2" aria-label={`Open the ${epic.title} report`}>
           Open report →
-        </AppLink>
+        </TrackerLink>
       </Box>
     </Paper>
   )
