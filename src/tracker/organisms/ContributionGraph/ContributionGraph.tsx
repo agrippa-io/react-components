@@ -236,11 +236,17 @@ export function ContributionGraph({
           <MenuItem selected={yearPicked === ROLLING_LABEL} onClick={() => pickYear()}>
             {ROLLING_LABEL}
           </MenuItem>
-          {yearChoices(years, localDay(today), range.kind === 'year' ? range.year : undefined).map((y) => (
-            <MenuItem key={y} selected={range.kind === 'year' && range.year === y} onClick={() => pickYear(y)}>
-              {y}
-            </MenuItem>
-          ))}
+          {yearChoices(years, localDay(today), range.kind === 'year' ? range.year : undefined).map(
+            (y) => (
+              <MenuItem
+                key={y}
+                selected={range.kind === 'year' && range.year === y}
+                onClick={() => pickYear(y)}
+              >
+                {y}
+              </MenuItem>
+            ),
+          )}
         </Menu>
       </Stack>
       <Box ref={scroller} sx={{ overflowX: 'auto', pb: 0.5 }} onMouseLeave={() => setHover(null)}>
