@@ -15,6 +15,7 @@ import { SettingsPanel } from './SettingsPanel'
 // Settings and live organisms, in the Epic Tracker's theme (design-system-tracker-1 4.8).
 const meta: Meta = {
   title: 'Tracker/Organisms/Settings and live',
+  tags: ['!visual'],
   globals: { theme: 'epic-tracker' },
 }
 export default meta
